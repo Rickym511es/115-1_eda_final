@@ -3,3 +3,4 @@ iwls2026-ls-contest/
 truth/
 __pycache__/
 *.history
+gen_initial_backup.py

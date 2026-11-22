@@ -37,6 +37,11 @@ def verify(truth_path: str, aig_path: str, timeout: int = 120):
     if N != -1: return True
     return False
 
+def optimize(in_path: str, script: str, out_path: str, timeout:int = 60):
+    s = "read_aiger " + in_path + "; strash; " + script + "; strash; print_stats; write_aiger " + out_path
+    result = run_abc(s, timeout)
+    return parse_stats(result)
+
 if __name__ == "__main__":
     num = 200
     method = "balance"
