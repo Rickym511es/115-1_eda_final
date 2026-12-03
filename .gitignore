@@ -5,3 +5,6 @@ __pycache__/
 *.history
 gen_initial_backup.py
 gen_initial_backup2.py
+
+# everything the scripts in area/ generate (samples, results, curve runs)
+area/data/
