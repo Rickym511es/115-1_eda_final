@@ -3,6 +3,8 @@ from abc_runner import *
 import time
 import csv
 import shutil
+import math
+import random
 
 BASE_DIR = "/mnt/c/NTUlife/EDA/final"
 OUT_DIR = os.path.join(BASE_DIR, "out")
@@ -22,6 +24,17 @@ POST = {"none": "", "bal": "balance", "rs2": "resyn2", "dc2": "dc2", "gdc2": "&g
 
 # Stage 2 / Stage 3 skip "none": applying an empty script only copies the start AIG
 POST_LABELS = [label for label in POST.keys() if label != "none"]
+
+# Variable-order search: constructions applied after permuting the inputs
+ORDER_CONSTRUCTIONS = {"mux": "collapse; muxes",
+                       "mux_nr": "collapse -r; muxes",
+                       "sopfx": "collapse; sop; fx",
+                       "sopfx_nr": "collapse -r; sop; fx"}
+
+# sopfx is slow on large circuits, so large circuits only use the mux variants
+ORDER_CONSTRUCTIONS_BY_CATEGORY = {"small": list(ORDER_CONSTRUCTIONS.keys()),
+                                   "medium": list(ORDER_CONSTRUCTIONS.keys()),
+                                   "large": ["mux", "mux_nr"]}
 
 FIELDNAMES = ["category", "circuit", "stage", "construction", "post", "level", "area", "time", "verified", "pareto", "path"]
 
@@ -100,6 +113,8 @@ def unique_pareto(results: list[dict]):
 def export_pareto(results: list[dict], cdir: str, circuit: str):
     """Copy each Pareto point to pareto/ as ex2NN_LLL.aig (contest naming)."""
     pdir = os.path.join(cdir, "pareto")
+    if os.path.exists(pdir):
+        shutil.rmtree(pdir)
     os.makedirs(pdir, exist_ok=True)
     for r in unique_pareto(results):
         dst = os.path.join(pdir, f"{circuit}_{r['level']:03d}.aig")
@@ -116,13 +131,29 @@ def save_csv(all_results: list[dict], path: str):
 def process_circuit(category: str, circuit: str):
     results = []
 
-    # Stage 1: construction methods, from the truth table
+    # Stage 1a: construction methods, from the truth table
     for c_label, c_script in METHODS.items():
         out_path = output_path(category, circuit, c_label)
         results.append(run_one(category, circuit, 1, c_label, "", c_script, out_path))
 
-    # Stage 2: every successful Stage 1 AIG x every POST script
-    stage1 = [r for r in results if r["verified"] is True]
+    # Stage 1b: variable-order search (permute -> construct -> permute back)
+    truth_path = os.path.join(TRUTH_DIR, f"{circuit}.truth")
+    order_results = []
+    for o_label, o_script in order_methods(truth_path, circuit_dir(category, circuit), category).items():
+        out_path = output_path(category, circuit, o_label)
+        order_results.append(run_one(category, circuit, 1, o_label, "", o_script, out_path))
+    results += order_results
+
+    # Stage 2 starts: the original methods + only the Pareto points of the order search
+    # (running POST on every order result would be far too slow)
+    mark_pareto(order_results)
+    order_starts = unique_pareto(order_results)
+    stage1 = [r for r in results if r["stage"] == 1 and r["construction"] in METHODS and r["verified"] is True]
+    stage1 += order_starts
+    print(f"[{category}] {circuit} order search: {len(order_results)} runs, "
+          f"{len(order_starts)} Pareto starts {[(r['level'], r['area']) for r in order_starts]}")
+
+    # Stage 2: every selected Stage 1 AIG x every POST script
     for s in stage1:
         for p_label in POST_LABELS:
             out_path = output_path(category, circuit, f"{s['construction']}__{p_label}")
@@ -144,6 +175,69 @@ def process_circuit(category: str, circuit: str):
     points = [(r["level"], r["area"]) for r in unique_pareto(results)]
     print(f"[{category}] {circuit} done: {len(points)} Pareto points {points}")
     return results
+
+def num_inputs(truth_path: str):
+    with open(truth_path, "r", newline="") as file:
+        n = file.readline().strip()
+        return int(math.log2(len(n)))
+
+def make_orders(n: int, num_random: int = 10, seed: int = 1):
+    h = n // 2
+    orders = dict()
+    array = list(range(n))
+    orders["id"] = array
+    array = array[::-1]
+    orders["rev"] = array
+    array = [x for pair in zip(range(h), range(h, 2 * h)) for x in pair] + list(range(2 * h, n))
+    orders["inter"] = array
+    array = array[::-1]
+    orders["inter_rev"] = array
+    array = [x for pair in zip(range(h - 1, -1, -1), range(2 * h - 1, h - 1, -1)) for x in pair] + list(range(2 * h, n))
+    orders["inter_msb"] = array
+    r = random.Random(seed)
+    for i in range(num_random):
+        p = list(range(n))
+        r.shuffle(p)
+        orders[f"rnd{i}"] = p
+    return orders
+
+def write_perm_files(order: list[int], perm_dir: str, label: str):
+    q = [x + 1 for x in order]
+    inv = [0] * len(q)
+    for i in range(len(q)):
+        inv[q[i] - 1] = i + 1
+    os.makedirs(perm_dir, exist_ok=True)
+    q_path = os.path.join(perm_dir, f"{label}.q")
+    inv_path = os.path.join(perm_dir, f"{label}.inv")
+    with open(q_path, "w") as f:
+        q = " ".join(map(str, q))
+        f.write(q)
+    with open(inv_path, "w") as f:
+        inv = " ".join(map(str, inv))
+        f.write(inv)
+    return (q_path, inv_path)
+
+def order_methods(truth_path: str, cdir: str, category: str):
+    """
+    Build every (variable order x construction) method for one circuit.
+    Each method permutes the inputs, builds the AIG, then permutes the inputs back,
+    so the final AIG keeps the original input order.
+    Returns {label: method}, e.g. {"ord_rnd4_mux": "permute -o -f -I ...; collapse; muxes; strash; permute -o -f -I ..."}
+    """
+    n = num_inputs(truth_path)
+    orders = make_orders(n)
+    perm_dir = os.path.join(cdir, "perm")
+    constructions = ORDER_CONSTRUCTIONS_BY_CATEGORY.get(category, list(ORDER_CONSTRUCTIONS.keys()))
+
+    methods = {}
+    for o_label, order in orders.items():
+        q_path, inv_path = write_perm_files(order, perm_dir, o_label)
+        for c_label in constructions:
+            # -o -f: do NOT permute outputs / flops, only the inputs
+            method = (f"permute -o -f -I {q_path}; {ORDER_CONSTRUCTIONS[c_label]}; strash; "
+                      f"permute -o -f -I {inv_path}")
+            methods[f"ord_{o_label}_{c_label}"] = method
+    return methods
 
 
 def main():
