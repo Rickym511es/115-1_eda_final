@@ -1,25 +1,16 @@
-"""Shared helpers for the area-optimization scripts: running ABC, measuring and checking AIGs."""
+"""Shared helpers of curve.py and its tools: running ABC, measuring and checking AIGs."""
 
-import argparse
 import csv
 import re
-import shutil
 import subprocess
-import sys
 import tempfile
 import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-
-# The four basic AIG operations, with ABC's default options. Without -l, rewrite, refactor
-# and resub refuse any replacement that would add levels, and balance minimizes levels.
-OPERATIONS = {
-    "balance": "balance",
-    "rewrite": "rewrite",
-    "refactor": "refactor",
-    "resub": "resub",
-}
+# Everything the scripts generate lives under area/data (ignored by git).
+DATA = REPO / "area" / "data"
+CURVES = DATA / "curves"     # per benchmark: input/ (the input curve), run*/ (curve.py runs)
 
 STATS_RE = re.compile(r"and\s*=\s*(\d+)\s+lev\s*=\s*(\d+)")
 BENCH_RE = re.compile(r"ex\d{3}")
@@ -74,53 +65,6 @@ def check_equivalence(abc, truth, aig, timeout):
     except subprocess.TimeoutExpired:
         return "timeout"
     return "ok" if "Networks are equivalent" in output else "FAIL"
-
-
-def collect_inputs(paths, exclude):
-    """All .aig files named by paths (files or folders), skipping anything under exclude."""
-    files = []
-    for path in paths:
-        path = path.resolve()
-        if path.is_dir():
-            files.extend(sorted(path.rglob("*.aig")))
-        elif path.is_file():
-            files.append(path)
-        else:
-            sys.exit(f"error: {path} does not exist")
-    files = [f for f in files if exclude not in f.parents]
-    for path in files:
-        if re.search(r"\s", str(path)):
-            sys.exit(f"error: ABC cannot handle spaces in paths: {path}")
-    if not files:
-        sys.exit("error: no .aig files found in the given inputs")
-    return files
-
-
-def make_parser(description):
-    """Argument parser with the options every flow shares."""
-    parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("inputs", nargs="+", type=Path, help="AIG files, or folders containing .aig files")
-    parser.add_argument("--out", type=Path, default=REPO / "area" / "out",
-                        help="output folder (default: area/out)")
-    parser.add_argument("--truth-dir", type=Path, default=REPO / "benchmarks" / "truth",
-                        help="folder with exNNN.truth files (default: benchmarks/truth)")
-    parser.add_argument("--abc", default="abc", help="ABC executable (default: abc)")
-    parser.add_argument("-j", "--jobs", type=int, default=4, help="AIGs processed in parallel (default: 4)")
-    parser.add_argument("--timeout", type=int, default=600, help="seconds allowed per ABC call (default: 600)")
-    parser.add_argument("--no-cec", action="store_true", help="skip the equivalence checks")
-    return parser
-
-
-def parse_args(parser):
-    """Parse the command line and resolve the paths. Returns (args, input files)."""
-    args = parser.parse_args()
-    if shutil.which(args.abc) is None:
-        sys.exit(f"error: cannot find the ABC executable '{args.abc}'")
-    args.out = args.out.resolve()
-    args.truth_dir = args.truth_dir.resolve()
-    files = collect_inputs(args.inputs, args.out)
-    args.out.mkdir(parents=True, exist_ok=True)
-    return args, files
 
 
 def write_csv(path, fields, rows):
