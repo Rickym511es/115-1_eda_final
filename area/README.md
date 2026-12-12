@@ -1,5 +1,7 @@
 # Area optimization
 
+For the integrated structure screen, v2b Area search and repeated Delay rounds on the 15 test circuits, see the [Area v2 README](area_v2/README.md).
+
 This folder holds the area part of the project: given the AIGs the teammates produce for a
 benchmark (a delay/area curve), make them smaller (fewer AND nodes) without changing their
 function. Only ABC and its built-in commands are used; the scripts decide which commands
