@@ -6,9 +6,10 @@ import shutil
 import math
 import random
 
-BASE_DIR = "/mnt/c/NTUlife/EDA/final"
+# All paths are relative to the repository root (REPO_DIR comes from abc_runner.py)
+BASE_DIR = REPO_DIR
 OUT_DIR = os.path.join(BASE_DIR, "out")
-TRUTH_DIR = os.path.join(BASE_DIR, "truth")
+TRUTH_DIR = os.path.join(BASE_DIR, "benchmarks", "truth")   # tracked in git, so every teammate has it
 
 TEST_SET = {"small": ["ex275", "ex276", "ex277", "ex278", "ex212"],
             "medium": ["ex262", "ex281", "ex282", "ex246", "ex200"],
@@ -122,10 +123,17 @@ def export_pareto(results: list[dict], cdir: str, circuit: str):
 
 
 def save_csv(all_results: list[dict], path: str):
+    # Inside the program "path" stays absolute; in the CSV it is written relative to
+    # the repository root (e.g. out/medium/ex281/ex281_rev.aig) so it works on any computer.
+    rows = []
+    for r in all_results:
+        row = dict(r)
+        row["path"] = os.path.relpath(r["path"], REPO_DIR)
+        rows.append(row)
     with open(path, "w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
         writer.writeheader()
-        writer.writerows(all_results)
+        writer.writerows(rows)
 
 
 def process_circuit(category: str, circuit: str):
