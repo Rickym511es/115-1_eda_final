@@ -35,6 +35,38 @@ python3 area/area_v2/tools/run_flow.py --bench ex275 --from-truth \
 
 **重複的 AIG。** 起點與搜尋結果都用 AIG 本體判斷是否重複：只比對檔頭、輸出與 AND 段。ABC 寫檔時會把時間寫進註解，比對整個檔案會漏掉同一個 AIG 的副本，例如快照與即時篩選各產生一份，或組員的 `delay_*` 與 `init_*` 內容相同。A/L 相同但結構不同的 AIG 會保留。
 
+## 結構篩選擴充 screen v3（2026-12-17，預設關閉）
+
+`tools/screen_solver.py` 從完整多輸出 truth table 遞迴建構更多功能等價的 AIG，`tools/tt.py` 提供共用的 truth table 運算。每個方法可單獨開關，全部關閉時與原本的篩選逐位元組相同（已對 337d609 的 `structure_screen.py` 比對 6 題）。
+
+| 方法 | 內容 |
+|---|---|
+| `shannon` | 依低成本指標選切割變數，遞迴合成 F0、F1，`MUX(x, F0, F1)` 重組 |
+| `unate` | 切割重組時，正／負單調輸出改用 `F0 \| (x & F1)`、`F1 \| (~x & F0)` |
+| `davio` | 切割重組時另建 `F0 ^ (x & D)`、`F1 ^ (~x & D)`，D 也遞迴合成 |
+| `ofd` | 輸出函數依賴：`Y = H(B)`，B 為 1–3 個其他輸出，無環 |
+| `dsd` | 不相交支撐分解 `G(U) op H(V)`，op 為 AND、OR、XOR |
+| `acd` | Ashenhurst–Curtis：bound set 的子表分類編碼，含互補極性合併 |
+| `symmetry` | 自對偶、固定遮罩 `F(X^M) = F(X)^C`、反轉／半邊交換的輸入輸出置換 |
+| `near` | 成對輸入（及全部輸入）的近似自對偶 G，加上完整修正 `E = F ^ G` |
+| `legacy_sub` | 在子表重新檢查原有的旋轉、可互換輸入、算術與 ROM |
+
+開啟方式（`all` 或逗號分隔的名稱；只寫 `base` 時只用 v3 的基礎建構，供歸因比較；`--screen-seconds` 是每題的時間上限，預設 60 秒）。validation 選出的設定是 `shannon,unate,davio,dsd,acd,legacy_sub`；Area search 層級尚未驗證，所以預設仍為關閉：
+
+```sh
+python3 area/area_v2/tools/run_flow.py --out runs/v3_all --screen-methods all
+python3 area/area_v2/tools/run_area_round.py prepare --bench ex297 --out <dir> --screen-methods shannon,davio,dsd
+```
+
+篩選層級的評估與測試：
+
+```sh
+python3 area/area_v2/tools/test_screen_solver.py -v          # ABC=<abc 執行檔> 時另跑 CEC 測試
+python3 area/area_v2/tools/screen_eval.py --out <dir> --bench ex265 ex275 --configs off shannon all -j 4
+```
+
+工作交付表、實測結果與尚未執行的項目見 [SCREEN_V3.md](SCREEN_V3.md)。
+
 ## 只跑 Area 一輪（不接 Delay）
 
 `tools/run_area_round.py` 用和 `run_flow.py` 相同的起點與 Area 參數只跑一輪 Area，不載入 Delay 模組。`prepare` 做結構篩選並列出起點，`area` 執行 `online.py`：

@@ -1,0 +1,5245 @@
+[
+ {
+  "bench": "ex275",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 7,
+  "A0": 43,
+  "Q_I": 0.020822,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 42,
+  "minA_L": 8,
+  "minA_source": "input",
+  "bestA_at_L0": 43,
+  "screen_seconds": 0.06,
+  "compile_seconds": 3.63,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex275",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 7,
+  "A0": 43,
+  "Q_I": 0.020822,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 12,
+  "cec_ok": 24,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 42,
+  "minA_L": 8,
+  "minA_source": "input",
+  "bestA_at_L0": 43,
+  "screen_seconds": 1.27,
+  "compile_seconds": 8.52,
+  "solver_states": 227,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 669
+   },
+   "legacy_sub": {
+    "hit": 56,
+    "built": 352
+   },
+   "dsd": {
+    "hit": 51,
+    "built": 149
+   },
+   "acd": {
+    "hit": 31,
+    "built": 62
+   },
+   "unate": {
+    "hit": 330,
+    "built": 103
+   },
+   "davio": {
+    "hit": 223,
+    "built": 149
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 178
+   }
+  }
+ },
+ {
+  "bench": "ex275",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 7,
+  "A0": 43,
+  "Q_I": 0.020822,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 42,
+  "minA_L": 8,
+  "minA_source": "input",
+  "bestA_at_L0": 43,
+  "screen_seconds": 0.07,
+  "compile_seconds": 3.68,
+  "solver_states": 1,
+  "per_method": {
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex275",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 7,
+  "A0": 43,
+  "Q_I": 0.020822,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 13,
+  "cec_ok": 26,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 42,
+  "minA_L": 8,
+  "minA_source": "input",
+  "bestA_at_L0": 43,
+  "screen_seconds": 7.51,
+  "compile_seconds": 6.18,
+  "solver_states": 2636,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:symmetry": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 7725
+   },
+   "legacy_sub": {
+    "hit": 719,
+    "built": 2669
+   },
+   "dsd": {
+    "hit": 1316,
+    "built": 2998
+   },
+   "symmetry": {
+    "hit": 161,
+    "built": 322
+   },
+   "near": {
+    "hit": 184,
+    "built": 368,
+    "too_large": 180
+   },
+   "acd": {
+    "hit": 348,
+    "built": 625
+   },
+   "davio": {
+    "hit": 1399,
+    "built": 934
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 1462
+   },
+   "unate": {
+    "hit": 2106,
+    "built": 624
+   }
+  }
+ },
+ {
+  "bench": "ex276",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 9,
+  "A0": 120,
+  "Q_I": 0.183178,
+  "dQ_output": 0.023927,
+  "dQ_archive": 0.023927,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 2,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 87,
+  "minA_L": 28,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 120,
+  "screen_seconds": 0.18,
+  "compile_seconds": 3.48,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex276",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 9,
+  "A0": 120,
+  "Q_I": 0.183178,
+  "dQ_output": 0.023927,
+  "dQ_archive": 0.023927,
+  "candidates": 12,
+  "cec_ok": 24,
+  "added": 2,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 87,
+  "minA_L": 28,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 120,
+  "screen_seconds": 4.75,
+  "compile_seconds": 8.44,
+  "solver_states": 272,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 808
+   },
+   "legacy_sub": {
+    "hit": 92,
+    "built": 556
+   },
+   "dsd": {
+    "hit": 85,
+    "built": 220
+   },
+   "acd": {
+    "hit": 34,
+    "built": 68
+   },
+   "unate": {
+    "hit": 474,
+    "built": 74
+   },
+   "davio": {
+    "hit": 259,
+    "built": 168
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 202
+   }
+  }
+ },
+ {
+  "bench": "ex276",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 9,
+  "A0": 120,
+  "Q_I": 0.183178,
+  "dQ_output": 0.023927,
+  "dQ_archive": 0.023927,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 2,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 87,
+  "minA_L": 28,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 120,
+  "screen_seconds": 0.19,
+  "compile_seconds": 3.54,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex276",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 9,
+  "A0": 120,
+  "Q_I": 0.183178,
+  "dQ_output": 0.023927,
+  "dQ_archive": 0.023927,
+  "candidates": 14,
+  "cec_ok": 28,
+  "added": 2,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 87,
+  "minA_L": 28,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 120,
+  "screen_seconds": 37.83,
+  "compile_seconds": 6.96,
+  "solver_states": 10009,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 29472
+   },
+   "legacy_sub": {
+    "hit": 3579,
+    "built": 12257
+   },
+   "dsd": {
+    "hit": 6458,
+    "built": 13967
+   },
+   "symmetry": {
+    "hit": 633,
+    "built": 1266
+   },
+   "near": {
+    "hit": 882,
+    "built": 1764,
+    "too_large": 451
+   },
+   "acd": {
+    "hit": 1218,
+    "built": 2115
+   },
+   "davio": {
+    "hit": 3479,
+    "built": 2443
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 4500
+   },
+   "unate": {
+    "hit": 6160,
+    "built": 1218
+   },
+   "budget": {
+    "hit": 8,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex277",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 10,
+  "A0": 299,
+  "Q_I": 0.227759,
+  "dQ_output": 0.068231,
+  "dQ_archive": 0.068231,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 6,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 133,
+  "minA_L": 40,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 299,
+  "screen_seconds": 0.33,
+  "compile_seconds": 4.14,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex277",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 10,
+  "A0": 299,
+  "Q_I": 0.227759,
+  "dQ_output": 0.068231,
+  "dQ_archive": 0.068231,
+  "candidates": 12,
+  "cec_ok": 24,
+  "added": 6,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 133,
+  "minA_L": 40,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 299,
+  "screen_seconds": 8.93,
+  "compile_seconds": 9.39,
+  "solver_states": 280,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 834
+   },
+   "legacy_sub": {
+    "hit": 95,
+    "built": 609
+   },
+   "dsd": {
+    "hit": 84,
+    "built": 219
+   },
+   "acd": {
+    "hit": 34,
+    "built": 68
+   },
+   "unate": {
+    "hit": 570,
+    "built": 68
+   },
+   "davio": {
+    "hit": 281,
+    "built": 171
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 202
+   }
+  }
+ },
+ {
+  "bench": "ex277",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 10,
+  "A0": 299,
+  "Q_I": 0.227759,
+  "dQ_output": 0.068231,
+  "dQ_archive": 0.068231,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 6,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 133,
+  "minA_L": 40,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 299,
+  "screen_seconds": 0.36,
+  "compile_seconds": 4.19,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex277",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 10,
+  "A0": 299,
+  "Q_I": 0.227759,
+  "dQ_output": 0.068231,
+  "dQ_archive": 0.068231,
+  "candidates": 15,
+  "cec_ok": 30,
+  "added": 6,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 133,
+  "minA_L": 40,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 299,
+  "screen_seconds": 60.49,
+  "compile_seconds": 8.85,
+  "solver_states": 11276,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 33262
+   },
+   "legacy_sub": {
+    "hit": 3726,
+    "built": 13454
+   },
+   "dsd": {
+    "hit": 6608,
+    "built": 14213
+   },
+   "symmetry": {
+    "hit": 927,
+    "built": 1854
+   },
+   "near": {
+    "hit": 810,
+    "built": 1620,
+    "too_large": 485
+   },
+   "acd": {
+    "hit": 1058,
+    "built": 1790
+   },
+   "davio": {
+    "hit": 3635,
+    "built": 2579
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 4668
+   },
+   "unate": {
+    "hit": 6788,
+    "built": 1394
+   },
+   "budget": {
+    "hit": 61,
+    "built": 0
+   },
+   "ofd": {
+    "hit": 1,
+    "built": 2
+   }
+  }
+ },
+ {
+  "bench": "ex278",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 12,
+  "A0": 685,
+  "Q_I": 0.31762,
+  "dQ_output": 0.087632,
+  "dQ_archive": 0.087632,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 6,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 189,
+  "minA_L": 53,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 685,
+  "screen_seconds": 1.05,
+  "compile_seconds": 5.37,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex278",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 12,
+  "A0": 685,
+  "Q_I": 0.31762,
+  "dQ_output": 0.087632,
+  "dQ_archive": 0.087632,
+  "candidates": 12,
+  "cec_ok": 24,
+  "added": 7,
+  "added_v3": 1,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 189,
+  "minA_L": 53,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 685,
+  "screen_seconds": 20.96,
+  "compile_seconds": 12.64,
+  "solver_states": 290,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 864
+   },
+   "legacy_sub": {
+    "hit": 106,
+    "built": 610
+   },
+   "dsd": {
+    "hit": 84,
+    "built": 220
+   },
+   "acd": {
+    "hit": 34,
+    "built": 68
+   },
+   "unate": {
+    "hit": 658,
+    "built": 69
+   },
+   "davio": {
+    "hit": 294,
+    "built": 182
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 202
+   }
+  }
+ },
+ {
+  "bench": "ex278",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 12,
+  "A0": 685,
+  "Q_I": 0.31762,
+  "dQ_output": 0.087632,
+  "dQ_archive": 0.087632,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 7,
+  "added_v3": 1,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 189,
+  "minA_L": 53,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 685,
+  "screen_seconds": 1.15,
+  "compile_seconds": 5.42,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex278",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 12,
+  "A0": 685,
+  "Q_I": 0.31762,
+  "dQ_output": 0.087632,
+  "dQ_archive": 0.087632,
+  "candidates": 14,
+  "cec_ok": 28,
+  "added": 7,
+  "added_v3": 1,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 189,
+  "minA_L": 53,
+  "minA_source": "sqrt",
+  "bestA_at_L0": 685,
+  "screen_seconds": 61.52,
+  "compile_seconds": 10.94,
+  "solver_states": 9345,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 27427
+   },
+   "legacy_sub": {
+    "hit": 3309,
+    "built": 10275
+   },
+   "dsd": {
+    "hit": 5722,
+    "built": 11858
+   },
+   "symmetry": {
+    "hit": 1591,
+    "built": 3182
+   },
+   "near": {
+    "hit": 783,
+    "built": 1566,
+    "too_large": 315
+   },
+   "acd": {
+    "hit": 996,
+    "built": 1905
+   },
+   "davio": {
+    "hit": 2487,
+    "built": 1724
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 3600
+   },
+   "unate": {
+    "hit": 4604,
+    "built": 1544
+   },
+   "budget": {
+    "hit": 74,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex212",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 8,
+  "A0": 365,
+  "Q_I": 0.232919,
+  "dQ_output": 0.013132,
+  "dQ_archive": 0.013132,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 1,
+  "added_v3": 0,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 267,
+  "minA_L": 13,
+  "minA_source": "grouped",
+  "bestA_at_L0": 365,
+  "screen_seconds": 5.57,
+  "compile_seconds": 2.45,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex212",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 8,
+  "A0": 365,
+  "Q_I": 0.232919,
+  "dQ_output": 0.015966,
+  "dQ_archive": 0.015966,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 2,
+  "added_v3": 1,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 267,
+  "minA_L": 13,
+  "minA_source": "grouped",
+  "bestA_at_L0": 365,
+  "screen_seconds": 66.03,
+  "compile_seconds": 13.9,
+  "solver_states": 1141,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3414
+   },
+   "legacy_sub": {
+    "hit": 884,
+    "built": 2704
+   },
+   "dsd": {
+    "hit": 1648,
+    "built": 3355
+   },
+   "acd": {
+    "hit": 12,
+    "built": 24
+   },
+   "unate": {
+    "hit": 748,
+    "built": 68
+   },
+   "davio": {
+    "hit": 160,
+    "built": 84
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 84
+   },
+   "budget": {
+    "hit": 10,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex212",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 8,
+  "A0": 365,
+  "Q_I": 0.232919,
+  "dQ_output": 0.015966,
+  "dQ_archive": 0.015966,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 2,
+  "added_v3": 1,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 267,
+  "minA_L": 13,
+  "minA_source": "grouped",
+  "bestA_at_L0": 365,
+  "screen_seconds": 5.89,
+  "compile_seconds": 2.51,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex212",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 8,
+  "A0": 365,
+  "Q_I": 0.232919,
+  "dQ_output": 0.015966,
+  "dQ_archive": 0.015966,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 2,
+  "added_v3": 1,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 267,
+  "minA_L": 13,
+  "minA_source": "grouped",
+  "bestA_at_L0": 365,
+  "screen_seconds": 66.28,
+  "compile_seconds": 9.86,
+  "solver_states": 4162,
+  "per_method": {
+   "near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 12369
+   },
+   "legacy_sub": {
+    "hit": 2616,
+    "built": 7846
+   },
+   "dsd": {
+    "hit": 2847,
+    "built": 6508
+   },
+   "symmetry": {
+    "hit": 470,
+    "built": 933
+   },
+   "near": {
+    "hit": 193,
+    "built": 377,
+    "too_large": 105
+   },
+   "ofd": {
+    "hit": 642,
+    "built": 675
+   },
+   "acd": {
+    "hit": 307,
+    "built": 588
+   },
+   "unate": {
+    "hit": 5038,
+    "built": 793
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 1116
+   },
+   "davio": {
+    "hit": 1462,
+    "built": 834
+   },
+   "budget": {
+    "hit": 61,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex262",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 13,
+  "A0": 2916,
+  "Q_I": 0.571984,
+  "dQ_output": 1.111253,
+  "dQ_archive": 1.111253,
+  "candidates": 2,
+  "cec_ok": 4,
+  "added": 4,
+  "added_v3": 0,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 222,
+  "minA_L": 23,
+  "minA_source": "product",
+  "bestA_at_L0": 2916,
+  "screen_seconds": 0.53,
+  "compile_seconds": 2.09,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex262",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 13,
+  "A0": 2916,
+  "Q_I": 0.571984,
+  "dQ_output": 1.150444,
+  "dQ_archive": 1.150444,
+  "candidates": 9,
+  "cec_ok": 18,
+  "added": 12,
+  "added_v3": 8,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 222,
+  "minA_L": 23,
+  "minA_source": "product",
+  "bestA_at_L0": 2916,
+  "screen_seconds": 18.02,
+  "compile_seconds": 9.46,
+  "solver_states": 554,
+  "per_method": {
+   "split": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 6,
+    "front": 1
+   },
+   "used:legacy_sub": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 6,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 3,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1645
+   },
+   "legacy_sub": {
+    "hit": 191,
+    "built": 1087
+   },
+   "dsd": {
+    "hit": 338,
+    "built": 749
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "unate": {
+    "hit": 280,
+    "built": 35
+   },
+   "davio": {
+    "hit": 277,
+    "built": 146
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 160
+   }
+  }
+ },
+ {
+  "bench": "ex262",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 13,
+  "A0": 2916,
+  "Q_I": 0.571984,
+  "dQ_output": 1.128854,
+  "dQ_archive": 1.128854,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 6,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 222,
+  "minA_L": 23,
+  "minA_source": "product",
+  "bestA_at_L0": 2916,
+  "screen_seconds": 0.64,
+  "compile_seconds": 2.15,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex262",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 13,
+  "A0": 2916,
+  "Q_I": 0.571984,
+  "dQ_output": 1.150444,
+  "dQ_archive": 1.150444,
+  "candidates": 10,
+  "cec_ok": 20,
+  "added": 14,
+  "added_v3": 10,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 222,
+  "minA_L": 23,
+  "minA_source": "product",
+  "bestA_at_L0": 2916,
+  "screen_seconds": 32.33,
+  "compile_seconds": 7.38,
+  "solver_states": 1544,
+  "per_method": {
+   "split": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 8,
+    "front": 1
+   },
+   "used:legacy_sub": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 8,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:symmetry": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 6,
+    "front": 1
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 4589
+   },
+   "legacy_sub": {
+    "hit": 489,
+    "built": 2683
+   },
+   "dsd": {
+    "hit": 863,
+    "built": 1799
+   },
+   "symmetry": {
+    "hit": 815,
+    "built": 1630
+   },
+   "near": {
+    "hit": 7,
+    "built": 14,
+    "too_large": 28
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "unate": {
+    "hit": 440,
+    "built": 43
+   },
+   "davio": {
+    "hit": 382,
+    "built": 214
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 240
+   },
+   "budget": {
+    "hit": 2,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex281",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 13,
+  "A0": 2221,
+  "Q_I": 0.601859,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1009,
+  "minA_L": 26,
+  "minA_source": "input",
+  "bestA_at_L0": 2221,
+  "screen_seconds": 1.26,
+  "compile_seconds": 1.55,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex281",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 13,
+  "A0": 2221,
+  "Q_I": 0.601859,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1009,
+  "minA_L": 26,
+  "minA_source": "input",
+  "bestA_at_L0": 2221,
+  "screen_seconds": 38.2,
+  "compile_seconds": 10.16,
+  "solver_states": 466,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1394
+   },
+   "legacy_sub": {
+    "hit": 253,
+    "built": 1061
+   },
+   "dsd": {
+    "hit": 213,
+    "built": 509
+   },
+   "acd": {
+    "hit": 2,
+    "built": 4
+   },
+   "unate": {
+    "hit": 468,
+    "built": 54
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 136
+   },
+   "davio": {
+    "hit": 208,
+    "built": 127
+   },
+   "budget": {
+    "hit": 3,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex281",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 13,
+  "A0": 2221,
+  "Q_I": 0.601859,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1009,
+  "minA_L": 26,
+  "minA_source": "input",
+  "bestA_at_L0": 2221,
+  "screen_seconds": 1.58,
+  "compile_seconds": 1.6,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex281",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 13,
+  "A0": 2221,
+  "Q_I": 0.601859,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1009,
+  "minA_L": 26,
+  "minA_source": "input",
+  "bestA_at_L0": 2221,
+  "screen_seconds": 62.66,
+  "compile_seconds": 4.52,
+  "solver_states": 35091,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 105271
+   },
+   "legacy_sub": {
+    "hit": 6338,
+    "built": 8984
+   },
+   "dsd": {
+    "hit": 12521,
+    "built": 25077
+   },
+   "symmetry": {
+    "hit": 42734,
+    "built": 85468
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 9
+   },
+   "acd": {
+    "hit": 2,
+    "built": 4
+   },
+   "unate": {
+    "hit": 276,
+    "built": 38
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 60
+   },
+   "davio": {
+    "hit": 86,
+    "built": 53
+   },
+   "budget": {
+    "hit": 28,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex282",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 15,
+  "A0": 2881,
+  "Q_I": 0.76248,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1130,
+  "minA_L": 27,
+  "minA_source": "input",
+  "bestA_at_L0": 2881,
+  "screen_seconds": 2.18,
+  "compile_seconds": 2.33,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex282",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 15,
+  "A0": 2881,
+  "Q_I": 0.76248,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1130,
+  "minA_L": 27,
+  "minA_source": "input",
+  "bestA_at_L0": 2881,
+  "screen_seconds": 51.69,
+  "compile_seconds": 14.99,
+  "solver_states": 605,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1807
+   },
+   "legacy_sub": {
+    "hit": 367,
+    "built": 1337
+   },
+   "dsd": {
+    "hit": 372,
+    "built": 826
+   },
+   "acd": {
+    "hit": 4,
+    "built": 8
+   },
+   "unate": {
+    "hit": 476,
+    "built": 48
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 132
+   },
+   "davio": {
+    "hit": 208,
+    "built": 126
+   },
+   "budget": {
+    "hit": 3,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex282",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 15,
+  "A0": 2881,
+  "Q_I": 0.76248,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1130,
+  "minA_L": 27,
+  "minA_source": "input",
+  "bestA_at_L0": 2881,
+  "screen_seconds": 2.69,
+  "compile_seconds": 2.39,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex282",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 15,
+  "A0": 2881,
+  "Q_I": 0.76248,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1130,
+  "minA_L": 27,
+  "minA_source": "input",
+  "bestA_at_L0": 2881,
+  "screen_seconds": 64.05,
+  "compile_seconds": 11.16,
+  "solver_states": 27561,
+  "per_method": {
+   "split": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 0,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 0,
+    "front": 0
+   },
+   "used:ofd": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 0,
+    "front": 0
+   },
+   "used:symmetry": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 82677
+   },
+   "legacy_sub": {
+    "hit": 4996,
+    "built": 7186
+   },
+   "dsd": {
+    "hit": 9787,
+    "built": 19608
+   },
+   "symmetry": {
+    "hit": 33316,
+    "built": 66632
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 9
+   },
+   "acd": {
+    "hit": 2,
+    "built": 4
+   },
+   "unate": {
+    "hit": 244,
+    "built": 35
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   },
+   "davio": {
+    "hit": 85,
+    "built": 50
+   },
+   "ofd": {
+    "hit": 8,
+    "built": 4
+   },
+   "budget": {
+    "hit": 34,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex246",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 12,
+  "A0": 795,
+  "Q_I": 0.057101,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 2,
+  "cec_ok": 4,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 747,
+  "minA_L": 14,
+  "minA_source": "input",
+  "bestA_at_L0": 795,
+  "screen_seconds": 3.78,
+  "compile_seconds": 5.08,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex246",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 12,
+  "A0": 795,
+  "Q_I": 0.057101,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 9,
+  "cec_ok": 18,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 747,
+  "minA_L": 14,
+  "minA_source": "input",
+  "bestA_at_L0": 795,
+  "screen_seconds": 66.06,
+  "compile_seconds": 23.56,
+  "solver_states": 703,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 2107
+   },
+   "legacy_sub": {
+    "hit": 345,
+    "built": 1129
+   },
+   "dsd": {
+    "hit": 519,
+    "built": 1083
+   },
+   "acd": {
+    "hit": 12,
+    "built": 24
+   },
+   "unate": {
+    "hit": 224,
+    "built": 41
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 64
+   },
+   "davio": {
+    "hit": 112,
+    "built": 60
+   },
+   "budget": {
+    "hit": 2,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex246",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 12,
+  "A0": 795,
+  "Q_I": 0.057101,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 747,
+  "minA_L": 14,
+  "minA_source": "input",
+  "bestA_at_L0": 795,
+  "screen_seconds": 4.55,
+  "compile_seconds": 5.14,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex246",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 12,
+  "A0": 795,
+  "Q_I": 0.057101,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 12,
+  "cec_ok": 24,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 747,
+  "minA_L": 14,
+  "minA_source": "input",
+  "bestA_at_L0": 795,
+  "screen_seconds": 67.5,
+  "compile_seconds": 22.2,
+  "solver_states": 1117,
+  "per_method": {
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 0,
+    "front": 0
+   },
+   "used:symmetry": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3349
+   },
+   "legacy_sub": {
+    "hit": 421,
+    "built": 1981
+   },
+   "dsd": {
+    "hit": 661,
+    "built": 1423
+   },
+   "symmetry": {
+    "hit": 288,
+    "built": 576
+   },
+   "near": {
+    "hit": 29,
+    "built": 58,
+    "too_large": 16
+   },
+   "acd": {
+    "hit": 16,
+    "built": 32
+   },
+   "unate": {
+    "hit": 508,
+    "built": 105
+   },
+   "davio": {
+    "hit": 192,
+    "built": 107
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 132
+   },
+   "budget": {
+    "hit": 41,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex200",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 14,
+  "A0": 5537,
+  "Q_I": 0.369533,
+  "dQ_output": 0.056277,
+  "dQ_archive": 0.056277,
+  "candidates": 2,
+  "cec_ok": 4,
+  "added": 4,
+  "added_v3": 0,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 3504,
+  "minA_L": 16,
+  "minA_source": "count_rom",
+  "bestA_at_L0": 5537,
+  "screen_seconds": 6.67,
+  "compile_seconds": 6.91,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex200",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 14,
+  "A0": 5537,
+  "Q_I": 0.369533,
+  "dQ_output": 0.056535,
+  "dQ_archive": 0.056535,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 9,
+  "added_v3": 5,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 3503,
+  "minA_L": 16,
+  "minA_source": "v3_acd",
+  "bestA_at_L0": 5537,
+  "screen_seconds": 69.64,
+  "compile_seconds": 25.39,
+  "solver_states": 438,
+  "per_method": {
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1311
+   },
+   "acd": {
+    "hit": 7,
+    "built": 14
+   },
+   "legacy_sub": {
+    "hit": 257,
+    "built": 579
+   },
+   "dsd": {
+    "hit": 445,
+    "built": 908
+   },
+   "unate": {
+    "hit": 42,
+    "built": 10
+   },
+   "davio": {
+    "hit": 39,
+    "built": 24
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 32
+   },
+   "budget": {
+    "hit": 12,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex200",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 14,
+  "A0": 5537,
+  "Q_I": 0.369533,
+  "dQ_output": 0.056277,
+  "dQ_archive": 0.056277,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 6,
+  "added_v3": 2,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 3504,
+  "minA_L": 16,
+  "minA_source": "count_rom",
+  "bestA_at_L0": 5537,
+  "screen_seconds": 7.7,
+  "compile_seconds": 6.96,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex200",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 14,
+  "A0": 5537,
+  "Q_I": 0.369533,
+  "dQ_output": 0.056277,
+  "dQ_archive": 0.056277,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 9,
+  "added_v3": 5,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 3504,
+  "minA_L": 16,
+  "minA_source": "count_rom",
+  "bestA_at_L0": 5537,
+  "screen_seconds": 70.41,
+  "compile_seconds": 16.78,
+  "solver_states": 12466,
+  "per_method": {
+   "acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 36681
+   },
+   "symmetry": {
+    "hit": 1192,
+    "built": 2384
+   },
+   "near": {
+    "hit": 1421,
+    "built": 2842,
+    "too_large": 288
+   },
+   "legacy_sub": {
+    "hit": 6553,
+    "built": 14511
+   },
+   "ofd": {
+    "hit": 2146,
+    "built": 1616
+   },
+   "dsd": {
+    "hit": 7789,
+    "built": 18064
+   },
+   "acd": {
+    "hit": 1918,
+    "built": 3128
+   },
+   "unate": {
+    "hit": 10236,
+    "built": 341
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 4688
+   },
+   "davio": {
+    "hit": 3217,
+    "built": 1989
+   },
+   "budget": {
+    "hit": 113,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex273",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 16,
+  "A0": 21546,
+  "Q_I": 0.6521,
+  "dQ_output": 0.691502,
+  "dQ_archive": 0.691502,
+  "candidates": 2,
+  "cec_ok": 4,
+  "added": 4,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 643,
+  "minA_L": 49,
+  "minA_source": "product",
+  "bestA_at_L0": 21546,
+  "screen_seconds": 3.62,
+  "compile_seconds": 5.96,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex273",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 16,
+  "A0": 21546,
+  "Q_I": 0.6521,
+  "dQ_output": 0.698382,
+  "dQ_archive": 0.698382,
+  "candidates": 9,
+  "cec_ok": 18,
+  "added": 9,
+  "added_v3": 5,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 643,
+  "minA_L": 49,
+  "minA_source": "product",
+  "bestA_at_L0": 21546,
+  "screen_seconds": 68.45,
+  "compile_seconds": 29.87,
+  "solver_states": 450,
+  "per_method": {
+   "split": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:unate": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1344
+   },
+   "legacy_sub": {
+    "hit": 231,
+    "built": 957
+   },
+   "dsd": {
+    "hit": 375,
+    "built": 804
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "davio": {
+    "hit": 169,
+    "built": 93
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 96
+   },
+   "budget": {
+    "hit": 7,
+    "built": 0
+   },
+   "unate": {
+    "hit": 412,
+    "built": 13
+   }
+  }
+ },
+ {
+  "bench": "ex273",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 16,
+  "A0": 21546,
+  "Q_I": 0.6521,
+  "dQ_output": 0.693561,
+  "dQ_archive": 0.693561,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 5,
+  "added_v3": 1,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 643,
+  "minA_L": 49,
+  "minA_source": "product",
+  "bestA_at_L0": 21546,
+  "screen_seconds": 4.59,
+  "compile_seconds": 6.01,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex273",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 16,
+  "A0": 21546,
+  "Q_I": 0.6521,
+  "dQ_output": 0.698382,
+  "dQ_archive": 0.698382,
+  "candidates": 9,
+  "cec_ok": 18,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 643,
+  "minA_L": 49,
+  "minA_source": "product",
+  "bestA_at_L0": 21546,
+  "screen_seconds": 67.63,
+  "compile_seconds": 19.01,
+  "solver_states": 500,
+  "per_method": {
+   "split": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 3,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 0
+   },
+   "used:ofd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 2,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 4,
+    "cec_ok": 8,
+    "added": 3,
+    "front": 1
+   },
+   "used:symmetry": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1494
+   },
+   "legacy_sub": {
+    "hit": 253,
+    "built": 1047
+   },
+   "dsd": {
+    "hit": 417,
+    "built": 886
+   },
+   "symmetry": {
+    "hit": 68,
+    "built": 136
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 11
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "davio": {
+    "hit": 148,
+    "built": 81
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 84
+   },
+   "budget": {
+    "hit": 9,
+    "built": 0
+   },
+   "unate": {
+    "hit": 416,
+    "built": 12
+   },
+   "ofd": {
+    "hit": 4,
+    "built": 8
+   }
+  }
+ },
+ {
+  "bench": "ex293",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 15,
+  "A0": 16811,
+  "Q_I": 0.670053,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 8173,
+  "minA_L": 24,
+  "minA_source": "input",
+  "bestA_at_L0": 16811,
+  "screen_seconds": 9.88,
+  "compile_seconds": 7.81,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex293",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 15,
+  "A0": 16811,
+  "Q_I": 0.670053,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 8173,
+  "minA_L": 24,
+  "minA_source": "input",
+  "bestA_at_L0": 16811,
+  "screen_seconds": 83.72,
+  "compile_seconds": 37.3,
+  "solver_states": 103,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 309
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "legacy_sub": {
+    "hit": 5,
+    "built": 109
+   },
+   "davio": {
+    "hit": 72,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   },
+   "dsd": {
+    "hit": 22,
+    "built": 49
+   },
+   "budget": {
+    "hit": 7,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex293",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 15,
+  "A0": 16811,
+  "Q_I": 0.670053,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 8173,
+  "minA_L": 24,
+  "minA_source": "input",
+  "bestA_at_L0": 16811,
+  "screen_seconds": 14.99,
+  "compile_seconds": 7.87,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex293",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 15,
+  "A0": 16811,
+  "Q_I": 0.670053,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 8173,
+  "minA_L": 24,
+  "minA_source": "input",
+  "bestA_at_L0": 16811,
+  "screen_seconds": 79.92,
+  "compile_seconds": 20.73,
+  "solver_states": 472,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1416
+   },
+   "symmetry": {
+    "hit": 0,
+    "built": 0
+   },
+   "near": {
+    "hit": 16,
+    "built": 32,
+    "too_large": 10
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "legacy_sub": {
+    "hit": 14,
+    "built": 876
+   },
+   "davio": {
+    "hit": 157,
+    "built": 98
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 100
+   },
+   "dsd": {
+    "hit": 167,
+    "built": 350
+   },
+   "unate": {
+    "hit": 16,
+    "built": 0
+   },
+   "budget": {
+    "hit": 23,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex252",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 15,
+  "A0": 2344,
+  "Q_I": 0.103058,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1992,
+  "minA_L": 32,
+  "minA_source": "input",
+  "bestA_at_L0": 2344,
+  "screen_seconds": 4.9,
+  "compile_seconds": 6.04,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex252",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 15,
+  "A0": 2344,
+  "Q_I": 0.103058,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1992,
+  "minA_L": 32,
+  "minA_source": "input",
+  "bestA_at_L0": 2344,
+  "screen_seconds": 56.08,
+  "compile_seconds": 31.24,
+  "solver_states": 71,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 213
+   },
+   "acd": {
+    "hit": 2,
+    "built": 4
+   },
+   "legacy_sub": {
+    "hit": 2,
+    "built": 6
+   },
+   "unate": {
+    "hit": 48,
+    "built": 33
+   },
+   "davio": {
+    "hit": 61,
+    "built": 38
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   },
+   "dsd": {
+    "hit": 14,
+    "built": 30
+   }
+  }
+ },
+ {
+  "bench": "ex252",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 15,
+  "A0": 2344,
+  "Q_I": 0.103058,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1992,
+  "minA_L": 32,
+  "minA_source": "input",
+  "bestA_at_L0": 2344,
+  "screen_seconds": 6.6,
+  "compile_seconds": 6.09,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex252",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 15,
+  "A0": 2344,
+  "Q_I": 0.103058,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 1992,
+  "minA_L": 32,
+  "minA_source": "input",
+  "bestA_at_L0": 2344,
+  "screen_seconds": 75.22,
+  "compile_seconds": 27.33,
+  "solver_states": 97,
+  "per_method": {
+   "ofd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:ofd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:symmetry": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 291
+   },
+   "ofd": {
+    "hit": 29,
+    "built": 54
+   },
+   "legacy_sub": {
+    "hit": 4,
+    "built": 12
+   },
+   "symmetry": {
+    "hit": 10,
+    "built": 20
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 10
+   },
+   "acd": {
+    "hit": 4,
+    "built": 8
+   },
+   "unate": {
+    "hit": 60,
+    "built": 48
+   },
+   "davio": {
+    "hit": 113,
+    "built": 67
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 72
+   },
+   "dsd": {
+    "hit": 14,
+    "built": 32
+   },
+   "budget": {
+    "hit": 4,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex226",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 16,
+  "A0": 49425,
+  "Q_I": 0.315434,
+  "dQ_output": 0.161105,
+  "dQ_archive": 0.161105,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 2,
+  "added_v3": 0,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 28324,
+  "minA_L": 20,
+  "minA_source": "grouped",
+  "bestA_at_L0": 49425,
+  "screen_seconds": 9.8,
+  "compile_seconds": 9.96,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex226",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 16,
+  "A0": 49425,
+  "Q_I": 0.315434,
+  "dQ_output": 0.167178,
+  "dQ_archive": 0.167178,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 9,
+  "added_v3": 7,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 28092,
+  "minA_L": 23,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 49425,
+  "screen_seconds": 82.03,
+  "compile_seconds": 58.89,
+  "solver_states": 470,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 1
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1410
+   },
+   "legacy_sub": {
+    "hit": 274,
+    "built": 744
+   },
+   "dsd": {
+    "hit": 538,
+    "built": 1094
+   },
+   "acd": {
+    "hit": 4,
+    "built": 8
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 72
+   },
+   "davio": {
+    "hit": 92,
+    "built": 58
+   },
+   "unate": {
+    "hit": 144,
+    "built": 8
+   },
+   "budget": {
+    "hit": 15,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex226",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 16,
+  "A0": 49425,
+  "Q_I": 0.315434,
+  "dQ_output": 0.161105,
+  "dQ_archive": 0.161105,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 5,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 28324,
+  "minA_L": 20,
+  "minA_source": "grouped",
+  "bestA_at_L0": 49425,
+  "screen_seconds": 15.28,
+  "compile_seconds": 10.02,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex226",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 16,
+  "A0": 49425,
+  "Q_I": 0.315434,
+  "dQ_output": 0.161105,
+  "dQ_archive": 0.161105,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 10,
+  "added_v3": 8,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 28324,
+  "minA_L": 20,
+  "minA_source": "grouped",
+  "bestA_at_L0": 49425,
+  "screen_seconds": 88.5,
+  "compile_seconds": 38.97,
+  "solver_states": 2455,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 7365
+   },
+   "legacy_sub": {
+    "hit": 1067,
+    "built": 5275
+   },
+   "dsd": {
+    "hit": 1931,
+    "built": 4171
+   },
+   "symmetry": {
+    "hit": 30,
+    "built": 60
+   },
+   "near": {
+    "hit": 45,
+    "built": 90,
+    "too_large": 49
+   },
+   "acd": {
+    "hit": 2,
+    "built": 4
+   },
+   "budget": {
+    "hit": 37,
+    "built": 0
+   },
+   "davio": {
+    "hit": 895,
+    "built": 479
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 480
+   },
+   "unate": {
+    "hit": 412,
+    "built": 56
+   },
+   "ofd": {
+    "hit": 28,
+    "built": 44
+   }
+  }
+ },
+ {
+  "bench": "ex297",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "off",
+  "L0": 16,
+  "A0": 40401,
+  "Q_I": 0.203228,
+  "dQ_output": 0.89809,
+  "dQ_archive": 0.89809,
+  "candidates": 12,
+  "cec_ok": 24,
+  "added": 24,
+  "added_v3": 0,
+  "front_points": 11,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 7174,
+  "minA_L": 55,
+  "minA_source": "rotate",
+  "bestA_at_L0": 40401,
+  "screen_seconds": 16.65,
+  "compile_seconds": 60.8,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex297",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "shannon+unate+davio+dsd+acd+legacy_sub",
+  "L0": 16,
+  "A0": 40401,
+  "Q_I": 0.203228,
+  "dQ_output": 0.89809,
+  "dQ_archive": 0.89809,
+  "candidates": 17,
+  "cec_ok": 34,
+  "added": 30,
+  "added_v3": 6,
+  "front_points": 11,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 7174,
+  "minA_L": 55,
+  "minA_source": "rotate",
+  "bestA_at_L0": 40401,
+  "screen_seconds": 74.85,
+  "compile_seconds": 90.63,
+  "solver_states": 42,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 126
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "legacy_sub": {
+    "hit": 0,
+    "built": 70
+   },
+   "davio": {
+    "hit": 74,
+    "built": 56
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ },
+ {
+  "bench": "ex297",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "base",
+  "L0": 16,
+  "A0": 40401,
+  "Q_I": 0.203228,
+  "dQ_output": 0.89809,
+  "dQ_archive": 0.89809,
+  "candidates": 15,
+  "cec_ok": 30,
+  "added": 26,
+  "added_v3": 2,
+  "front_points": 11,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 7174,
+  "minA_L": 55,
+  "minA_source": "rotate",
+  "bestA_at_L0": 40401,
+  "screen_seconds": 18.88,
+  "compile_seconds": 60.86,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex297",
+  "set": "test",
+  "inputs": "team pareto",
+  "config": "all",
+  "L0": 16,
+  "A0": 40401,
+  "Q_I": 0.203228,
+  "dQ_output": 0.89809,
+  "dQ_archive": 0.89809,
+  "candidates": 17,
+  "cec_ok": 34,
+  "added": 30,
+  "added_v3": 6,
+  "front_points": 11,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 7174,
+  "minA_L": 55,
+  "minA_source": "rotate",
+  "bestA_at_L0": 40401,
+  "screen_seconds": 84.37,
+  "compile_seconds": 60.87,
+  "solver_states": 42,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 126
+   },
+   "symmetry": {
+    "hit": 0,
+    "built": 0
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 7
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "legacy_sub": {
+    "hit": 0,
+    "built": 70
+   },
+   "davio": {
+    "hit": 74,
+    "built": 56
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ }
+]
