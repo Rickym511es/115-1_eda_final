@@ -183,13 +183,13 @@ def methods_of(config):
     return frozenset() if config == "off" else screen_solver.parse_methods(config.replace("+", ","))
 
 
-def bench_tasks(bench, configs, store, seconds):
+def bench_tasks(bench, configs, store, seconds, options=None):
     """All configurations of one circuit in one process (they share compiled AIGs)."""
     measure_inputs(bench, store)
-    return [task(bench, c, store, seconds) for c in configs]
+    return [task(bench, c, store, seconds, options) for c in configs]
 
 
-def task(bench, config, store, seconds):
+def task(bench, config, store, seconds, options=None):
     """Build and compile one screen configuration of one circuit; the result is stored as JSON."""
     meta = store / "runs" / f"{bench}__{config}.json"
     if meta.exists():
@@ -200,7 +200,7 @@ def task(bench, config, store, seconds):
         cands = legacy.candidates(bench)
         info = {}
     else:
-        cands, info = legacy.extended_candidates(bench, methods_of(config), seconds)
+        cands, info = legacy.extended_candidates(bench, methods_of(config), seconds, **(options or {}))
     built = time.time() - t0
     rows = []
     t1 = time.time()
@@ -356,6 +356,8 @@ def main():
     ap.add_argument("--bench", nargs="+", required=True)
     ap.add_argument("--configs", nargs="+", default=["off", "all"])
     ap.add_argument("--seconds", type=float, default=60.0, help="screen v3 time limit per circuit")
+    ap.add_argument("--max-depth", type=int, help="screen v3 split/ACD/correction levels (default 2)")
+    ap.add_argument("--vars-per-level", type=int, help="screen v3 split variables per state (default 2)")
     ap.add_argument("-j", type=int, default=4)
     ap.add_argument("--report-only", action="store_true")
     args = ap.parse_args()
@@ -365,15 +367,17 @@ def main():
         methods_of(c)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    options = {k: v for k, v in (("max_depth", args.max_depth), ("vars_per_level", args.vars_per_level))
+               if v is not None}
     abc_bin = Path(lib.ABC)
     (out / "run.json").write_text(json.dumps({
-        "bench": args.bench, "configs": args.configs, "seconds": args.seconds, "jobs": args.j,
+        "bench": args.bench, "configs": args.configs, "seconds": args.seconds, "options": options, "jobs": args.j,
         "abc": str(abc_bin), "abc_sha256": sha(abc_bin.read_bytes()) if abc_bin.is_file() else "",
         "python": sys.version, "platform": platform.platform(), "seed": "none (deterministic up to the time limit)",
         "command": " ".join(sys.argv)}, indent=2) + "\n")
     if not args.report_only:
         with ProcessPoolExecutor(args.j) as ex:
-            jobs = {ex.submit(bench_tasks, b, args.configs, out, args.seconds): b for b in args.bench}
+            jobs = {ex.submit(bench_tasks, b, args.configs, out, args.seconds, options): b for b in args.bench}
             for f in as_completed(jobs):
                 for r in f.result():
                     print(f"{r['bench']} {r['config']}: {len(r['candidates'])} candidates, build "
