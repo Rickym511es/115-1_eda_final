@@ -51,7 +51,7 @@ python3 area/area_v2/tools/run_flow.py --bench ex275 --from-truth \
 | `near` | 成對輸入（及全部輸入）的近似自對偶 G，加上完整修正 `E = F ^ G` |
 | `legacy_sub` | 在子表重新檢查原有的旋轉、可互換輸入、算術與 ROM |
 
-開啟方式（`all` 或逗號分隔的名稱；只寫 `base` 時只用 v3 的基礎建構，供歸因比較；`--screen-seconds` 是每題的時間上限，預設 60 秒）。validation 選出的設定是 `shannon,unate,davio,dsd,acd,legacy_sub`；Area search 層級尚未驗證，所以預設仍為關閉：
+開啟方式（`all` 或逗號分隔的名稱；只寫 `base` 時只用 v3 的基礎建構，供歸因比較；`--screen-seconds` 是每題的時間上限，預設 60 秒）。在 15 題上單項最佳是 `shannon,davio`（相對原版 screen 淨 ΔQ×1e3 +80.6），預設仍為關閉：
 
 ```sh
 python3 area/area_v2/tools/run_flow.py --out runs/v3_all --screen-methods all

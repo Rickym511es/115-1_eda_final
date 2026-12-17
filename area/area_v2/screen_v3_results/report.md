@@ -351,72 +351,225 @@
 | circuit | set | inputs | config | L0/A0 | dQx1e3 output | dQx1e3 archive | CEC ok | added (v3) | front (v3) | min A @ L | best A at L<=L0 | screen s | compile s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ex275 | test | team pareto | off | 7/43 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.06 | 3.63 |
-| ex275 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 7/43 | 0.0 | 0.0 | 24 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 1.27 | 8.52 |
 | ex275 | test | team pareto | base | 7/43 | 0.0 | 0.0 | 16 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.07 | 3.68 |
+| ex275 | test | team pareto | shannon | 7/43 | 0.0 | 0.0 | 20 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.1 | 5.05 |
+| ex275 | test | team pareto | shannon+unate | 7/43 | 0.0 | 0.0 | 20 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.13 | 5.07 |
+| ex275 | test | team pareto | shannon+davio | 7/43 | 0.0 | 0.0 | 20 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.21 | 5.05 |
+| ex275 | test | team pareto | shannon+ofd | 7/43 | 0.0 | 0.0 | 20 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.11 | 3.66 |
+| ex275 | test | team pareto | shannon+dsd | 7/43 | 0.0 | 0.0 | 20 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.35 | 4.33 |
+| ex275 | test | team pareto | shannon+acd | 7/43 | 0.0 | 0.0 | 22 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.18 | 5.78 |
+| ex275 | test | team pareto | shannon+symmetry | 7/43 | 0.0 | 0.0 | 20 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.11 | 3.63 |
+| ex275 | test | team pareto | shannon+near | 7/43 | 0.0 | 0.0 | 22 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.55 | 6.0 |
+| ex275 | test | team pareto | shannon+legacy_sub | 7/43 | 0.0 | 0.0 | 20 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 0.16 | 5.03 |
+| ex275 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 7/43 | 0.0 | 0.0 | 24 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 1.27 | 8.52 |
 | ex275 | test | team pareto | all | 7/43 | 0.0 | 0.0 | 26 | 0 (0) | 0 (0) | 42 @ 8 (input) | 43 | 7.51 | 6.18 |
 | ex276 | test | team pareto | off | 9/120 | 23.9 | 23.9 | 10 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 0.18 | 3.48 |
-| ex276 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 9/120 | 23.9 | 23.9 | 24 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 4.75 | 8.44 |
 | ex276 | test | team pareto | base | 9/120 | 23.9 | 23.9 | 16 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 0.19 | 3.54 |
+| ex276 | test | team pareto | shannon | 9/120 | 23.9 | 23.9 | 20 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 0.28 | 4.97 |
+| ex276 | test | team pareto | shannon+unate | 9/120 | 23.9 | 23.9 | 20 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 0.34 | 4.94 |
+| ex276 | test | team pareto | shannon+davio | 9/120 | 23.9 | 23.9 | 20 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 0.56 | 4.93 |
+| ex276 | test | team pareto | shannon+ofd | 9/120 | 23.9 | 23.9 | 20 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 0.32 | 3.52 |
+| ex276 | test | team pareto | shannon+dsd | 9/120 | 23.9 | 23.9 | 20 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 1.03 | 5.03 |
+| ex276 | test | team pareto | shannon+acd | 9/120 | 23.9 | 23.9 | 24 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 0.5 | 6.5 |
+| ex276 | test | team pareto | shannon+symmetry | 9/120 | 23.9 | 23.9 | 20 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 0.32 | 3.48 |
+| ex276 | test | team pareto | shannon+near | 9/120 | 23.9 | 23.9 | 22 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 2.5 | 5.72 |
+| ex276 | test | team pareto | shannon+legacy_sub | 9/120 | 23.9 | 23.9 | 20 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 0.4 | 4.98 |
+| ex276 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 9/120 | 23.9 | 23.9 | 24 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 4.75 | 8.44 |
 | ex276 | test | team pareto | all | 9/120 | 23.9 | 23.9 | 28 | 2 (0) | 2 (0) | 87 @ 28 (sqrt) | 120 | 37.83 | 6.96 |
 | ex277 | test | team pareto | off | 10/299 | 68.2 | 68.2 | 10 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 0.33 | 4.14 |
-| ex277 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 10/299 | 68.2 | 68.2 | 24 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 8.93 | 9.39 |
 | ex277 | test | team pareto | base | 10/299 | 68.2 | 68.2 | 16 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 0.36 | 4.19 |
+| ex277 | test | team pareto | shannon | 10/299 | 68.2 | 68.2 | 20 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 0.55 | 5.8 |
+| ex277 | test | team pareto | shannon+unate | 10/299 | 68.2 | 68.2 | 20 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 0.7 | 5.79 |
+| ex277 | test | team pareto | shannon+davio | 10/299 | 68.2 | 68.2 | 18 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 1.08 | 4.95 |
+| ex277 | test | team pareto | shannon+ofd | 10/299 | 68.2 | 68.2 | 20 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 0.63 | 4.18 |
+| ex277 | test | team pareto | shannon+dsd | 10/299 | 68.2 | 68.2 | 20 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 1.65 | 4.97 |
+| ex277 | test | team pareto | shannon+acd | 10/299 | 68.2 | 68.2 | 24 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 1.19 | 7.4 |
+| ex277 | test | team pareto | shannon+symmetry | 10/299 | 68.2 | 68.2 | 20 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 0.6 | 4.14 |
+| ex277 | test | team pareto | shannon+near | 10/299 | 68.2 | 68.2 | 24 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 15.24 | 7.55 |
+| ex277 | test | team pareto | shannon+legacy_sub | 10/299 | 68.2 | 68.2 | 20 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 0.86 | 5.81 |
+| ex277 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 10/299 | 68.2 | 68.2 | 24 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 8.93 | 9.39 |
 | ex277 | test | team pareto | all | 10/299 | 68.2 | 68.2 | 30 | 6 (0) | 2 (0) | 133 @ 40 (sqrt) | 299 | 60.49 | 8.85 |
 | ex278 | test | team pareto | off | 12/685 | 87.6 | 87.6 | 10 | 6 (0) | 2 (0) | 189 @ 53 (sqrt) | 685 | 1.05 | 5.37 |
-| ex278 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 12/685 | 87.6 | 87.6 | 24 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 20.96 | 12.64 |
 | ex278 | test | team pareto | base | 12/685 | 87.6 | 87.6 | 16 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 1.15 | 5.42 |
+| ex278 | test | team pareto | shannon | 12/685 | 87.6 | 87.6 | 20 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 1.72 | 7.61 |
+| ex278 | test | team pareto | shannon+unate | 12/685 | 87.6 | 87.6 | 20 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 2.27 | 7.57 |
+| ex278 | test | team pareto | shannon+davio | 12/685 | 87.6 | 87.6 | 20 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 3.03 | 7.62 |
+| ex278 | test | team pareto | shannon+ofd | 12/685 | 87.6 | 87.6 | 20 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 1.99 | 5.41 |
+| ex278 | test | team pareto | shannon+dsd | 12/685 | 87.6 | 87.6 | 20 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 3.36 | 7.54 |
+| ex278 | test | team pareto | shannon+acd | 12/685 | 87.6 | 87.6 | 24 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 3.2 | 9.75 |
+| ex278 | test | team pareto | shannon+symmetry | 12/685 | 87.6 | 87.6 | 20 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 1.8 | 5.37 |
+| ex278 | test | team pareto | shannon+near | 12/685 | 87.6 | 87.6 | 24 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 37.73 | 9.86 |
+| ex278 | test | team pareto | shannon+legacy_sub | 12/685 | 87.6 | 87.6 | 20 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 2.36 | 7.64 |
+| ex278 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 12/685 | 87.6 | 87.6 | 24 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 20.96 | 12.64 |
 | ex278 | test | team pareto | all | 12/685 | 87.6 | 87.6 | 28 | 7 (1) | 2 (0) | 189 @ 53 (sqrt) | 685 | 61.52 | 10.94 |
 | ex212 | test | team pareto | off | 8/365 | 13.1 | 13.1 | 2 | 1 (0) | 1 (0) | 267 @ 13 (grouped) | 365 | 5.57 | 2.45 |
-| ex212 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 8/365 | 16.0 | 16.0 | 12 | 2 (1) | 2 (1) | 267 @ 13 (grouped) | 365 | 66.03 | 13.9 |
 | ex212 | test | team pareto | base | 8/365 | 16.0 | 16.0 | 8 | 2 (1) | 2 (1) | 267 @ 13 (grouped) | 365 | 5.89 | 2.51 |
+| ex212 | test | team pareto | shannon | 8/365 | 16.0 | 16.0 | 10 | 3 (2) | 2 (1) | 267 @ 13 (grouped) | 365 | 7.66 | 4.74 |
+| ex212 | test | team pareto | shannon+unate | 8/365 | 16.0 | 16.0 | 10 | 2 (1) | 2 (1) | 267 @ 13 (grouped) | 365 | 7.89 | 4.72 |
+| ex212 | test | team pareto | shannon+davio | 8/365 | 16.0 | 16.0 | 10 | 2 (1) | 2 (1) | 267 @ 13 (grouped) | 365 | 8.98 | 4.75 |
+| ex212 | test | team pareto | shannon+ofd | 8/365 | 16.0 | 16.0 | 10 | 3 (2) | 2 (1) | 267 @ 13 (grouped) | 365 | 10.36 | 4.73 |
+| ex212 | test | team pareto | shannon+dsd | 8/365 | 16.0 | 16.0 | 12 | 4 (3) | 2 (1) | 267 @ 13 (grouped) | 365 | 11.48 | 7.19 |
+| ex212 | test | team pareto | shannon+acd | 8/365 | 16.0 | 16.0 | 10 | 3 (2) | 2 (1) | 267 @ 13 (grouped) | 365 | 9.49 | 4.81 |
+| ex212 | test | team pareto | shannon+symmetry | 8/365 | 16.0 | 16.0 | 10 | 3 (2) | 2 (1) | 267 @ 13 (grouped) | 365 | 7.65 | 2.47 |
+| ex212 | test | team pareto | shannon+near | 8/365 | 16.0 | 16.0 | 12 | 2 (1) | 2 (1) | 267 @ 13 (grouped) | 365 | 54.17 | 7.33 |
+| ex212 | test | team pareto | shannon+legacy_sub | 8/365 | 16.0 | 16.0 | 10 | 3 (2) | 2 (1) | 267 @ 13 (grouped) | 365 | 9.96 | 4.95 |
+| ex212 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 8/365 | 16.0 | 16.0 | 12 | 2 (1) | 2 (1) | 267 @ 13 (grouped) | 365 | 66.03 | 13.9 |
 | ex212 | test | team pareto | all | 8/365 | 16.0 | 16.0 | 14 | 2 (1) | 2 (1) | 267 @ 13 (grouped) | 365 | 66.28 | 9.86 |
 | ex262 | test | team pareto | off | 13/2916 | 1111.3 | 1111.3 | 4 | 4 (0) | 1 (0) | 222 @ 23 (product) | 2916 | 0.53 | 2.09 |
-| ex262 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 13/2916 | 1150.4 | 1150.4 | 18 | 12 (8) | 3 (2) | 222 @ 23 (product) | 2916 | 18.02 | 9.46 |
 | ex262 | test | team pareto | base | 13/2916 | 1128.9 | 1128.9 | 10 | 6 (2) | 2 (1) | 222 @ 23 (product) | 2916 | 0.64 | 2.15 |
+| ex262 | test | team pareto | shannon | 13/2916 | 1128.9 | 1128.9 | 12 | 7 (3) | 2 (1) | 222 @ 23 (product) | 2916 | 1.59 | 3.12 |
+| ex262 | test | team pareto | shannon+unate | 13/2916 | 1128.9 | 1128.9 | 12 | 7 (3) | 2 (1) | 222 @ 23 (product) | 2916 | 1.83 | 3.14 |
+| ex262 | test | team pareto | shannon+davio | 13/2916 | 1128.9 | 1128.9 | 12 | 6 (2) | 2 (1) | 222 @ 23 (product) | 2916 | 3.28 | 3.14 |
+| ex262 | test | team pareto | shannon+ofd | 13/2916 | 1128.9 | 1128.9 | 12 | 7 (3) | 2 (1) | 222 @ 23 (product) | 2916 | 1.95 | 3.2 |
+| ex262 | test | team pareto | shannon+dsd | 13/2916 | 1128.9 | 1128.9 | 14 | 8 (4) | 2 (1) | 222 @ 23 (product) | 2916 | 4.69 | 4.14 |
+| ex262 | test | team pareto | shannon+acd | 13/2916 | 1128.9 | 1128.9 | 12 | 7 (3) | 2 (1) | 222 @ 23 (product) | 2916 | 1.76 | 2.11 |
+| ex262 | test | team pareto | shannon+symmetry | 13/2916 | 1128.9 | 1128.9 | 14 | 7 (3) | 2 (1) | 222 @ 23 (product) | 2916 | 1.89 | 4.41 |
+| ex262 | test | team pareto | shannon+near | 13/2916 | 1128.9 | 1128.9 | 12 | 7 (3) | 2 (1) | 222 @ 23 (product) | 2916 | 1.56 | 2.09 |
+| ex262 | test | team pareto | shannon+legacy_sub | 13/2916 | 1128.9 | 1128.9 | 16 | 8 (4) | 2 (1) | 222 @ 23 (product) | 2916 | 2.23 | 5.35 |
+| ex262 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 13/2916 | 1150.4 | 1150.4 | 18 | 12 (8) | 3 (2) | 222 @ 23 (product) | 2916 | 18.02 | 9.46 |
 | ex262 | test | team pareto | all | 13/2916 | 1150.4 | 1150.4 | 20 | 14 (10) | 3 (2) | 222 @ 23 (product) | 2916 | 32.33 | 7.38 |
 | ex281 | test | team pareto | off | 13/2221 | 0.0 | 0.0 | 2 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 1.26 | 1.55 |
-| ex281 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 13/2221 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 38.2 | 10.16 |
 | ex281 | test | team pareto | base | 13/2221 | 0.0 | 0.0 | 8 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 1.58 | 1.6 |
+| ex281 | test | team pareto | shannon | 13/2221 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 4.31 | 2.94 |
+| ex281 | test | team pareto | shannon+unate | 13/2221 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 4.56 | 2.87 |
+| ex281 | test | team pareto | shannon+davio | 13/2221 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 8.49 | 5.83 |
+| ex281 | test | team pareto | shannon+ofd | 13/2221 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 4.71 | 1.58 |
+| ex281 | test | team pareto | shannon+dsd | 13/2221 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 12.64 | 4.37 |
+| ex281 | test | team pareto | shannon+acd | 13/2221 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 4.53 | 1.55 |
+| ex281 | test | team pareto | shannon+symmetry | 13/2221 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 3.99 | 1.55 |
+| ex281 | test | team pareto | shannon+near | 13/2221 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 3.99 | 1.56 |
+| ex281 | test | team pareto | shannon+legacy_sub | 13/2221 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 5.94 | 2.89 |
+| ex281 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 13/2221 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 38.2 | 10.16 |
 | ex281 | test | team pareto | all | 13/2221 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 1009 @ 26 (input) | 2221 | 62.66 | 4.52 |
 | ex282 | test | team pareto | off | 15/2881 | 0.0 | 0.0 | 2 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 2.18 | 2.33 |
-| ex282 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 15/2881 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 51.69 | 14.99 |
 | ex282 | test | team pareto | base | 15/2881 | 0.0 | 0.0 | 8 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 2.69 | 2.39 |
+| ex282 | test | team pareto | shannon | 15/2881 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 7.35 | 4.26 |
+| ex282 | test | team pareto | shannon+unate | 15/2881 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 8.02 | 4.64 |
+| ex282 | test | team pareto | shannon+davio | 15/2881 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 11.91 | 6.29 |
+| ex282 | test | team pareto | shannon+ofd | 15/2881 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 8.54 | 2.35 |
+| ex282 | test | team pareto | shannon+dsd | 15/2881 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 20.35 | 6.33 |
+| ex282 | test | team pareto | shannon+acd | 15/2881 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 7.81 | 2.33 |
+| ex282 | test | team pareto | shannon+symmetry | 15/2881 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 6.74 | 2.33 |
+| ex282 | test | team pareto | shannon+near | 15/2881 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 6.87 | 2.33 |
+| ex282 | test | team pareto | shannon+legacy_sub | 15/2881 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 10.5 | 4.31 |
+| ex282 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 15/2881 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 51.69 | 14.99 |
 | ex282 | test | team pareto | all | 15/2881 | 0.0 | 0.0 | 16 | 0 (0) | 0 (0) | 1130 @ 27 (input) | 2881 | 64.05 | 11.16 |
 | ex246 | test | team pareto | off | 12/795 | 0.0 | 0.0 | 4 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 3.78 | 5.08 |
-| ex246 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 12/795 | 0.0 | 0.0 | 18 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 66.06 | 23.56 |
 | ex246 | test | team pareto | base | 12/795 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 4.55 | 5.14 |
+| ex246 | test | team pareto | shannon | 12/795 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 10.25 | 7.58 |
+| ex246 | test | team pareto | shannon+unate | 12/795 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 10.88 | 7.58 |
+| ex246 | test | team pareto | shannon+davio | 12/795 | 0.0 | 0.0 | 16 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 14.41 | 12.86 |
+| ex246 | test | team pareto | shannon+ofd | 12/795 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 9.28 | 5.1 |
+| ex246 | test | team pareto | shannon+dsd | 12/795 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 11.79 | 10.62 |
+| ex246 | test | team pareto | shannon+acd | 12/795 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 13.97 | 10.04 |
+| ex246 | test | team pareto | shannon+symmetry | 12/795 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 10.71 | 10.15 |
+| ex246 | test | team pareto | shannon+near | 12/795 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 48.82 | 10.47 |
+| ex246 | test | team pareto | shannon+legacy_sub | 12/795 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 10.73 | 5.08 |
+| ex246 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 12/795 | 0.0 | 0.0 | 18 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 66.06 | 23.56 |
 | ex246 | test | team pareto | all | 12/795 | 0.0 | 0.0 | 24 | 0 (0) | 0 (0) | 747 @ 14 (input) | 795 | 67.5 | 22.2 |
 | ex200 | test | team pareto | off | 14/5537 | 56.3 | 56.3 | 4 | 4 (0) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 6.67 | 6.91 |
-| ex200 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 14/5537 | 56.5 | 56.5 | 14 | 9 (5) | 1 (1) | 3503 @ 16 (v3_acd) | 5537 | 69.64 | 25.39 |
 | ex200 | test | team pareto | base | 14/5537 | 56.3 | 56.3 | 10 | 6 (2) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 7.7 | 6.96 |
+| ex200 | test | team pareto | shannon | 14/5537 | 56.3 | 56.3 | 12 | 7 (3) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 12.91 | 10.52 |
+| ex200 | test | team pareto | shannon+unate | 14/5537 | 56.3 | 56.3 | 12 | 7 (3) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 13.0 | 10.42 |
+| ex200 | test | team pareto | shannon+davio | 14/5537 | 56.3 | 56.3 | 12 | 7 (3) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 18.81 | 10.42 |
+| ex200 | test | team pareto | shannon+ofd | 14/5537 | 56.3 | 56.3 | 12 | 7 (3) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 17.83 | 10.46 |
+| ex200 | test | team pareto | shannon+dsd | 14/5537 | 56.3 | 56.3 | 12 | 7 (3) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 30.19 | 10.41 |
+| ex200 | test | team pareto | shannon+acd | 14/5537 | 56.5 | 56.5 | 14 | 9 (5) | 1 (1) | 3503 @ 16 (v3_acd) | 5537 | 21.78 | 13.6 |
+| ex200 | test | team pareto | shannon+symmetry | 14/5537 | 56.3 | 56.3 | 12 | 7 (3) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 12.82 | 6.93 |
+| ex200 | test | team pareto | shannon+near | 14/5537 | 56.3 | 56.3 | 14 | 7 (3) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 69.21 | 14.43 |
+| ex200 | test | team pareto | shannon+legacy_sub | 14/5537 | 56.3 | 56.3 | 12 | 7 (3) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 19.04 | 10.59 |
+| ex200 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 14/5537 | 56.5 | 56.5 | 14 | 9 (5) | 1 (1) | 3503 @ 16 (v3_acd) | 5537 | 69.64 | 25.39 |
 | ex200 | test | team pareto | all | 14/5537 | 56.3 | 56.3 | 16 | 9 (5) | 1 (0) | 3504 @ 16 (count_rom) | 5537 | 70.41 | 16.78 |
 | ex273 | test | team pareto | off | 16/21546 | 691.5 | 691.5 | 4 | 4 (0) | 2 (0) | 643 @ 49 (product) | 21546 | 3.62 | 5.96 |
-| ex273 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 16/21546 | 698.4 | 698.4 | 18 | 9 (5) | 3 (1) | 643 @ 49 (product) | 21546 | 68.45 | 29.87 |
 | ex273 | test | team pareto | base | 16/21546 | 693.6 | 693.6 | 10 | 5 (1) | 3 (1) | 643 @ 49 (product) | 21546 | 4.59 | 6.01 |
+| ex273 | test | team pareto | shannon | 16/21546 | 693.6 | 693.6 | 12 | 5 (1) | 3 (1) | 643 @ 49 (product) | 21546 | 12.03 | 9.73 |
+| ex273 | test | team pareto | shannon+unate | 16/21546 | 693.6 | 693.6 | 12 | 5 (1) | 3 (1) | 643 @ 49 (product) | 21546 | 11.53 | 9.46 |
+| ex273 | test | team pareto | shannon+davio | 16/21546 | 745.4 | 745.4 | 12 | 7 (3) | 4 (2) | 643 @ 49 (product) | 21546 | 22.67 | 9.41 |
+| ex273 | test | team pareto | shannon+ofd | 16/21546 | 693.6 | 693.6 | 12 | 5 (1) | 3 (1) | 643 @ 49 (product) | 21546 | 12.79 | 5.98 |
+| ex273 | test | team pareto | shannon+dsd | 16/21546 | 693.6 | 693.6 | 14 | 5 (1) | 3 (1) | 643 @ 49 (product) | 21546 | 35.72 | 14.96 |
+| ex273 | test | team pareto | shannon+acd | 16/21546 | 693.6 | 693.6 | 12 | 5 (1) | 3 (1) | 643 @ 49 (product) | 21546 | 12.37 | 5.97 |
+| ex273 | test | team pareto | shannon+symmetry | 16/21546 | 693.6 | 693.6 | 12 | 5 (1) | 3 (1) | 643 @ 49 (product) | 21546 | 11.05 | 5.97 |
+| ex273 | test | team pareto | shannon+near | 16/21546 | 693.6 | 693.6 | 12 | 5 (1) | 3 (1) | 643 @ 49 (product) | 21546 | 11.28 | 5.97 |
+| ex273 | test | team pareto | shannon+legacy_sub | 16/21546 | 693.6 | 693.6 | 14 | 9 (5) | 3 (1) | 643 @ 49 (product) | 21546 | 13.28 | 12.87 |
+| ex273 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 16/21546 | 698.4 | 698.4 | 18 | 9 (5) | 3 (1) | 643 @ 49 (product) | 21546 | 68.45 | 29.87 |
 | ex273 | test | team pareto | all | 16/21546 | 698.4 | 698.4 | 18 | 8 (4) | 3 (1) | 643 @ 49 (product) | 21546 | 67.63 | 19.01 |
 | ex293 | test | team pareto | off | 15/16811 | 0.0 | 0.0 | 2 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 9.88 | 7.81 |
-| ex293 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 83.72 | 37.3 |
 | ex293 | test | team pareto | base | 15/16811 | 0.0 | 0.0 | 8 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 14.99 | 7.87 |
+| ex293 | test | team pareto | shannon | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 29.39 | 13.2 |
+| ex293 | test | team pareto | shannon+unate | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 29.31 | 7.85 |
+| ex293 | test | team pareto | shannon+davio | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 69.23 | 13.59 |
+| ex293 | test | team pareto | shannon+ofd | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 32.69 | 7.83 |
+| ex293 | test | team pareto | shannon+dsd | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 32.61 | 7.83 |
+| ex293 | test | team pareto | shannon+acd | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 31.11 | 7.83 |
+| ex293 | test | team pareto | shannon+symmetry | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 29.45 | 7.83 |
+| ex293 | test | team pareto | shannon+near | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 29.3 | 7.83 |
+| ex293 | test | team pareto | shannon+legacy_sub | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 29.38 | 7.83 |
+| ex293 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 15/16811 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 83.72 | 37.3 |
 | ex293 | test | team pareto | all | 15/16811 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 8173 @ 24 (input) | 16811 | 79.92 | 20.73 |
 | ex252 | test | team pareto | off | 15/2344 | 0.0 | 0.0 | 2 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 4.9 | 6.04 |
-| ex252 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 15/2344 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 56.08 | 31.24 |
 | ex252 | test | team pareto | base | 15/2344 | 0.0 | 0.0 | 8 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 6.6 | 6.09 |
+| ex252 | test | team pareto | shannon | 15/2344 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 19.69 | 11.75 |
+| ex252 | test | team pareto | shannon+unate | 15/2344 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 17.74 | 11.53 |
+| ex252 | test | team pareto | shannon+davio | 15/2344 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 39.47 | 17.47 |
+| ex252 | test | team pareto | shannon+ofd | 15/2344 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 25.07 | 17.03 |
+| ex252 | test | team pareto | shannon+dsd | 15/2344 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 21.04 | 6.06 |
+| ex252 | test | team pareto | shannon+acd | 15/2344 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 20.01 | 16.7 |
+| ex252 | test | team pareto | shannon+symmetry | 15/2344 | 0.0 | 0.0 | 14 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 21.39 | 21.19 |
+| ex252 | test | team pareto | shannon+near | 15/2344 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 18.25 | 6.05 |
+| ex252 | test | team pareto | shannon+legacy_sub | 15/2344 | 0.0 | 0.0 | 10 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 19.76 | 11.22 |
+| ex252 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 15/2344 | 0.0 | 0.0 | 12 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 56.08 | 31.24 |
 | ex252 | test | team pareto | all | 15/2344 | 0.0 | 0.0 | 16 | 0 (0) | 0 (0) | 1992 @ 32 (input) | 2344 | 75.22 | 27.33 |
 | ex226 | test | team pareto | off | 16/49425 | 161.1 | 161.1 | 2 | 2 (0) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 9.8 | 9.96 |
-| ex226 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 16/49425 | 167.2 | 167.2 | 12 | 9 (7) | 2 (1) | 28092 @ 23 (v3_split) | 49425 | 82.03 | 58.89 |
 | ex226 | test | team pareto | base | 16/49425 | 161.1 | 161.1 | 8 | 5 (3) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 15.28 | 10.02 |
+| ex226 | test | team pareto | shannon | 16/49425 | 161.1 | 161.1 | 8 | 5 (3) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 39.19 | 9.97 |
+| ex226 | test | team pareto | shannon+unate | 16/49425 | 161.1 | 161.1 | 8 | 5 (3) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 44.75 | 9.97 |
+| ex226 | test | team pareto | shannon+davio | 16/49425 | 167.3 | 167.3 | 14 | 11 (9) | 3 (2) | 28095 @ 23 (v3_split) | 49425 | 71.67 | 36.62 |
+| ex226 | test | team pareto | shannon+ofd | 16/49425 | 161.1 | 161.1 | 8 | 5 (3) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 39.81 | 9.97 |
+| ex226 | test | team pareto | shannon+dsd | 16/49425 | 161.1 | 161.1 | 10 | 6 (4) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 60.64 | 9.99 |
+| ex226 | test | team pareto | shannon+acd | 16/49425 | 161.1 | 161.1 | 8 | 5 (3) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 36.44 | 9.97 |
+| ex226 | test | team pareto | shannon+symmetry | 16/49425 | 161.1 | 161.1 | 8 | 5 (3) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 37.43 | 9.97 |
+| ex226 | test | team pareto | shannon+near | 16/49425 | 161.1 | 161.1 | 8 | 5 (3) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 53.22 | 9.97 |
+| ex226 | test | team pareto | shannon+legacy_sub | 16/49425 | 161.1 | 161.1 | 8 | 5 (3) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 36.7 | 9.97 |
+| ex226 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 16/49425 | 167.2 | 167.2 | 12 | 9 (7) | 2 (1) | 28092 @ 23 (v3_split) | 49425 | 82.03 | 58.89 |
 | ex226 | test | team pareto | all | 16/49425 | 161.1 | 161.1 | 14 | 10 (8) | 1 (0) | 28324 @ 20 (grouped) | 49425 | 88.5 | 38.97 |
 | ex297 | test | team pareto | off | 16/40401 | 898.1 | 898.1 | 24 | 24 (0) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 16.65 | 60.8 |
-| ex297 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 16/40401 | 898.1 | 898.1 | 34 | 30 (6) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 74.85 | 90.63 |
 | ex297 | test | team pareto | base | 16/40401 | 898.1 | 898.1 | 30 | 26 (2) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 18.88 | 60.86 |
+| ex297 | test | team pareto | shannon | 16/40401 | 898.1 | 898.1 | 32 | 28 (4) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 31.23 | 66.6 |
+| ex297 | test | team pareto | shannon+unate | 16/40401 | 898.1 | 898.1 | 32 | 28 (4) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 30.69 | 60.83 |
+| ex297 | test | team pareto | shannon+davio | 16/40401 | 898.1 | 898.1 | 34 | 30 (6) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 62.2 | 71.74 |
+| ex297 | test | team pareto | shannon+ofd | 16/40401 | 898.1 | 898.1 | 32 | 28 (4) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 31.82 | 60.81 |
+| ex297 | test | team pareto | shannon+dsd | 16/40401 | 898.1 | 898.1 | 32 | 28 (4) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 31.92 | 60.81 |
+| ex297 | test | team pareto | shannon+acd | 16/40401 | 898.1 | 898.1 | 32 | 28 (4) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 30.54 | 60.81 |
+| ex297 | test | team pareto | shannon+symmetry | 16/40401 | 898.1 | 898.1 | 32 | 28 (4) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 29.99 | 60.81 |
+| ex297 | test | team pareto | shannon+near | 16/40401 | 898.1 | 898.1 | 32 | 28 (4) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 30.03 | 60.81 |
+| ex297 | test | team pareto | shannon+legacy_sub | 16/40401 | 898.1 | 898.1 | 32 | 28 (4) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 32.89 | 66.14 |
+| ex297 | test | team pareto | shannon+unate+davio+dsd+acd+legacy_sub | 16/40401 | 898.1 | 898.1 | 34 | 30 (6) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 74.85 | 90.63 |
 | ex297 | test | team pareto | all | 16/40401 | 898.1 | 898.1 | 34 | 30 (6) | 11 (0) | 7174 @ 55 (rotate) | 40401 | 84.37 | 60.87 |
 
 ### test: configurations against the original screen (off) and against recursive Shannon
 
 | config | vs | circuits | better | same | worse | net dQx1e3 | weighted AND reduction | min-AND reduction | representative case |
 |---|---|---|---|---|---|---|---|---|---|
-| shannon+unate+davio+dsd+acd+legacy_sub | off | 15 | 5 | 10 | 0 | +55.2 | +0.36% | +0.06% | ex262 +39.2 |
 | base | off | 15 | 3 | 12 | 0 | +22.5 | +0.15% | +0.00% | ex262 +17.6 |
+| shannon | off | 15 | 3 | 12 | 0 | +22.5 | +0.15% | +0.00% | ex262 +17.6 |
+| shannon+unate | off | 15 | 3 | 12 | 0 | +22.5 | +0.15% | +0.00% | ex262 +17.6 |
+| shannon+unate | shannon | 15 | 0 | 15 | 0 | +0.0 | +0.00% | +0.00% | - |
+| shannon+davio | off | 15 | 4 | 11 | 0 | +80.6 | +0.53% | +0.05% | ex273 +53.9 |
+| shannon+davio | shannon | 15 | 2 | 13 | 0 | +58.1 | +0.38% | +0.05% | ex273 +51.9 |
+| shannon+ofd | off | 15 | 3 | 12 | 0 | +22.5 | +0.15% | +0.00% | ex262 +17.6 |
+| shannon+ofd | shannon | 15 | 0 | 15 | 0 | +0.0 | +0.00% | +0.00% | - |
+| shannon+dsd | off | 15 | 3 | 12 | 0 | +22.5 | +0.15% | +0.00% | ex262 +17.6 |
+| shannon+dsd | shannon | 15 | 0 | 15 | 0 | +0.0 | +0.00% | +0.00% | - |
+| shannon+acd | off | 15 | 4 | 11 | 0 | +22.8 | +0.15% | +0.00% | ex262 +17.6 |
+| shannon+acd | shannon | 15 | 1 | 14 | 0 | +0.3 | +0.00% | +0.00% | ex200 +0.3 |
+| shannon+symmetry | off | 15 | 3 | 12 | 0 | +22.5 | +0.15% | +0.00% | ex262 +17.6 |
+| shannon+symmetry | shannon | 15 | 0 | 15 | 0 | +0.0 | +0.00% | +0.00% | - |
+| shannon+near | off | 15 | 3 | 12 | 0 | +22.5 | +0.15% | +0.00% | ex262 +17.6 |
+| shannon+near | shannon | 15 | 0 | 15 | 0 | +0.0 | +0.00% | +0.00% | - |
+| shannon+legacy_sub | off | 15 | 3 | 12 | 0 | +22.5 | +0.15% | +0.00% | ex262 +17.6 |
+| shannon+legacy_sub | shannon | 15 | 0 | 15 | 0 | +0.0 | +0.00% | +0.00% | - |
+| shannon+unate+davio+dsd+acd+legacy_sub | off | 15 | 5 | 10 | 0 | +55.2 | +0.36% | +0.06% | ex262 +39.2 |
+| shannon+unate+davio+dsd+acd+legacy_sub | shannon | 15 | 4 | 11 | 0 | +32.7 | +0.22% | +0.06% | ex262 +21.6 |
 | all | off | 15 | 3 | 12 | 0 | +48.9 | +0.32% | +0.00% | ex262 +39.2 |
 
 ### test: method attribution (sums over circuits)
@@ -446,6 +599,73 @@
 | base | bdd_rev |  |  | 15 | 30 | 0 | 0 |
 | base | rom3 |  |  | 15 | 30 | 11 | 3 |
 | base | used:base | 0 | 45 | 45 | 90 | 12 | 3 |
+| shannon | bdd |  |  | 15 | 30 | 1 | 0 |
+| shannon | bdd_rev |  |  | 15 | 30 | 0 | 0 |
+| shannon | rom3 |  |  | 15 | 30 | 11 | 3 |
+| shannon | split |  |  | 18 | 36 | 5 | 0 |
+| shannon | used:base | 0 | 744 | 45 | 90 | 12 | 3 |
+| shannon | used:shannon | 0 | 568 | 18 | 36 | 5 | 0 |
+| shannon+acd | acd |  |  | 9 | 18 | 2 | 1 |
+| shannon+acd | bdd |  |  | 15 | 30 | 1 | 0 |
+| shannon+acd | bdd_rev |  |  | 15 | 30 | 0 | 0 |
+| shannon+acd | rom3 |  |  | 15 | 30 | 11 | 3 |
+| shannon+acd | split |  |  | 19 | 38 | 5 | 0 |
+| shannon+acd | used:acd | 44 | 88 | 12 | 24 | 3 | 1 |
+| shannon+acd | used:base | 0 | 1122 | 45 | 90 | 12 | 3 |
+| shannon+acd | used:shannon | 0 | 662 | 20 | 40 | 5 | 0 |
+| shannon+davio | bdd |  |  | 15 | 30 | 1 | 0 |
+| shannon+davio | bdd_rev |  |  | 15 | 30 | 0 | 0 |
+| shannon+davio | rom3 |  |  | 15 | 30 | 11 | 3 |
+| shannon+davio | split |  |  | 27 | 54 | 13 | 3 |
+| shannon+davio | used:base | 0 | 1730 | 45 | 90 | 12 | 3 |
+| shannon+davio | used:davio | 1314 | 759 | 24 | 48 | 12 | 3 |
+| shannon+davio | used:shannon | 0 | 830 | 27 | 54 | 13 | 3 |
+| shannon+dsd | bdd |  |  | 15 | 30 | 1 | 0 |
+| shannon+dsd | bdd_rev |  |  | 15 | 30 | 0 | 0 |
+| shannon+dsd | dsd_peel |  |  | 11 | 22 | 3 | 0 |
+| shannon+dsd | rom3 |  |  | 15 | 30 | 11 | 3 |
+| shannon+dsd | split |  |  | 14 | 28 | 5 | 0 |
+| shannon+dsd | used:base | 0 | 7115 | 45 | 90 | 12 | 3 |
+| shannon+dsd | used:dsd | 1757 | 3816 | 15 | 30 | 4 | 0 |
+| shannon+dsd | used:shannon | 0 | 1202 | 16 | 32 | 5 | 0 |
+| shannon+legacy_sub | bdd |  |  | 15 | 30 | 1 | 0 |
+| shannon+legacy_sub | bdd_rev |  |  | 15 | 30 | 0 | 0 |
+| shannon+legacy_sub | rom3 |  |  | 15 | 30 | 11 | 3 |
+| shannon+legacy_sub | split |  |  | 21 | 42 | 10 | 0 |
+| shannon+legacy_sub | used:base | 0 | 744 | 45 | 90 | 12 | 3 |
+| shannon+legacy_sub | used:legacy_sub | 36 | 278 | 5 | 10 | 6 | 0 |
+| shannon+legacy_sub | used:shannon | 0 | 568 | 21 | 42 | 10 | 0 |
+| shannon+near | bdd |  |  | 15 | 30 | 1 | 0 |
+| shannon+near | bdd_rev |  |  | 15 | 30 | 0 | 0 |
+| shannon+near | near |  |  | 9 | 18 | 0 | 0 |
+| shannon+near | rom3 |  |  | 15 | 30 | 11 | 3 |
+| shannon+near | split |  |  | 18 | 36 | 4 | 0 |
+| shannon+near | used:base | 0 | 143606 | 45 | 90 | 12 | 3 |
+| shannon+near | used:near | 13932 | 27864 | 10 | 20 | 0 | 0 |
+| shannon+near | used:shannon | 0 | 68318 | 20 | 40 | 4 | 0 |
+| shannon+ofd | bdd |  |  | 15 | 30 | 1 | 0 |
+| shannon+ofd | bdd_rev |  |  | 15 | 30 | 0 | 0 |
+| shannon+ofd | ofd |  |  | 1 | 2 | 0 | 0 |
+| shannon+ofd | rom3 |  |  | 15 | 30 | 11 | 3 |
+| shannon+ofd | split |  |  | 18 | 36 | 5 | 0 |
+| shannon+ofd | used:base | 0 | 837 | 45 | 90 | 12 | 3 |
+| shannon+ofd | used:ofd | 35 | 66 | 2 | 4 | 0 | 0 |
+| shannon+ofd | used:shannon | 0 | 624 | 19 | 38 | 5 | 0 |
+| shannon+symmetry | bdd |  |  | 15 | 30 | 1 | 0 |
+| shannon+symmetry | bdd_rev |  |  | 15 | 30 | 0 | 0 |
+| shannon+symmetry | rom3 |  |  | 15 | 30 | 11 | 3 |
+| shannon+symmetry | split |  |  | 19 | 38 | 5 | 0 |
+| shannon+symmetry | symmetry |  |  | 3 | 6 | 0 | 0 |
+| shannon+symmetry | used:base | 0 | 744 | 45 | 90 | 12 | 3 |
+| shannon+symmetry | used:shannon | 0 | 568 | 19 | 38 | 5 | 0 |
+| shannon+symmetry | used:symmetry | 8 | 16 | 5 | 10 | 0 | 0 |
+| shannon+unate | bdd |  |  | 15 | 30 | 1 | 0 |
+| shannon+unate | bdd_rev |  |  | 15 | 30 | 0 | 0 |
+| shannon+unate | rom3 |  |  | 15 | 30 | 11 | 3 |
+| shannon+unate | split |  |  | 18 | 36 | 4 | 0 |
+| shannon+unate | used:base | 0 | 732 | 45 | 90 | 12 | 3 |
+| shannon+unate | used:shannon | 0 | 568 | 18 | 36 | 4 | 0 |
+| shannon+unate | used:unate | 4420 | 437 | 14 | 28 | 1 | 0 |
 | shannon+unate+davio+dsd+acd+legacy_sub | acd |  |  | 7 | 14 | 2 | 1 |
 | shannon+unate+davio+dsd+acd+legacy_sub | bdd |  |  | 15 | 30 | 1 | 0 |
 | shannon+unate+davio+dsd+acd+legacy_sub | bdd_rev |  |  | 15 | 30 | 0 | 0 |
