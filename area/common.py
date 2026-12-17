@@ -57,11 +57,14 @@ def find_truth(src, truth_dir):
 
 
 def check_equivalence(abc, truth, aig, timeout):
-    """The contest's own check of an AIG against its truth table."""
+    """Check an AIG against its truth table.
+
+    Uses "&cec -t" (the second check given in the contest description): same verdict as
+    "cec -n", but much faster on large AIGs (ex252: 0.26 s instead of 171 s)."""
     if truth is None:
         return "skipped"
     try:
-        output = run_abc(abc, f"read_truth -xf {truth}; cec -n {aig}", timeout)
+        output = run_abc(abc, f"read_truth -xf {truth}; st; &get; &cec -t {aig}", timeout)
     except subprocess.TimeoutExpired:
         return "timeout"
     return "ok" if "Networks are equivalent" in output else "FAIL"

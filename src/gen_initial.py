@@ -5,10 +5,12 @@ import csv
 import shutil
 import math
 import random
+import argparse
 
-BASE_DIR = "/mnt/c/NTUlife/EDA/final"
+# All paths are relative to the repository root (REPO_DIR comes from abc_runner.py)
+BASE_DIR = REPO_DIR
 OUT_DIR = os.path.join(BASE_DIR, "out")
-TRUTH_DIR = os.path.join(BASE_DIR, "truth")
+TRUTH_DIR = os.path.join(BASE_DIR, "benchmarks", "truth")   # tracked in git, so every teammate has it
 
 TEST_SET = {"small": ["ex275", "ex276", "ex277", "ex278", "ex212"],
             "medium": ["ex262", "ex281", "ex282", "ex246", "ex200"],
@@ -122,10 +124,17 @@ def export_pareto(results: list[dict], cdir: str, circuit: str):
 
 
 def save_csv(all_results: list[dict], path: str):
+    # Inside the program "path" stays absolute; in the CSV it is written relative to
+    # the repository root (e.g. out/medium/ex281/ex281_rev.aig) so it works on any computer.
+    rows = []
+    for r in all_results:
+        row = dict(r)
+        row["path"] = os.path.relpath(r["path"], REPO_DIR)
+        rows.append(row)
     with open(path, "w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
         writer.writeheader()
-        writer.writerows(all_results)
+        writer.writerows(rows)
 
 
 def process_circuit(category: str, circuit: str):
@@ -240,12 +249,67 @@ def order_methods(truth_path: str, cdir: str, category: str):
     return methods
 
 
+# Category of a circuit outside TEST_SET, from the size of its plain AIG (read_truth; strash).
+# The limits sit between the test set's groups: small 106-2009, medium 5500-18311,
+# large 43122-133910 ANDs. The category picks the folder and, for large circuits, the
+# cheaper variable-order search (mux variants only).
+SMALL_LIMIT, MEDIUM_LIMIT = 3000, 30000
+
+
+def categorize(circuit: str):
+    for category, circuits in TEST_SET.items():
+        if circuit in circuits:
+            return category
+    truth_path = os.path.join(TRUTH_DIR, f"{circuit}.truth")
+    stats = parse_stats(run_abc(f"read_truth -xf {truth_path}; strash; print_stats", timeout=None))
+    if stats is None:
+        raise SystemExit(f"{circuit}: ABC could not read {truth_path}")
+    area = stats[1]
+    category = "small" if area < SMALL_LIMIT else "medium" if area < MEDIUM_LIMIT else "large"
+    print(f"{circuit}: plain AIG has {area} ANDs -> {category}")
+    return category
+
+
 def main():
+    global OUT_DIR
+    p = argparse.ArgumentParser(description="Truth tables -> initial AIGs (Pareto per circuit).")
+    p.add_argument("--cases", nargs="+",
+                   help="circuits to build, e.g. ex266 (default: the 15 of TEST_SET)")
+    p.add_argument("--out", default=None,
+                   help="output folder, relative to the repository (default out/); "
+                        "e.g. out_demo keeps a demo apart from the real initial AIGs")
+    args = p.parse_args()
+
+    if args.out:
+        OUT_DIR = os.path.join(REPO_DIR, args.out)     # circuit_dir() reads OUT_DIR
+    default_out = os.path.realpath(OUT_DIR) == os.path.realpath(os.path.join(REPO_DIR, "out"))
+
+    if args.cases:
+        for c in args.cases:
+            if not os.path.exists(os.path.join(TRUTH_DIR, f"{c}.truth")):
+                raise SystemExit(f"no truth table {c}.truth in {TRUTH_DIR}")
+        jobs = [(categorize(c), c) for c in args.cases]
+        if default_out:
+            # never overwrite the circuits already built in out/ (and their results.csv)
+            done = [c for cat, c in jobs if os.path.exists(os.path.join(OUT_DIR, cat, c))]
+            if done:
+                raise SystemExit(f"{done} already in out/; use --out <folder> for a separate run")
+            csv_name = f"results_{'_'.join(args.cases[:5])}.csv"
+        else:
+            csv_name = "results.csv"
+    else:
+        jobs = [(cat, c) for cat in TEST_SET for c in TEST_SET[cat]]
+        csv_name = "results.csv"
+
+    os.makedirs(OUT_DIR, exist_ok=True)
+    csv_path = os.path.join(OUT_DIR, csv_name)
+    start = time.time()
     all_results = []
-    for category in TEST_SET.keys():
-        for circuit in TEST_SET[category]:
-            all_results += process_circuit(category, circuit)
-            save_csv(all_results, os.path.join(OUT_DIR, "results.csv"))
+    for category, circuit in jobs:
+        all_results += process_circuit(category, circuit)
+        save_csv(all_results, csv_path)
+    print(f"done in {(time.time() - start) / 60:.1f} min; AIGs in {os.path.relpath(OUT_DIR, REPO_DIR)}/, "
+          f"log in {os.path.relpath(csv_path, REPO_DIR)}")
 
 
 if __name__ == "__main__":

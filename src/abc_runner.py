@@ -1,12 +1,20 @@
 import subprocess
 import re
+import os
 
-ABC_DIR = "/mnt/c/NTUlife/EDA/final/abc/abc"
+# Repository root = the folder above src/ (works on any computer, from any working directory)
+REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# ABC executable: set the environment variable ABC_BIN to use another location,
+# e.g.  export ABC_BIN=~/iwls/abc/abc   (default: <repo>/abc/abc)
+ABC_BIN = os.path.expanduser(os.environ.get("ABC_BIN", os.path.join(REPO_DIR, "abc", "abc")))
+# abc.rc (defines resyn2, compress2rs, ...) sits next to the ABC executable
+ABC_RC = os.path.join(os.path.dirname(ABC_BIN), "abc.rc")
 
 def run_abc(script: str, timeout: int = 60):
     try:
-        script = "source /mnt/c/NTUlife/EDA/final/abc/abc.rc; " + script
-        result = subprocess.run([ABC_DIR, "-c", script], capture_output=True, text=True, timeout=timeout)
+        script = "source " + ABC_RC + "; " + script
+        result = subprocess.run([ABC_BIN, "-c", script], capture_output=True, text=True, timeout=timeout)
         return result.stdout + result.stderr
     except subprocess.TimeoutExpired:
         return None
@@ -46,7 +54,7 @@ if __name__ == "__main__":
     num = 200
     method = "balance"
     name = {"": "raw", "balance": "bal", "resyn2": "rs2", "resyn2; balance": "rs2bal"}
-    TRUTH_PATH = f"/mnt/c/NTUlife/EDA/final/truth/ex{num}.truth"
-    OUT_PATH = f"/mnt/c/NTUlife/EDA/final/out/ex{num}_{name[method]}.aig"
+    TRUTH_PATH = os.path.join(REPO_DIR, "benchmarks", "truth", f"ex{num}.truth")
+    OUT_PATH = os.path.join(REPO_DIR, "out", f"ex{num}_{name[method]}.aig")
     print(synthesize(TRUTH_PATH, method, OUT_PATH))
-    print(verify(TRUTH_PATH, OUT_PATH))
+    print(verify(TRUTH_PATH, OUT_PATH))

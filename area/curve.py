@@ -138,12 +138,20 @@ import re
 import shutil
 import subprocess
 import tempfile
+import os
 import threading
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
 from common import CURVES, REPO, apply_script, check_equivalence, find_truth, write_csv
+
+# The eSLIM command. &eslim3 only exists in ABC builds of 10-16 Nov 2026 (commits 5fa6c486
+# to aedfb546); commit ab6cebdd removed it again and folded the work into &eslim2. With a
+# missing command ABC aborts the whole script, so every press, extension and ladder run
+# that contains it fails. Default &eslim3; on a newer ABC run with  ESLIM_CMD=&eslim2
+# (src/pipeline.py checks the ABC and sets this by itself).
+ESLIM = os.environ.get("ESLIM_CMD", "&eslim3")
 
 # Press operators: they never add levels. Chosen with the operator benchmark (HISTORY.md:
 # 348 runs of 29 ABC commands on six strong samples, as given and after refine); the
@@ -155,7 +163,7 @@ PRESS = {
     "rrr2": ("&get; &rrr2 -T {rrr}; &put", None, 0.03, 0.02),            # median 3.2 %
     "rrr2 -Y1": ("&get; &rrr2 -Y 1 -T {rrr}; &put", None, 0.07, 0.03),  # median 7.5 %
     "rrr2 -X2": ("&get; &rrr2 -X 2 -T {rrr}; &put", None, 0.04, 0.02),  # median 3.9 %
-    "eslim3": ("&get; &eslim3 -T {slice} -V 0; &put", None, 0.08, 0.04),  # 6.4 % in 120 s
+    "eslim3": ("&get; " + ESLIM + " -T {slice} -V 0; &put", None, 0.08, 0.04),  # 6.4 % in 120 s
 }
 # Small AIGs only: transduction saved 0.4-1 % on AIGs under 300 ANDs and timed out on every
 # AIG above ~1000 ANDs in the operator benchmark.
@@ -411,7 +419,7 @@ def candidate_actions(curve, busy, args, remaining):
             actions.append({
                 "kind": f"extend+{extra}", "target": tip, "model": "extend",
                 "script": (f"&get; &rrr2 -M {round(100 * extra / tip.level)} -Y 1 "
-                           f"-T {args.rrr_time}; &put; &get; &eslim3 -T {ext_slice} -V 0; "
+                           f"-T {args.rrr_time}; &put; &get; {ESLIM} -T {ext_slice} -V 0; "
                            f"&put"),
                 "seconds": args.rrr_time + ext_slice, "limit": tip.level + extra,
                 "at": tip.level + extra, "explore": False})   # valued at its deepest
@@ -419,7 +427,7 @@ def candidate_actions(curve, busy, args, remaining):
         actions.append({
             "kind": "extend free", "target": tip, "model": "extend free",
             "script": (f"&get; &rrr2 -M -1 -Y 1 -R {args.seed} -T {args.rrr_time}; &put; "
-                       f"&get; &eslim3 -D 0 -T {ext_slice} -V 0; &put"),
+                       f"&get; {ESLIM} -D 0 -T {ext_slice} -V 0; &put"),
             "seconds": args.rrr_time + ext_slice, "limit": 10 ** 9,
             "at": round(tip.level * (1 + growth)), "explore": False})
     # Pull (version 8): every point of the output curve but the shallowest, valued at the
@@ -435,7 +443,7 @@ def candidate_actions(curve, busy, args, remaining):
         if slice_ < 30:
             continue
         actions.append({"kind": "try", "target": node, "model": "eslim3",
-                        "script": f"&get; &eslim3 -T {slice_} -V 0; &put",
+                        "script": f"&get; {ESLIM} -T {slice_} -V 0; &put",
                         "seconds": slice_, "limit": node.level,
                         "at": node.level, "explore": True})
     # One run of each kind per point at a time; different kinds may run side by side.
@@ -590,7 +598,7 @@ def ladder_action(curve, args, remaining, turn, busy):
             cap, kind = 10 ** 9, "ladder free"
             start = min(curve.nodes, key=lambda n: (n.and_count, n.level))
             script = (f"&get; &rrr2 -M -1 -Y 1 -R {seed} -T {rrr}; &put; &get; "
-                      f"&eslim3 -D 0 -T {slice_} -N {seed} -V 0; &put")
+                      f"{ESLIM} -D 0 -T {slice_} -N {seed} -V 0; &put")
         else:
             cap = tip.level + max(1, round(tip.level * step))
             kind = f"ladder+{round(100 * step)}%"
@@ -599,7 +607,7 @@ def ladder_action(curve, args, remaining, turn, busy):
                 continue
             growth = max(0, int(100 * (cap / start.level - 1)))   # &rrr2 -M is in percent
             script = (f"&get; &rrr2 -M {growth} -Y 1 -R {seed} -T {rrr}; &put; &get; "
-                      f"&eslim3 -T {slice_} -N {seed} -V 0; &put")
+                      f"{ESLIM} -T {slice_} -N {seed} -V 0; &put")
         if kind in start.exhausted or (start.id, kind) in busy:
             continue
         mu, sigma = curve.estimate(start, "ladder")
