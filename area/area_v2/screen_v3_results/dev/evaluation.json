@@ -1,0 +1,8352 @@
+[
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "off",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 70,
+  "minA_L": 8,
+  "minA_source": "input",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.05,
+  "compile_seconds": 0.72,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "base",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.0,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 0,
+  "added_v3": 0,
+  "front_points": 0,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 70,
+  "minA_L": 8,
+  "minA_source": "input",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.06,
+  "compile_seconds": 0.72,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.013007,
+  "dQ_archive": 0.013007,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 69,
+  "minA_L": 9,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.12,
+  "compile_seconds": 4.34,
+  "solver_states": 18,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 54
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 38
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+unate",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.039589,
+  "dQ_archive": 0.039589,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 67,
+  "minA_L": 9,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.14,
+  "compile_seconds": 2.19,
+  "solver_states": 18,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 54
+   },
+   "unate": {
+    "hit": 90,
+    "built": 28
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 38
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+davio",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.080965,
+  "dQ_archive": 0.080965,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 64,
+  "minA_L": 9,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.23,
+  "compile_seconds": 2.31,
+  "solver_states": 35,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 105
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 54
+   },
+   "davio": {
+    "hit": 49,
+    "built": 37
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+ofd",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.013007,
+  "dQ_archive": 0.013007,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 69,
+  "minA_L": 9,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.13,
+  "compile_seconds": 0.76,
+  "solver_states": 18,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 54
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 38
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+dsd",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.109623,
+  "dQ_archive": 0.109623,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 62,
+  "minA_L": 9,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.47,
+  "compile_seconds": 3.05,
+  "solver_states": 92,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 272
+   },
+   "dsd": {
+    "hit": 38,
+    "built": 83
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 110
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+acd",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.028573,
+  "dQ_archive": 0.028573,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 68,
+  "minA_L": 8,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 68,
+  "screen_seconds": 0.14,
+  "compile_seconds": 1.43,
+  "solver_states": 24,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 71
+   },
+   "acd": {
+    "hit": 3,
+    "built": 6
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 38
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+symmetry",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.013007,
+  "dQ_archive": 0.013007,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 69,
+  "minA_L": 9,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.13,
+  "compile_seconds": 0.73,
+  "solver_states": 18,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 54
+   },
+   "symmetry": {
+    "hit": 0,
+    "built": 0
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 38
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+near",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.013007,
+  "dQ_archive": 0.013007,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 69,
+  "minA_L": 9,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.25,
+  "compile_seconds": 3.16,
+  "solver_states": 114,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 342
+   },
+   "near": {
+    "hit": 27,
+    "built": 54,
+    "too_large": 13
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 144
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+legacy_sub",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.013007,
+  "dQ_archive": 0.013007,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 69,
+  "minA_L": 9,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 70,
+  "screen_seconds": 0.17,
+  "compile_seconds": 2.24,
+  "solver_states": 18,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 54
+   },
+   "legacy_sub": {
+    "hit": 2,
+    "built": 36
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 38
+   }
+  }
+ },
+ {
+  "bench": "ex265",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "all",
+  "L0": 8,
+  "A0": 70,
+  "Q_I": 0.0,
+  "dQ_output": 0.154364,
+  "dQ_archive": 0.154364,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 1,
+  "added_v3": 1,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 59,
+  "minA_L": 9,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 70,
+  "screen_seconds": 3.7,
+  "compile_seconds": 2.83,
+  "solver_states": 1347,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 0,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3967
+   },
+   "legacy_sub": {
+    "hit": 415,
+    "built": 1575
+   },
+   "dsd": {
+    "hit": 839,
+    "built": 1785
+   },
+   "symmetry": {
+    "hit": 72,
+    "built": 144
+   },
+   "near": {
+    "hit": 59,
+    "built": 118,
+    "too_large": 67
+   },
+   "acd": {
+    "hit": 108,
+    "built": 185
+   },
+   "davio": {
+    "hit": 376,
+    "built": 293
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 532
+   },
+   "unate": {
+    "hit": 500,
+    "built": 175
+   },
+   "ofd": {
+    "hit": 1,
+    "built": 2
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "off",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.728933,
+  "dQ_archive": 0.728933,
+  "candidates": 2,
+  "cec_ok": 4,
+  "added": 4,
+  "added_v3": 0,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.11,
+  "compile_seconds": 1.47,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "base",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.737607,
+  "dQ_archive": 0.737607,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 7,
+  "added_v3": 3,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.12,
+  "compile_seconds": 1.47,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.737607,
+  "dQ_archive": 0.737607,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.28,
+  "compile_seconds": 4.69,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+unate",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.737607,
+  "dQ_archive": 0.737607,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.29,
+  "compile_seconds": 2.43,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "unate": {
+    "hit": 224,
+    "built": 25
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+davio",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.786017,
+  "dQ_archive": 0.786017,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 13,
+  "added_v3": 9,
+  "front_points": 4,
+  "front_v3": 3,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.54,
+  "compile_seconds": 3.97,
+  "solver_states": 34,
+  "per_method": {
+   "split": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 2
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 2
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 2
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 102
+   },
+   "davio": {
+    "hit": 103,
+    "built": 56
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+ofd",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.737607,
+  "dQ_archive": 0.737607,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.31,
+  "compile_seconds": 1.49,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+dsd",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.742249,
+  "dQ_archive": 0.742249,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 9,
+  "added_v3": 5,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 1.76,
+  "compile_seconds": 3.43,
+  "solver_states": 241,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 711
+   },
+   "dsd": {
+    "hit": 94,
+    "built": 223
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 144
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+acd",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.737607,
+  "dQ_archive": 0.737607,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.29,
+  "compile_seconds": 1.47,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+symmetry",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.737607,
+  "dQ_archive": 0.737607,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.3,
+  "compile_seconds": 2.99,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "symmetry": {
+    "hit": 3,
+    "built": 6
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+near",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.737607,
+  "dQ_archive": 0.737607,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.28,
+  "compile_seconds": 1.47,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 5
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+legacy_sub",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.74477,
+  "dQ_archive": 0.74477,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 0.33,
+  "compile_seconds": 3.82,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "legacy_sub": {
+    "hit": 1,
+    "built": 33
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex255",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "all",
+  "L0": 9,
+  "A0": 264,
+  "Q_I": 0.002778,
+  "dQ_output": 0.760231,
+  "dQ_archive": 0.760231,
+  "candidates": 9,
+  "cec_ok": 18,
+  "added": 13,
+  "added_v3": 9,
+  "front_points": 4,
+  "front_v3": 3,
+  "shallower": 0,
+  "minA": 82,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 264,
+  "screen_seconds": 4.41,
+  "compile_seconds": 4.74,
+  "solver_states": 414,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 1
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 2
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 2
+   },
+   "used:legacy_sub": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 2
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 2
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1226
+   },
+   "legacy_sub": {
+    "hit": 132,
+    "built": 738
+   },
+   "dsd": {
+    "hit": 146,
+    "built": 357
+   },
+   "symmetry": {
+    "hit": 115,
+    "built": 230
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 26
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "davio": {
+    "hit": 303,
+    "built": 181
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 208
+   },
+   "unate": {
+    "hit": 256,
+    "built": 19
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "off",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.597641,
+  "dQ_archive": 0.597641,
+  "candidates": 2,
+  "cec_ok": 4,
+  "added": 4,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.11,
+  "compile_seconds": 1.68,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "base",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.606718,
+  "dQ_archive": 0.606718,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.12,
+  "compile_seconds": 1.68,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.606718,
+  "dQ_archive": 0.606718,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.23,
+  "compile_seconds": 4.64,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+unate",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.606718,
+  "dQ_archive": 0.606718,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 9,
+  "added_v3": 5,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.27,
+  "compile_seconds": 2.49,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "unate": {
+    "hit": 224,
+    "built": 35
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+davio",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.639588,
+  "dQ_archive": 0.639588,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 12,
+  "added_v3": 8,
+  "front_points": 4,
+  "front_v3": 3,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.47,
+  "compile_seconds": 3.29,
+  "solver_states": 39,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 2
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 2
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 2
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 117
+   },
+   "davio": {
+    "hit": 107,
+    "built": 56
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+ofd",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.606718,
+  "dQ_archive": 0.606718,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.32,
+  "compile_seconds": 2.42,
+  "solver_states": 21,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 63
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   },
+   "ofd": {
+    "hit": 4,
+    "built": 8
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+dsd",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.607766,
+  "dQ_archive": 0.607766,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 11,
+  "added_v3": 7,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 1.29,
+  "compile_seconds": 3.12,
+  "solver_states": 117,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 345
+   },
+   "dsd": {
+    "hit": 30,
+    "built": 90
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 112
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+acd",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.606718,
+  "dQ_archive": 0.606718,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.29,
+  "compile_seconds": 1.71,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+symmetry",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.606718,
+  "dQ_archive": 0.606718,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.26,
+  "compile_seconds": 3.23,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "symmetry": {
+    "hit": 3,
+    "built": 6
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+near",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.606718,
+  "dQ_archive": 0.606718,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.24,
+  "compile_seconds": 1.68,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 5
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+legacy_sub",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.606718,
+  "dQ_archive": 0.606718,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 9,
+  "added_v3": 5,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 0.3,
+  "compile_seconds": 2.62,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:legacy_sub": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "legacy_sub": {
+    "hit": 1,
+    "built": 33
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex260",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "all",
+  "L0": 9,
+  "A0": 229,
+  "Q_I": 0.082599,
+  "dQ_output": 0.634969,
+  "dQ_archive": 0.634969,
+  "candidates": 9,
+  "cec_ok": 18,
+  "added": 14,
+  "added_v3": 10,
+  "front_points": 4,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 84,
+  "minA_L": 15,
+  "minA_source": "product",
+  "bestA_at_L0": 229,
+  "screen_seconds": 3.39,
+  "compile_seconds": 4.78,
+  "solver_states": 438,
+  "per_method": {
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:legacy_sub": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:symmetry": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 2,
+    "front": 1
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1281
+   },
+   "legacy_sub": {
+    "hit": 130,
+    "built": 638
+   },
+   "dsd": {
+    "hit": 152,
+    "built": 382
+   },
+   "symmetry": {
+    "hit": 120,
+    "built": 240
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 20
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "ofd": {
+    "hit": 9,
+    "built": 18
+   },
+   "unate": {
+    "hit": 208,
+    "built": 78
+   },
+   "davio": {
+    "hit": 257,
+    "built": 146
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 160
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "off",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.41424,
+  "dQ_archive": 0.41424,
+  "candidates": 2,
+  "cec_ok": 4,
+  "added": 4,
+  "added_v3": 0,
+  "front_points": 2,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.14,
+  "compile_seconds": 1.53,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "base",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.452065,
+  "dQ_archive": 0.452065,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.16,
+  "compile_seconds": 1.53,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.452065,
+  "dQ_archive": 0.452065,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.37,
+  "compile_seconds": 4.6,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+unate",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.452065,
+  "dQ_archive": 0.452065,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.44,
+  "compile_seconds": 2.36,
+  "solver_states": 19,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 57
+   },
+   "unate": {
+    "hit": 408,
+    "built": 33
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+davio",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.488451,
+  "dQ_archive": 0.488451,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.83,
+  "compile_seconds": 2.35,
+  "solver_states": 37,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 111
+   },
+   "davio": {
+    "hit": 103,
+    "built": 55
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+ofd",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.452065,
+  "dQ_archive": 0.452065,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.94,
+  "compile_seconds": 1.55,
+  "solver_states": 19,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 57
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   },
+   "ofd": {
+    "hit": 3,
+    "built": 4
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+dsd",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.452065,
+  "dQ_archive": 0.452065,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 12,
+  "added_v3": 8,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 2.83,
+  "compile_seconds": 3.1,
+  "solver_states": 236,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 702
+   },
+   "dsd": {
+    "hit": 79,
+    "built": 207
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 136
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+acd",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.452065,
+  "dQ_archive": 0.452065,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.42,
+  "compile_seconds": 1.53,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+symmetry",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.452065,
+  "dQ_archive": 0.452065,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.36,
+  "compile_seconds": 1.53,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "symmetry": {
+    "hit": 0,
+    "built": 0
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+near",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.452065,
+  "dQ_archive": 0.452065,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.36,
+  "compile_seconds": 1.53,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 5
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+legacy_sub",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.452065,
+  "dQ_archive": 0.452065,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 10,
+  "added_v3": 6,
+  "front_points": 3,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 0.5,
+  "compile_seconds": 2.34,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "legacy_sub": {
+    "hit": 0,
+    "built": 32
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex270",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "all",
+  "L0": 9,
+  "A0": 456,
+  "Q_I": 0.030292,
+  "dQ_output": 0.475494,
+  "dQ_archive": 0.475494,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 14,
+  "added_v3": 10,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 175,
+  "minA_L": 25,
+  "minA_source": "product",
+  "bestA_at_L0": 456,
+  "screen_seconds": 7.46,
+  "compile_seconds": 3.9,
+  "solver_states": 578,
+  "per_method": {
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:legacy_sub": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:ofd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 4,
+    "front": 1
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1722
+   },
+   "legacy_sub": {
+    "hit": 198,
+    "built": 986
+   },
+   "dsd": {
+    "hit": 273,
+    "built": 655
+   },
+   "symmetry": {
+    "hit": 58,
+    "built": 116
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 22
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "davio": {
+    "hit": 275,
+    "built": 166
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 176
+   },
+   "unate": {
+    "hit": 492,
+    "built": 31
+   },
+   "ofd": {
+    "hit": 28,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "off",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.1311,
+  "dQ_archive": 1.1311,
+  "candidates": 2,
+  "cec_ok": 4,
+  "added": 4,
+  "added_v3": 0,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 0.23,
+  "compile_seconds": 1.88,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "base",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.205846,
+  "dQ_archive": 1.205846,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 7,
+  "added_v3": 3,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 0.27,
+  "compile_seconds": 1.88,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 2
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.205846,
+  "dQ_archive": 1.205846,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 7,
+  "added_v3": 3,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 0.64,
+  "compile_seconds": 4.54,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 2
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+unate",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.205846,
+  "dQ_archive": 1.205846,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 7,
+  "added_v3": 3,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 0.74,
+  "compile_seconds": 1.94,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 2
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "unate": {
+    "hit": 308,
+    "built": 30
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+davio",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.242992,
+  "dQ_archive": 1.242992,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 9,
+  "added_v3": 5,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 1.36,
+  "compile_seconds": 2.76,
+  "solver_states": 34,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 102
+   },
+   "davio": {
+    "hit": 98,
+    "built": 56
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+ofd",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.205846,
+  "dQ_archive": 1.205846,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 7,
+  "added_v3": 3,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 0.75,
+  "compile_seconds": 1.88,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 2
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+dsd",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.20727,
+  "dQ_archive": 1.20727,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 8,
+  "added_v3": 4,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 8.76,
+  "compile_seconds": 2.75,
+  "solver_states": 197,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 588
+   },
+   "dsd": {
+    "hit": 64,
+    "built": 170
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 144
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+acd",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.205846,
+  "dQ_archive": 1.205846,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 7,
+  "added_v3": 3,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 0.74,
+  "compile_seconds": 1.88,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 2
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+symmetry",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.205846,
+  "dQ_archive": 1.205846,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 7,
+  "added_v3": 3,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 0.7,
+  "compile_seconds": 2.79,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 2
+   },
+   "used:symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "symmetry": {
+    "hit": 3,
+    "built": 6
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+near",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.205846,
+  "dQ_archive": 1.205846,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 7,
+  "added_v3": 3,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 0.64,
+  "compile_seconds": 1.88,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 2
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 5
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+legacy_sub",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.205846,
+  "dQ_archive": 1.205846,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 9,
+  "added_v3": 5,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 0.85,
+  "compile_seconds": 2.74,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:legacy_sub": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 2
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "legacy_sub": {
+    "hit": 1,
+    "built": 33
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex256",
+  "set": "unlabelled (train/validation)",
+  "inputs": "proxy (ABC recipes)",
+  "config": "all",
+  "L0": 12,
+  "A0": 1206,
+  "Q_I": 0.31281,
+  "dQ_output": 1.231196,
+  "dQ_archive": 1.231196,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 11,
+  "added_v3": 7,
+  "front_points": 4,
+  "front_v3": 3,
+  "shallower": 0,
+  "minA": 145,
+  "minA_L": 19,
+  "minA_source": "product",
+  "bestA_at_L0": 1206,
+  "screen_seconds": 18.91,
+  "compile_seconds": 4.35,
+  "solver_states": 408,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 1
+   },
+   "used:legacy_sub": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:symmetry": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 2
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1218
+   },
+   "legacy_sub": {
+    "hit": 76,
+    "built": 818
+   },
+   "dsd": {
+    "hit": 129,
+    "built": 341
+   },
+   "symmetry": {
+    "hit": 117,
+    "built": 234
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 26
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "davio": {
+    "hit": 349,
+    "built": 193
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 208
+   },
+   "unate": {
+    "hit": 320,
+    "built": 12
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "off",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.227451,
+  "dQ_archive": 0.0,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 1,
+  "added_v3": 0,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 1,
+  "minA": 277,
+  "minA_L": 10,
+  "minA_source": "grouped",
+  "bestA_at_L0": 277,
+  "screen_seconds": 5.43,
+  "compile_seconds": 4.31,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "base",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 2,
+  "added_v3": 1,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 5.88,
+  "compile_seconds": 4.31,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 8.29,
+  "compile_seconds": 18.44,
+  "solver_states": 20,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 60
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+unate",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 8.48,
+  "compile_seconds": 7.93,
+  "solver_states": 20,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 60
+   },
+   "unate": {
+    "hit": 236,
+    "built": 40
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+davio",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 10.77,
+  "compile_seconds": 8.0,
+  "solver_states": 38,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 114
+   },
+   "davio": {
+    "hit": 90,
+    "built": 53
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+ofd",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 11.62,
+  "compile_seconds": 7.89,
+  "solver_states": 24,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 72
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   },
+   "ofd": {
+    "hit": 4,
+    "built": 8
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+dsd",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 22.14,
+  "compile_seconds": 12.14,
+  "solver_states": 328,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 984
+   },
+   "dsd": {
+    "hit": 247,
+    "built": 524
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+acd",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.259085,
+  "dQ_archive": 0.259085,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 3,
+  "front_v3": 2,
+  "shallower": 1,
+  "minA": 268,
+  "minA_L": 14,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 270,
+  "screen_seconds": 11.91,
+  "compile_seconds": 8.02,
+  "solver_states": 36,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 108
+   },
+   "acd": {
+    "hit": 8,
+    "built": 16
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+symmetry",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 8.34,
+  "compile_seconds": 4.34,
+  "solver_states": 20,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 60
+   },
+   "symmetry": {
+    "hit": 0,
+    "built": 0
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+near",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 66.41,
+  "compile_seconds": 12.04,
+  "solver_states": 11514,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 34537
+   },
+   "near": {
+    "hit": 3363,
+    "built": 6721,
+    "too_large": 1132
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 15830
+   },
+   "budget": {
+    "hit": 31,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+legacy_sub",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 10.31,
+  "compile_seconds": 8.09,
+  "solver_states": 20,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:legacy_sub": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 60
+   },
+   "legacy_sub": {
+    "hit": 8,
+    "built": 18
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex211",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "all",
+  "L0": 11,
+  "A0": 348,
+  "Q_I": 0.0,
+  "dQ_output": 0.252953,
+  "dQ_archive": 0.252953,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 1,
+  "minA": 270,
+  "minA_L": 11,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 270,
+  "screen_seconds": 66.49,
+  "compile_seconds": 15.4,
+  "solver_states": 14509,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 1
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 42610
+   },
+   "legacy_sub": {
+    "hit": 7700,
+    "built": 16918
+   },
+   "dsd": {
+    "hit": 12669,
+    "built": 26290
+   },
+   "symmetry": {
+    "hit": 1960,
+    "built": 3920
+   },
+   "near": {
+    "hit": 1510,
+    "built": 3020,
+    "too_large": 193
+   },
+   "acd": {
+    "hit": 1812,
+    "built": 3028
+   },
+   "unate": {
+    "hit": 4480,
+    "built": 1488
+   },
+   "davio": {
+    "hit": 2291,
+    "built": 1562
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 3670
+   },
+   "budget": {
+    "hit": 63,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "off",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.07281,
+  "dQ_archive": 0.07281,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 1,
+  "added_v3": 0,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 356,
+  "minA_L": 14,
+  "minA_source": "grouped",
+  "bestA_at_L0": 392,
+  "screen_seconds": 5.45,
+  "compile_seconds": 4.01,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "base",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 3,
+  "added_v3": 2,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 5.89,
+  "compile_seconds": 4.01,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 4,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 8.32,
+  "compile_seconds": 18.34,
+  "solver_states": 15,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 45
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 34
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+unate",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 4,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 8.42,
+  "compile_seconds": 7.71,
+  "solver_states": 15,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 45
+   },
+   "unate": {
+    "hit": 302,
+    "built": 34
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 34
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+davio",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 4,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 11.38,
+  "compile_seconds": 7.62,
+  "solver_states": 31,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 93
+   },
+   "davio": {
+    "hit": 94,
+    "built": 50
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 50
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+ofd",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 4,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 11.33,
+  "compile_seconds": 7.61,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "ofd": {
+    "hit": 3,
+    "built": 4
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 34
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+dsd",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 6,
+  "cec_ok": 12,
+  "added": 5,
+  "added_v3": 4,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 17.27,
+  "compile_seconds": 11.98,
+  "solver_states": 381,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   },
+   "used:dsd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 2,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 1135
+   },
+   "dsd": {
+    "hit": 346,
+    "built": 711
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 130
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+acd",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 4,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 11.63,
+  "compile_seconds": 7.88,
+  "solver_states": 27,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 81
+   },
+   "acd": {
+    "hit": 6,
+    "built": 12
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 34
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+symmetry",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 4,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 8.31,
+  "compile_seconds": 7.96,
+  "solver_states": 15,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 45
+   },
+   "symmetry": {
+    "hit": 4,
+    "built": 8
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 34
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+near",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 4,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 66.19,
+  "compile_seconds": 15.94,
+  "solver_states": 11602,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 34786
+   },
+   "near": {
+    "hit": 3611,
+    "built": 7058,
+    "too_large": 1397
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 15196
+   },
+   "budget": {
+    "hit": 28,
+    "built": 0
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+legacy_sub",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 4,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 9.85,
+  "compile_seconds": 7.79,
+  "solver_states": 15,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 45
+   },
+   "legacy_sub": {
+    "hit": 5,
+    "built": 11
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 34
+   }
+  }
+ },
+ {
+  "bench": "ex213",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "all",
+  "L0": 10,
+  "A0": 392,
+  "Q_I": 0.0,
+  "dQ_output": 0.087818,
+  "dQ_archive": 0.087818,
+  "candidates": 8,
+  "cec_ok": 16,
+  "added": 4,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 349,
+  "minA_L": 14,
+  "minA_source": "v3_bdd",
+  "bestA_at_L0": 392,
+  "screen_seconds": 66.47,
+  "compile_seconds": 18.83,
+  "solver_states": 6409,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 1
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 1,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 2,
+    "front": 1
+   },
+   "used:near": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 0,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 18800
+   },
+   "legacy_sub": {
+    "hit": 3259,
+    "built": 8483
+   },
+   "dsd": {
+    "hit": 5753,
+    "built": 12229
+   },
+   "symmetry": {
+    "hit": 594,
+    "built": 1188
+   },
+   "near": {
+    "hit": 619,
+    "built": 1238,
+    "too_large": 236
+   },
+   "acd": {
+    "hit": 849,
+    "built": 1353
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 2139
+   },
+   "unate": {
+    "hit": 4810,
+    "built": 755
+   },
+   "davio": {
+    "hit": 1149,
+    "built": 774
+   },
+   "budget": {
+    "hit": 111,
+    "built": 0
+   },
+   "ofd": {
+    "hit": 872,
+    "built": 570
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "off",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 1,
+  "cec_ok": 2,
+  "added": 2,
+  "added_v3": 0,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 2,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 8.73,
+  "compile_seconds": 9.44,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "base",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 5,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 5,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 12.88,
+  "compile_seconds": 37.04,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 5,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 5,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 33.69,
+  "compile_seconds": 9.49,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+unate",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 5,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 5,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 36.46,
+  "compile_seconds": 9.45,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "unate": {
+    "hit": 340,
+    "built": 25
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+davio",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.287741,
+  "dQ_archive": 0.0,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 11,
+  "added_v3": 9,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 11,
+  "minA": 24770,
+  "minA_L": 22,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 24770,
+  "screen_seconds": 62.05,
+  "compile_seconds": 39.18,
+  "solver_states": 37,
+  "per_method": {
+   "split": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 111
+   },
+   "davio": {
+    "hit": 97,
+    "built": 54
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+ofd",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 5,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 5,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 29.69,
+  "compile_seconds": 9.45,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+dsd",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 7,
+  "added_v3": 5,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 7,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 50.7,
+  "compile_seconds": 18.42,
+  "solver_states": 314,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 939
+   },
+   "dsd": {
+    "hit": 367,
+    "built": 751
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 82
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+acd",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 5,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 5,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 35.9,
+  "compile_seconds": 9.45,
+  "solver_states": 21,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 63
+   },
+   "acd": {
+    "hit": 2,
+    "built": 4
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+symmetry",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 5,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 5,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 31.98,
+  "compile_seconds": 9.45,
+  "solver_states": 17,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "symmetry": {
+    "hit": 0,
+    "built": 0
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+near",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 4,
+  "cec_ok": 8,
+  "added": 5,
+  "added_v3": 3,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 5,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 44.74,
+  "compile_seconds": 9.45,
+  "solver_states": 9202,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 27606
+   },
+   "near": {
+    "hit": 3290,
+    "built": 6580,
+    "too_large": 59
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 8780
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+legacy_sub",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.287217,
+  "dQ_archive": 0.0,
+  "candidates": 5,
+  "cec_ok": 10,
+  "added": 7,
+  "added_v3": 5,
+  "front_points": 2,
+  "front_v3": 1,
+  "shallower": 7,
+  "minA": 24783,
+  "minA_L": 22,
+  "minA_source": "v3_split",
+  "bestA_at_L0": 24783,
+  "screen_seconds": 30.74,
+  "compile_seconds": 18.11,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "legacy_sub": {
+    "hit": 6,
+    "built": 6
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex206",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "all",
+  "L0": 26,
+  "A0": 63846,
+  "Q_I": 0.659075,
+  "dQ_output": 0.286612,
+  "dQ_archive": 0.0,
+  "candidates": 7,
+  "cec_ok": 14,
+  "added": 11,
+  "added_v3": 9,
+  "front_points": 1,
+  "front_v3": 0,
+  "shallower": 11,
+  "minA": 24798,
+  "minA_L": 21,
+  "minA_source": "grouped",
+  "bestA_at_L0": 24798,
+  "screen_seconds": 80.12,
+  "compile_seconds": 36.85,
+  "solver_states": 11209,
+  "per_method": {
+   "split": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "dsd_peel": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "used:legacy_sub": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 6,
+    "front": 0
+   },
+   "used:unate": {
+    "emitted": 2,
+    "cec_ok": 4,
+    "added": 4,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 3,
+    "front": 0
+   },
+   "used:acd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:dsd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 33149
+   },
+   "legacy_sub": {
+    "hit": 7091,
+    "built": 16659
+   },
+   "dsd": {
+    "hit": 9892,
+    "built": 20935
+   },
+   "symmetry": {
+    "hit": 906,
+    "built": 1812
+   },
+   "near": {
+    "hit": 1060,
+    "built": 2120,
+    "too_large": 17
+   },
+   "acd": {
+    "hit": 1076,
+    "built": 1679
+   },
+   "davio": {
+    "hit": 1053,
+    "built": 634
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 2702
+   },
+   "budget": {
+    "hit": 32,
+    "built": 0
+   },
+   "unate": {
+    "hit": 3432,
+    "built": 2315
+   },
+   "ofd": {
+    "hit": 160,
+    "built": 262
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "off",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.772646,
+  "dQ_archive": 0.772646,
+  "candidates": 9,
+  "cec_ok": 18,
+  "added": 18,
+  "added_v3": 0,
+  "front_points": 9,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 4.43,
+  "compile_seconds": 15.21,
+  "solver_states": "",
+  "per_method": {},
+  "stats": {}
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "base",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.772646,
+  "dQ_archive": 0.772646,
+  "candidates": 12,
+  "cec_ok": 24,
+  "added": 19,
+  "added_v3": 1,
+  "front_points": 9,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 4.83,
+  "compile_seconds": 15.21,
+  "solver_states": 1,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 3
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.773644,
+  "dQ_archive": 0.773644,
+  "candidates": 13,
+  "cec_ok": 26,
+  "added": 21,
+  "added_v3": 3,
+  "front_points": 10,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 7.78,
+  "compile_seconds": 23.07,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+unate",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.773644,
+  "dQ_archive": 0.773644,
+  "candidates": 13,
+  "cec_ok": 26,
+  "added": 21,
+  "added_v3": 3,
+  "front_points": 10,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 7.76,
+  "compile_seconds": 15.3,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+davio",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.772646,
+  "dQ_archive": 0.772646,
+  "candidates": 13,
+  "cec_ok": 26,
+  "added": 21,
+  "added_v3": 3,
+  "front_points": 9,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 15.59,
+  "compile_seconds": 17.17,
+  "solver_states": 42,
+  "per_method": {
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 126
+   },
+   "davio": {
+    "hit": 64,
+    "built": 44
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+ofd",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.773644,
+  "dQ_archive": 0.773644,
+  "candidates": 13,
+  "cec_ok": 26,
+  "added": 21,
+  "added_v3": 3,
+  "front_points": 10,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 8.7,
+  "compile_seconds": 15.22,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+dsd",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.773644,
+  "dQ_archive": 0.773644,
+  "candidates": 13,
+  "cec_ok": 26,
+  "added": 21,
+  "added_v3": 3,
+  "front_points": 10,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 8.66,
+  "compile_seconds": 15.22,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+acd",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.773644,
+  "dQ_archive": 0.773644,
+  "candidates": 13,
+  "cec_ok": 26,
+  "added": 21,
+  "added_v3": 3,
+  "front_points": 10,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 8.43,
+  "compile_seconds": 15.22,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+symmetry",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.773644,
+  "dQ_archive": 0.773644,
+  "candidates": 14,
+  "cec_ok": 28,
+  "added": 23,
+  "added_v3": 5,
+  "front_points": 10,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 8.0,
+  "compile_seconds": 18.71,
+  "solver_states": 17,
+  "per_method": {
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "symmetry": {
+    "hit": 1,
+    "built": 2
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+near",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.773644,
+  "dQ_archive": 0.773644,
+  "candidates": 13,
+  "cec_ok": 26,
+  "added": 21,
+  "added_v3": 3,
+  "front_points": 10,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 8.12,
+  "compile_seconds": 15.21,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 5
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "shannon+legacy_sub",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.773399,
+  "dQ_archive": 0.773399,
+  "candidates": 13,
+  "cec_ok": 26,
+  "added": 21,
+  "added_v3": 3,
+  "front_points": 10,
+  "front_v3": 1,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 9.53,
+  "compile_seconds": 17.08,
+  "solver_states": 17,
+  "per_method": {
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 1
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 51
+   },
+   "legacy_sub": {
+    "hit": 0,
+    "built": 32
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 40
+   }
+  }
+ },
+ {
+  "bench": "ex295",
+  "set": "train",
+  "inputs": "proxy (ABC recipes)",
+  "config": "all",
+  "L0": 14,
+  "A0": 11375,
+  "Q_I": 0.176468,
+  "dQ_output": 0.772646,
+  "dQ_archive": 0.772646,
+  "candidates": 14,
+  "cec_ok": 28,
+  "added": 23,
+  "added_v3": 5,
+  "front_points": 9,
+  "front_v3": 0,
+  "shallower": 0,
+  "minA": 2557,
+  "minA_L": 51,
+  "minA_source": "rotate",
+  "bestA_at_L0": 11375,
+  "screen_seconds": 22.99,
+  "compile_seconds": 17.08,
+  "solver_states": 42,
+  "per_method": {
+   "symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "rom3": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "split": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "bdd": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 0,
+    "front": 0
+   },
+   "bdd_rev": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 1,
+    "front": 0
+   },
+   "used:symmetry": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:base": {
+    "emitted": 3,
+    "cec_ok": 6,
+    "added": 1,
+    "front": 0
+   },
+   "used:davio": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   },
+   "used:shannon": {
+    "emitted": 1,
+    "cec_ok": 2,
+    "added": 2,
+    "front": 0
+   }
+  },
+  "stats": {
+   "base": {
+    "hit": 0,
+    "built": 126
+   },
+   "symmetry": {
+    "hit": 3,
+    "built": 6
+   },
+   "near": {
+    "hit": 0,
+    "built": 0,
+    "too_large": 7
+   },
+   "acd": {
+    "hit": 0,
+    "built": 0
+   },
+   "legacy_sub": {
+    "hit": 0,
+    "built": 82
+   },
+   "davio": {
+    "hit": 66,
+    "built": 51
+   },
+   "shannon": {
+    "hit": 0,
+    "built": 56
+   }
+  }
+ }
+]

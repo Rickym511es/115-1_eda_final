@@ -37,7 +37,7 @@ ONLINE = ["--scheduler", "knn", "--k", "5", "--memory", "--overhead", "0", "--ro
           "--root-smallest"]
 
 
-def prepare(bench, out):
+def prepare(bench, out, methods=run_flow.structure_screen.screen_solver.DEFAULT_METHODS, seconds=60.0):
     case = out / bench
     case.mkdir(parents=True)
     truth = ROOT / "benchmarks/truth" / f"{bench}.truth"
@@ -49,7 +49,7 @@ def prepare(bench, out):
         previous = Path.cwd()
         os.chdir(scratch)
         try:
-            roots = run_flow.structural_starts(bench, truth, case, original, True)
+            roots = run_flow.structural_starts(bench, truth, case, original, True, methods, seconds)
         finally:
             os.chdir(previous)
     inputs = case / "round1/inputs"
@@ -59,7 +59,8 @@ def prepare(bench, out):
     run_flow.write_rows(case / "round1/inputs.csv", ("root", "source"),
                         ((f"root{i:04d}.aig", p) for i, p in enumerate(roots)))
     info = {"bench": bench, "originals": len(original), "roots": len(roots),
-            "screen_added": len(roots) - len(original), "prepare_seconds": round(time.time() - t0, 1)}
+            "screen_added": len(roots) - len(original), "prepare_seconds": round(time.time() - t0, 1),
+            "screen_methods": sorted(methods)}
     (case / "prepare.json").write_text(json.dumps(info, indent=2) + "\n")
     print(json.dumps(info), flush=True)
 
@@ -84,10 +85,15 @@ def main():
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--deadline", type=int, default=1800)
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--screen-methods", type=run_flow.structure_screen.screen_solver.parse_methods,
+                    default=run_flow.structure_screen.screen_solver.DEFAULT_METHODS, metavar="LIST",
+                    help="screen v3 methods (prepare; default shannon,davio): none for the original "
+                         "screen, all, or a comma list")
+    ap.add_argument("--screen-seconds", type=float, default=60.0)
     args = ap.parse_args()
     out = args.out.resolve()
     if args.stage == "prepare":
-        prepare(args.bench, out)
+        prepare(args.bench, out, args.screen_methods, args.screen_seconds)
     else:
         area(args.bench, out, args.deadline, args.workers)
 

@@ -124,7 +124,10 @@ def generate(bench, case):
     return sorted((case / "initial" / category / bench / "pareto").glob("*.aig"))
 
 
-def structural_starts(bench, truth, case, original, live):
+def structural_starts(bench, truth, case, original, live,
+                      methods=structure_screen.screen_solver.DEFAULT_METHODS, seconds=60.0):
+    """Original inputs plus the verified screen AIGs that no original input dominates. `methods`
+    are the screen v3 methods (default shannon and davio); an empty set gives the original screen."""
     baseline = [measure(truth, p) for p in original]
     extra = verified_roots(V2 / "structural_roots/v1", bench, truth)
     if live:
@@ -133,6 +136,12 @@ def structural_starts(bench, truth, case, original, live):
         for kind, config, gates, depth, blif in structure_screen.candidates(bench):
             result = structure_screen.compile_job(bench, kind, config, blif, str(screen))
             log.append((kind, config, gates, depth, *result))
+        if methods:
+            v3, info = structure_screen.extended_candidates(bench, methods, seconds)
+            for index, (kind, config, gates, depth, blif) in enumerate(v3):
+                result = structure_screen.compile_job(bench, kind, str(index), blif, str(screen))
+                log.append((kind, config, gates, depth, *result))
+            (case / "screen_v3.json").write_text(json.dumps(info, indent=2) + "\n")
         write_rows(case / "screen.csv", ("kind", "config", "gates", "depth", "L", "A", "cec",
                    "dc3_L", "dc3_A", "dc3_cec", "seconds"), log)
         extra += sorted((screen / bench).glob("*.aig"))
@@ -160,7 +169,8 @@ def run_case(bench, output, args):
         original = sorted(Path(lib.roots_dir(bench)).glob("*.aig"))
     if not original:
         raise RuntimeError(f"{bench}: missing initial handoff")
-    roots = structural_starts(bench, truth, case, original, args.screen == "live")
+    roots = structural_starts(bench, truth, case, original, args.screen == "live",
+                              args.screen_methods, args.screen_seconds)
     for number in range(1, args.rounds + 1):
         folder = case / f"round{number}"
         inputs = folder / "inputs"
@@ -200,6 +210,13 @@ def main():
     parser.add_argument("--out", required=True, type=Path, help="new run directory")
     parser.add_argument("--from-truth", action="store_true", help="regenerate initial synthesis and first delay")
     parser.add_argument("--screen", choices=("live", "cached"), default="live")
+    parser.add_argument("--screen-methods", type=structure_screen.screen_solver.parse_methods,
+                        default=structure_screen.screen_solver.DEFAULT_METHODS, metavar="LIST",
+                        help="screen v3 methods for the live screen (default shannon,davio): none "
+                             "for the original screen, all, or a comma list of "
+                             + ",".join(structure_screen.screen_solver.METHODS))
+    parser.add_argument("--screen-seconds", type=float, default=60.0,
+                        help="screen v3 time limit per circuit (default 60)")
     parser.add_argument("--rounds", type=int, default=2)
     parser.add_argument("--area-seconds", type=int, default=1800)
     parser.add_argument("--workers", type=int, default=2)
@@ -217,7 +234,7 @@ def main():
         parser.error(f"choose a new output directory: {output}")
     output.mkdir(parents=True)
     (output / "handoff").mkdir()
-    settings = {**vars(args), "out": str(output), "abc": lib.ABC,
+    settings = {**vars(args), "screen_methods": sorted(args.screen_methods), "out": str(output), "abc": lib.ABC,
                 "abc_sha256": sha256(Path(lib.ABC).read_bytes()).hexdigest()}
     (output / "run.json").write_text(json.dumps(settings, indent=2) + "\n")
     # ABC writes history to its cwd.

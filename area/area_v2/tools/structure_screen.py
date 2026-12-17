@@ -20,6 +20,12 @@ training and validation circuits:
 Each candidate is compiled (read_blif; strash), CEC-checked against the truth table, then run
 through &dc3 and checked again, as verify.py does; both versions are kept.
 
+Screen v3 (2026-12-17, tools/screen_solver.py): extended_candidates() adds recursive Shannon,
+unate and Davio splits, output dependency, DSD, ACD, generalized symmetry and near-symmetry with
+exact correction, each switched on by name (--methods). candidates() itself is unchanged. Since
+2026-12-18 the flow (run_flow.py, run_area_round.py) and this tool run shannon,davio by default;
+--methods none / --screen-methods none gives the original screen exactly.
+
 Rule fixed before the run:
   cases      the 15 training/validation circuits of the three flat-deep-end types:
              ex21x (211 213 214 215 218 219, val 216 217), ex206 ex207 (val ex227),
@@ -35,6 +41,8 @@ Run inside WSL from the repository root:
 import argparse
 import csv
 import glob
+import hashlib
+import json
 import math
 import os
 from pathlib import Path
@@ -54,6 +62,8 @@ import library as lib  # noqa: E402
 from arithmetic_roots import AdderTree, matching_models  # noqa: E402
 from structural_networks import (Balanced, canonical_rom, count_rom, offset_rom, partial_rotation,
                                  realize, rot, square_root, swappable)
+import screen_solver  # noqa: E402
+import tt  # noqa: E402
 
 CASES = ["ex211", "ex213", "ex214", "ex215", "ex218", "ex219", "ex216", "ex217",
          "ex206", "ex207", "ex227", "ex295", "ex296", "ex298", "ex299"]
@@ -141,9 +151,42 @@ def candidates(bench):
     return out
 
 
+def extended_candidates(bench, methods, seconds=60.0, cache=None, **options):
+    """Screen v3 candidates, verified by simulation on every row: ([(kind, config, gates, depth,
+    blif)], info). kind is "v3_<top method>", config the construction summary. Empty when no
+    method is on. The screen depends only on the truth table: with `cache` (a directory), a
+    second call for the same table and settings reads the stored result instead of rebuilding."""
+    methods = frozenset(methods or ())
+    if not methods:
+        return [], {}
+    path = os.path.join(REPO, "benchmarks/truth", bench + ".truth")
+    digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
+    cfg = screen_solver.Config(methods=methods, time_limit=seconds, **options)
+    key = hashlib.sha256(repr((digest, cfg.key(), cfg.time_limit, cfg.emit)).encode()).hexdigest()[:16]
+    stored = os.path.join(cache, f"{bench}_{key}.json") if cache else None
+    if stored and os.path.exists(stored):
+        data = json.load(open(stored))
+        return [tuple(x) for x in data["candidates"]], data["info"]
+    t0 = time.time()
+    k, tables = tt.read_truth(path)
+    solver, cands, emitted = screen_solver.solve_tables(tables, k, cfg)
+    out = [(f"v3_{c.method}", f"{c.tag} src={c.src or '-'} used={'+'.join(sorted(c.used)) or 'base'}",
+            c.area, c.depth, solver.g.blif(c.outs)) for c in emitted]
+    info = {"bench": bench, "truth_sha256": digest, "methods": sorted(methods), "seconds": round(time.time() - t0, 2),
+            "time_limit": seconds, "states": solver.states, "verified": len(cands), "emitted": len(out),
+            "stats": solver.stats}
+    if stored:
+        os.makedirs(cache, exist_ok=True)
+        json.dump({"candidates": out, "info": info}, open(stored, "w"))
+    return out, info
+
+
 def abc(script, work, timeout=900):
-    r = subprocess.run([lib.ABC, "-s", "-q", script], cwd=work, text=True, capture_output=True,
-                       timeout=timeout)
+    try:
+        r = subprocess.run([lib.ABC, "-s", "-q", script], cwd=work, text=True, capture_output=True,
+                           timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return "timeout"      # no "Networks are equivalent": the version is not kept
     return r.stdout + r.stderr
 
 
@@ -216,7 +259,12 @@ def main():
     ap.add_argument("-j", type=int, default=16)
     ap.add_argument("--measure-test", action="store_true",
                     help="apply the fixed screen to test circuits (measurement only; nothing is chosen)")
+    ap.add_argument("--methods", default=",".join(sorted(screen_solver.DEFAULT_METHODS)),
+                    help="screen v3 methods (default shannon,davio): none for the original screen, "
+                         "all, or a comma list of " + ",".join(screen_solver.METHODS))
+    ap.add_argument("--seconds", type=float, default=60.0, help="screen v3 time limit per circuit")
     args = ap.parse_args()
+    methods = screen_solver.parse_methods(args.methods)
     if any(lib.split().get(b) == "test" for b in args.bench) and not args.measure_test:
         sys.exit("test circuits are screened only with --measure-test")
     os.makedirs(args.out, exist_ok=True)
@@ -227,13 +275,16 @@ def main():
         for b in args.bench:
             t0 = time.time()
             cands = candidates(b)
+            extra = extended_candidates(b, methods, args.seconds)[0]
             built = round(time.time() - t0, 1)
             ref = reference(b) if split[b] != "test" else reference_inputs(b)
-            print(f"{b}: {len(cands)} candidates built in {built} s; reference {ref[0]}/{ref[1]}", flush=True)
-            for kind, cfg, gates, depth, blif in cands:
+            print(f"{b}: {len(cands)} + {len(extra)} candidates built in {built} s; reference {ref[0]}/{ref[1]}",
+                  flush=True)
+            for n, (kind, cfg, gates, depth, blif) in enumerate(cands + extra):
+                name = cfg if n < len(cands) else str(n - len(cands))   # v3 summaries are not file names
                 row = {"bench": b, "set": split[b], "type": TYPE.get(b, ""), "kind": kind, "config": cfg,
                        "build_s": built, "pre_L": depth, "pre_A": gates, "ref_L": ref[1], "ref_A": ref[0]}
-                jobs.append((ex.submit(compile_job, b, kind, cfg, blif, dest), row))
+                jobs.append((ex.submit(compile_job, b, kind, name, blif, dest), row))
         for fut, row in [(f, r) for f, r in jobs]:
             L, A, cec, dL, dA, dcec, sec = fut.result()
             row.update(L=L, A=A, cec=cec, dc3_L=dL, dc3_A=dA, dc3_cec=dcec, compile_s=sec)

@@ -1,0 +1,109 @@
+bench,set,inputs,config,L0,A0,Q_I,dQ_output,dQ_archive,candidates,cec_ok,added,added_v3,front_points,front_v3,shallower,minA,minA_L,minA_source,bestA_at_L0,screen_seconds,compile_seconds,solver_states
+ex265,unlabelled (train/validation),proxy (ABC recipes),off,8,70,0.0,0.0,0.0,1,2,0,0,0,0,0,70,8,input,70,0.05,0.72,
+ex265,unlabelled (train/validation),proxy (ABC recipes),base,8,70,0.0,0.0,0.0,4,8,0,0,0,0,0,70,8,input,70,0.06,0.72,1
+ex265,unlabelled (train/validation),proxy (ABC recipes),shannon,8,70,0.0,0.013007,0.013007,6,12,1,1,1,1,0,69,9,v3_split,70,0.12,4.34,18
+ex265,unlabelled (train/validation),proxy (ABC recipes),shannon+unate,8,70,0.0,0.039589,0.039589,6,12,1,1,1,1,0,67,9,v3_split,70,0.14,2.19,18
+ex265,unlabelled (train/validation),proxy (ABC recipes),shannon+davio,8,70,0.0,0.080965,0.080965,6,12,1,1,1,1,0,64,9,v3_split,70,0.23,2.31,35
+ex265,unlabelled (train/validation),proxy (ABC recipes),shannon+ofd,8,70,0.0,0.013007,0.013007,6,12,1,1,1,1,0,69,9,v3_split,70,0.13,0.76,18
+ex265,unlabelled (train/validation),proxy (ABC recipes),shannon+dsd,8,70,0.0,0.109623,0.109623,7,14,1,1,1,1,0,62,9,v3_split,70,0.47,3.05,92
+ex265,unlabelled (train/validation),proxy (ABC recipes),shannon+acd,8,70,0.0,0.028573,0.028573,5,10,1,1,1,1,0,68,8,v3_split,68,0.14,1.43,24
+ex265,unlabelled (train/validation),proxy (ABC recipes),shannon+symmetry,8,70,0.0,0.013007,0.013007,6,12,1,1,1,1,0,69,9,v3_split,70,0.13,0.73,18
+ex265,unlabelled (train/validation),proxy (ABC recipes),shannon+near,8,70,0.0,0.013007,0.013007,7,14,1,1,1,1,0,69,9,v3_split,70,0.25,3.16,114
+ex265,unlabelled (train/validation),proxy (ABC recipes),shannon+legacy_sub,8,70,0.0,0.013007,0.013007,6,12,1,1,1,1,0,69,9,v3_split,70,0.17,2.24,18
+ex265,unlabelled (train/validation),proxy (ABC recipes),all,8,70,0.0,0.154364,0.154364,7,14,1,1,1,1,0,59,9,v3_split,70,3.7,2.83,1347
+ex255,unlabelled (train/validation),proxy (ABC recipes),off,9,264,0.002778,0.728933,0.728933,2,4,4,0,1,0,0,82,15,product,264,0.11,1.47,
+ex255,unlabelled (train/validation),proxy (ABC recipes),base,9,264,0.002778,0.737607,0.737607,5,10,7,3,2,1,0,82,15,product,264,0.12,1.47,1
+ex255,unlabelled (train/validation),proxy (ABC recipes),shannon,9,264,0.002778,0.737607,0.737607,6,12,8,4,2,1,0,82,15,product,264,0.28,4.69,17
+ex255,unlabelled (train/validation),proxy (ABC recipes),shannon+unate,9,264,0.002778,0.737607,0.737607,6,12,8,4,2,1,0,82,15,product,264,0.29,2.43,17
+ex255,unlabelled (train/validation),proxy (ABC recipes),shannon+davio,9,264,0.002778,0.786017,0.786017,8,16,13,9,4,3,0,82,15,product,264,0.54,3.97,34
+ex255,unlabelled (train/validation),proxy (ABC recipes),shannon+ofd,9,264,0.002778,0.737607,0.737607,6,12,8,4,2,1,0,82,15,product,264,0.31,1.49,17
+ex255,unlabelled (train/validation),proxy (ABC recipes),shannon+dsd,9,264,0.002778,0.742249,0.742249,7,14,9,5,2,1,0,82,15,product,264,1.76,3.43,241
+ex255,unlabelled (train/validation),proxy (ABC recipes),shannon+acd,9,264,0.002778,0.737607,0.737607,6,12,8,4,2,1,0,82,15,product,264,0.29,1.47,17
+ex255,unlabelled (train/validation),proxy (ABC recipes),shannon+symmetry,9,264,0.002778,0.737607,0.737607,7,14,8,4,2,1,0,82,15,product,264,0.3,2.99,17
+ex255,unlabelled (train/validation),proxy (ABC recipes),shannon+near,9,264,0.002778,0.737607,0.737607,6,12,8,4,2,1,0,82,15,product,264,0.28,1.47,17
+ex255,unlabelled (train/validation),proxy (ABC recipes),shannon+legacy_sub,9,264,0.002778,0.74477,0.74477,8,16,10,6,3,2,0,82,15,product,264,0.33,3.82,17
+ex255,unlabelled (train/validation),proxy (ABC recipes),all,9,264,0.002778,0.760231,0.760231,9,18,13,9,4,3,0,82,15,product,264,4.41,4.74,414
+ex260,unlabelled (train/validation),proxy (ABC recipes),off,9,229,0.082599,0.597641,0.597641,2,4,4,0,2,0,0,84,15,product,229,0.11,1.68,
+ex260,unlabelled (train/validation),proxy (ABC recipes),base,9,229,0.082599,0.606718,0.606718,5,10,8,4,3,1,0,84,15,product,229,0.12,1.68,1
+ex260,unlabelled (train/validation),proxy (ABC recipes),shannon,9,229,0.082599,0.606718,0.606718,6,12,10,6,3,1,0,84,15,product,229,0.23,4.64,17
+ex260,unlabelled (train/validation),proxy (ABC recipes),shannon+unate,9,229,0.082599,0.606718,0.606718,6,12,9,5,3,1,0,84,15,product,229,0.27,2.49,17
+ex260,unlabelled (train/validation),proxy (ABC recipes),shannon+davio,9,229,0.082599,0.639588,0.639588,7,14,12,8,4,3,0,84,15,product,229,0.47,3.29,39
+ex260,unlabelled (train/validation),proxy (ABC recipes),shannon+ofd,9,229,0.082599,0.606718,0.606718,6,12,10,6,3,1,0,84,15,product,229,0.32,2.42,21
+ex260,unlabelled (train/validation),proxy (ABC recipes),shannon+dsd,9,229,0.082599,0.607766,0.607766,7,14,11,7,3,1,0,84,15,product,229,1.29,3.12,117
+ex260,unlabelled (train/validation),proxy (ABC recipes),shannon+acd,9,229,0.082599,0.606718,0.606718,6,12,10,6,3,1,0,84,15,product,229,0.29,1.71,17
+ex260,unlabelled (train/validation),proxy (ABC recipes),shannon+symmetry,9,229,0.082599,0.606718,0.606718,7,14,10,6,3,1,0,84,15,product,229,0.26,3.23,17
+ex260,unlabelled (train/validation),proxy (ABC recipes),shannon+near,9,229,0.082599,0.606718,0.606718,6,12,10,6,3,1,0,84,15,product,229,0.24,1.68,17
+ex260,unlabelled (train/validation),proxy (ABC recipes),shannon+legacy_sub,9,229,0.082599,0.606718,0.606718,6,12,9,5,3,1,0,84,15,product,229,0.3,2.62,17
+ex260,unlabelled (train/validation),proxy (ABC recipes),all,9,229,0.082599,0.634969,0.634969,9,18,14,10,4,2,0,84,15,product,229,3.39,4.78,438
+ex270,unlabelled (train/validation),proxy (ABC recipes),off,9,456,0.030292,0.41424,0.41424,2,4,4,0,2,0,0,175,25,product,456,0.14,1.53,
+ex270,unlabelled (train/validation),proxy (ABC recipes),base,9,456,0.030292,0.452065,0.452065,5,10,8,4,3,1,0,175,25,product,456,0.16,1.53,1
+ex270,unlabelled (train/validation),proxy (ABC recipes),shannon,9,456,0.030292,0.452065,0.452065,6,12,10,6,3,1,0,175,25,product,456,0.37,4.6,17
+ex270,unlabelled (train/validation),proxy (ABC recipes),shannon+unate,9,456,0.030292,0.452065,0.452065,6,12,10,6,3,1,0,175,25,product,456,0.44,2.36,19
+ex270,unlabelled (train/validation),proxy (ABC recipes),shannon+davio,9,456,0.030292,0.488451,0.488451,6,12,10,6,3,2,0,175,25,product,456,0.83,2.35,37
+ex270,unlabelled (train/validation),proxy (ABC recipes),shannon+ofd,9,456,0.030292,0.452065,0.452065,6,12,10,6,3,1,0,175,25,product,456,0.94,1.55,19
+ex270,unlabelled (train/validation),proxy (ABC recipes),shannon+dsd,9,456,0.030292,0.452065,0.452065,7,14,12,8,3,1,0,175,25,product,456,2.83,3.1,236
+ex270,unlabelled (train/validation),proxy (ABC recipes),shannon+acd,9,456,0.030292,0.452065,0.452065,6,12,10,6,3,1,0,175,25,product,456,0.42,1.53,17
+ex270,unlabelled (train/validation),proxy (ABC recipes),shannon+symmetry,9,456,0.030292,0.452065,0.452065,6,12,10,6,3,1,0,175,25,product,456,0.36,1.53,17
+ex270,unlabelled (train/validation),proxy (ABC recipes),shannon+near,9,456,0.030292,0.452065,0.452065,6,12,10,6,3,1,0,175,25,product,456,0.36,1.53,17
+ex270,unlabelled (train/validation),proxy (ABC recipes),shannon+legacy_sub,9,456,0.030292,0.452065,0.452065,6,12,10,6,3,1,0,175,25,product,456,0.5,2.34,17
+ex270,unlabelled (train/validation),proxy (ABC recipes),all,9,456,0.030292,0.475494,0.475494,8,16,14,10,3,2,0,175,25,product,456,7.46,3.9,578
+ex256,unlabelled (train/validation),proxy (ABC recipes),off,12,1206,0.31281,1.1311,1.1311,2,4,4,0,1,0,0,145,19,product,1206,0.23,1.88,
+ex256,unlabelled (train/validation),proxy (ABC recipes),base,12,1206,0.31281,1.205846,1.205846,5,10,7,3,3,2,0,145,19,product,1206,0.27,1.88,1
+ex256,unlabelled (train/validation),proxy (ABC recipes),shannon,12,1206,0.31281,1.205846,1.205846,5,10,7,3,3,2,0,145,19,product,1206,0.64,4.54,17
+ex256,unlabelled (train/validation),proxy (ABC recipes),shannon+unate,12,1206,0.31281,1.205846,1.205846,5,10,7,3,3,2,0,145,19,product,1206,0.74,1.94,17
+ex256,unlabelled (train/validation),proxy (ABC recipes),shannon+davio,12,1206,0.31281,1.242992,1.242992,6,12,9,5,3,2,0,145,19,product,1206,1.36,2.76,34
+ex256,unlabelled (train/validation),proxy (ABC recipes),shannon+ofd,12,1206,0.31281,1.205846,1.205846,5,10,7,3,3,2,0,145,19,product,1206,0.75,1.88,17
+ex256,unlabelled (train/validation),proxy (ABC recipes),shannon+dsd,12,1206,0.31281,1.20727,1.20727,6,12,8,4,3,2,0,145,19,product,1206,8.76,2.75,197
+ex256,unlabelled (train/validation),proxy (ABC recipes),shannon+acd,12,1206,0.31281,1.205846,1.205846,5,10,7,3,3,2,0,145,19,product,1206,0.74,1.88,17
+ex256,unlabelled (train/validation),proxy (ABC recipes),shannon+symmetry,12,1206,0.31281,1.205846,1.205846,6,12,7,3,3,2,0,145,19,product,1206,0.7,2.79,17
+ex256,unlabelled (train/validation),proxy (ABC recipes),shannon+near,12,1206,0.31281,1.205846,1.205846,5,10,7,3,3,2,0,145,19,product,1206,0.64,1.88,17
+ex256,unlabelled (train/validation),proxy (ABC recipes),shannon+legacy_sub,12,1206,0.31281,1.205846,1.205846,6,12,9,5,3,2,0,145,19,product,1206,0.85,2.74,17
+ex256,unlabelled (train/validation),proxy (ABC recipes),all,12,1206,0.31281,1.231196,1.231196,8,16,11,7,4,3,0,145,19,product,1206,18.91,4.35,408
+ex211,train,proxy (ABC recipes),off,11,348,0.0,0.227451,0.0,1,2,1,0,1,0,1,277,10,grouped,277,5.43,4.31,
+ex211,train,proxy (ABC recipes),base,11,348,0.0,0.252953,0.252953,4,8,2,1,2,1,1,270,11,v3_bdd,270,5.88,4.31,1
+ex211,train,proxy (ABC recipes),shannon,11,348,0.0,0.252953,0.252953,5,10,3,2,2,1,1,270,11,v3_bdd,270,8.29,18.44,20
+ex211,train,proxy (ABC recipes),shannon+unate,11,348,0.0,0.252953,0.252953,5,10,3,2,2,1,1,270,11,v3_bdd,270,8.48,7.93,20
+ex211,train,proxy (ABC recipes),shannon+davio,11,348,0.0,0.252953,0.252953,5,10,3,2,2,1,1,270,11,v3_bdd,270,10.77,8.0,38
+ex211,train,proxy (ABC recipes),shannon+ofd,11,348,0.0,0.252953,0.252953,5,10,3,2,2,1,1,270,11,v3_bdd,270,11.62,7.89,24
+ex211,train,proxy (ABC recipes),shannon+dsd,11,348,0.0,0.252953,0.252953,6,12,3,2,2,1,1,270,11,v3_bdd,270,22.14,12.14,328
+ex211,train,proxy (ABC recipes),shannon+acd,11,348,0.0,0.259085,0.259085,5,10,3,2,3,2,1,268,14,v3_split,270,11.91,8.02,36
+ex211,train,proxy (ABC recipes),shannon+symmetry,11,348,0.0,0.252953,0.252953,5,10,3,2,2,1,1,270,11,v3_bdd,270,8.34,4.34,20
+ex211,train,proxy (ABC recipes),shannon+near,11,348,0.0,0.252953,0.252953,6,12,3,2,2,1,1,270,11,v3_bdd,270,66.41,12.04,11514
+ex211,train,proxy (ABC recipes),shannon+legacy_sub,11,348,0.0,0.252953,0.252953,5,10,3,2,2,1,1,270,11,v3_bdd,270,10.31,8.09,20
+ex211,train,proxy (ABC recipes),all,11,348,0.0,0.252953,0.252953,7,14,3,2,2,1,1,270,11,v3_bdd,270,66.49,15.4,14509
+ex213,train,proxy (ABC recipes),off,10,392,0.0,0.07281,0.07281,1,2,1,0,1,0,0,356,14,grouped,392,5.45,4.01,
+ex213,train,proxy (ABC recipes),base,10,392,0.0,0.087818,0.087818,4,8,3,2,1,1,0,349,14,v3_bdd,392,5.89,4.01,1
+ex213,train,proxy (ABC recipes),shannon,10,392,0.0,0.087818,0.087818,5,10,4,3,1,1,0,349,14,v3_bdd,392,8.32,18.34,15
+ex213,train,proxy (ABC recipes),shannon+unate,10,392,0.0,0.087818,0.087818,5,10,4,3,1,1,0,349,14,v3_bdd,392,8.42,7.71,15
+ex213,train,proxy (ABC recipes),shannon+davio,10,392,0.0,0.087818,0.087818,5,10,4,3,1,1,0,349,14,v3_bdd,392,11.38,7.62,31
+ex213,train,proxy (ABC recipes),shannon+ofd,10,392,0.0,0.087818,0.087818,5,10,4,3,1,1,0,349,14,v3_bdd,392,11.33,7.61,17
+ex213,train,proxy (ABC recipes),shannon+dsd,10,392,0.0,0.087818,0.087818,6,12,5,4,1,1,0,349,14,v3_bdd,392,17.27,11.98,381
+ex213,train,proxy (ABC recipes),shannon+acd,10,392,0.0,0.087818,0.087818,5,10,4,3,1,1,0,349,14,v3_bdd,392,11.63,7.88,27
+ex213,train,proxy (ABC recipes),shannon+symmetry,10,392,0.0,0.087818,0.087818,5,10,4,3,1,1,0,349,14,v3_bdd,392,8.31,7.96,15
+ex213,train,proxy (ABC recipes),shannon+near,10,392,0.0,0.087818,0.087818,7,14,4,3,1,1,0,349,14,v3_bdd,392,66.19,15.94,11602
+ex213,train,proxy (ABC recipes),shannon+legacy_sub,10,392,0.0,0.087818,0.087818,5,10,4,3,1,1,0,349,14,v3_bdd,392,9.85,7.79,15
+ex213,train,proxy (ABC recipes),all,10,392,0.0,0.087818,0.087818,8,16,4,3,1,1,0,349,14,v3_bdd,392,66.47,18.83,6409
+ex206,train,proxy (ABC recipes),off,26,63846,0.659075,0.286612,0.0,1,2,2,0,1,0,2,24798,21,grouped,24798,8.73,9.44,
+ex206,train,proxy (ABC recipes),base,26,63846,0.659075,0.286612,0.0,4,8,5,3,1,0,5,24798,21,grouped,24798,12.88,37.04,1
+ex206,train,proxy (ABC recipes),shannon,26,63846,0.659075,0.286612,0.0,4,8,5,3,1,0,5,24798,21,grouped,24798,33.69,9.49,17
+ex206,train,proxy (ABC recipes),shannon+unate,26,63846,0.659075,0.286612,0.0,4,8,5,3,1,0,5,24798,21,grouped,24798,36.46,9.45,17
+ex206,train,proxy (ABC recipes),shannon+davio,26,63846,0.659075,0.287741,0.0,7,14,11,9,2,1,11,24770,22,v3_split,24770,62.05,39.18,37
+ex206,train,proxy (ABC recipes),shannon+ofd,26,63846,0.659075,0.286612,0.0,4,8,5,3,1,0,5,24798,21,grouped,24798,29.69,9.45,17
+ex206,train,proxy (ABC recipes),shannon+dsd,26,63846,0.659075,0.286612,0.0,5,10,7,5,1,0,7,24798,21,grouped,24798,50.7,18.42,314
+ex206,train,proxy (ABC recipes),shannon+acd,26,63846,0.659075,0.286612,0.0,4,8,5,3,1,0,5,24798,21,grouped,24798,35.9,9.45,21
+ex206,train,proxy (ABC recipes),shannon+symmetry,26,63846,0.659075,0.286612,0.0,4,8,5,3,1,0,5,24798,21,grouped,24798,31.98,9.45,17
+ex206,train,proxy (ABC recipes),shannon+near,26,63846,0.659075,0.286612,0.0,4,8,5,3,1,0,5,24798,21,grouped,24798,44.74,9.45,9202
+ex206,train,proxy (ABC recipes),shannon+legacy_sub,26,63846,0.659075,0.287217,0.0,5,10,7,5,2,1,7,24783,22,v3_split,24783,30.74,18.11,17
+ex206,train,proxy (ABC recipes),all,26,63846,0.659075,0.286612,0.0,7,14,11,9,1,0,11,24798,21,grouped,24798,80.12,36.85,11209
+ex295,train,proxy (ABC recipes),off,14,11375,0.176468,0.772646,0.772646,9,18,18,0,9,0,0,2557,51,rotate,11375,4.43,15.21,
+ex295,train,proxy (ABC recipes),base,14,11375,0.176468,0.772646,0.772646,12,24,19,1,9,0,0,2557,51,rotate,11375,4.83,15.21,1
+ex295,train,proxy (ABC recipes),shannon,14,11375,0.176468,0.773644,0.773644,13,26,21,3,10,1,0,2557,51,rotate,11375,7.78,23.07,17
+ex295,train,proxy (ABC recipes),shannon+unate,14,11375,0.176468,0.773644,0.773644,13,26,21,3,10,1,0,2557,51,rotate,11375,7.76,15.3,17
+ex295,train,proxy (ABC recipes),shannon+davio,14,11375,0.176468,0.772646,0.772646,13,26,21,3,9,0,0,2557,51,rotate,11375,15.59,17.17,42
+ex295,train,proxy (ABC recipes),shannon+ofd,14,11375,0.176468,0.773644,0.773644,13,26,21,3,10,1,0,2557,51,rotate,11375,8.7,15.22,17
+ex295,train,proxy (ABC recipes),shannon+dsd,14,11375,0.176468,0.773644,0.773644,13,26,21,3,10,1,0,2557,51,rotate,11375,8.66,15.22,17
+ex295,train,proxy (ABC recipes),shannon+acd,14,11375,0.176468,0.773644,0.773644,13,26,21,3,10,1,0,2557,51,rotate,11375,8.43,15.22,17
+ex295,train,proxy (ABC recipes),shannon+symmetry,14,11375,0.176468,0.773644,0.773644,14,28,23,5,10,1,0,2557,51,rotate,11375,8.0,18.71,17
+ex295,train,proxy (ABC recipes),shannon+near,14,11375,0.176468,0.773644,0.773644,13,26,21,3,10,1,0,2557,51,rotate,11375,8.12,15.21,17
+ex295,train,proxy (ABC recipes),shannon+legacy_sub,14,11375,0.176468,0.773399,0.773399,13,26,21,3,10,1,0,2557,51,rotate,11375,9.53,17.08,17
+ex295,train,proxy (ABC recipes),all,14,11375,0.176468,0.772646,0.772646,14,28,23,5,9,0,0,2557,51,rotate,11375,22.99,17.08,42
