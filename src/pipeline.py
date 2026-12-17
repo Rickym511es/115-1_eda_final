@@ -1,12 +1,14 @@
 """
 Full flow of the project, one round =
 
-  initial AIGs (gen_initial.py, out/)
+  initial AIGs (gen_initial.py, out/ or --init-dir)
      -> collect     select_inputs.py : Pareto per benchmark, CEC, contest names   work/r0_init/
-     -> delay       delay_budget.py  : lower the level under an area budget       work/rK_delay/
+     -> delay       delay_budget_ver3.py : lower the level under an area budget   work/rK_delay/
      -> area        area/curve.py    : shrink the curve, one benchmark at a time  work/rK_area/
      -> merge       select_inputs.py : input + delay + area, Pareto again         work/rK_merged/
-  (repeat delay -> area -> merge for --rounds rounds)
+  (repeat delay -> area -> merge for --rounds rounds; from round --focus-from on, only the
+   benchmarks whose score rose by at least --min-gain in the round before are run again,
+   the others keep their points)
      -> package     final/ex2NN_LLL.aig + a flat zip for the contest
 
 Only the teammates' scripts optimize; this file runs them in order, moves the files
@@ -15,10 +17,14 @@ and out/ (the initial AIGs) is only ever read.
 
 Examples (run inside WSL, from anywhere):
   python3 src/pipeline.py                                  # the 15-circuit test set
+  python3 src/pipeline.py --rounds 3 --area-budget 600     # round 3 only on the big gainers
+  python3 src/pipeline.py --rounds 3 --area-budget 600 --r1-seeds 2   # + 2 seeds in round 1
   python3 src/pipeline.py --cases ex275 --area-budget 60   # quick check on one circuit
+  python3 src/gen_initial.py --cases ex266 --out out_demo  # demo: a new circuit from scratch
+  python3 src/pipeline.py --cases ex266 --init-dir out_demo --rounds 2 --area-budget 60 --r1-seeds 2
   python3 src/pipeline.py --skip-area                      # only collect + delay + merge
   python3 src/pipeline.py --delay-recipes all --delay-steps 5   # delay exactly as the teammate ran it
-  ESLIM_CMD=&eslim3 python3 src/pipeline.py               # area with an ABC that has &eslim3
+  ESLIM_CMD=&eslim2 python3 src/pipeline.py               # force the eSLIM command (normally detected)
 
 At the end it draws work/plots/ (plot_pareto.py; needs matplotlib, else it is skipped).
 """
@@ -35,7 +41,7 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 from abc_runner import REPO_DIR, ABC_BIN, ABC_RC
-from gen_initial import TEST_SET, OUT_DIR, TRUTH_DIR
+from gen_initial import TEST_SET, TRUTH_DIR
 import plot_pareto
 
 # ---------------------------------------------------------------- paths
@@ -43,9 +49,9 @@ WORK_DIR = os.path.join(REPO_DIR, "work")
 FINAL_DIR = os.path.join(REPO_DIR, "final")
 LOG_DIR = os.path.join(WORK_DIR, "logs")
 
-SELECT_PY = os.path.join(REPO_DIR, "delay_1126", "select_inputs.py")
-DELAY_PY = os.path.join(REPO_DIR, "delay_1126", "delay_budget.py")
-RECIPES = os.path.join(REPO_DIR, "delay_1126", "delay_recipes.csv")
+SELECT_PY = os.path.join(REPO_DIR, "delay", "select_inputs.py")
+DELAY_PY = os.path.join(REPO_DIR, "delay", "delay_ver3", "delay_budget_ver3.py")
+RECIPES = os.path.join(REPO_DIR, "delay", "delay_recipes.csv")
 AREA_PY = os.path.join(REPO_DIR, "area", "curve.py")
 VBS_DIR = os.path.join(REPO_DIR, "results", "pareto_tables")
 
@@ -54,6 +60,22 @@ CONTEST_NAME_RE = re.compile(r"^(ex\d{3})_(\d{3})\.aig$")
 
 
 # ---------------------------------------------------------------- helpers
+def choose_eslim():
+    """
+    area/curve.py calls &eslim3, which only exists in ABC builds of 10-16 Nov 2026; newer
+    ABC has &eslim2 instead. Ask this ABC which one it knows and pass it to curve.py through
+    ESLIM_CMD (an ESLIM_CMD already set by the user wins).
+    """
+    if os.environ.get("ESLIM_CMD"):
+        return os.environ["ESLIM_CMD"]
+    for cmd in ("&eslim3", "&eslim2"):
+        res = subprocess.run([ABC_BIN, "-c", f"{cmd} -h"], capture_output=True, text=True)
+        if "unknown command" not in res.stdout + res.stderr:   # ABC reports it on stderr
+            os.environ["ESLIM_CMD"] = cmd
+            return cmd
+    raise SystemExit(f"{ABC_BIN} has neither &eslim3 nor &eslim2: area/curve.py cannot run")
+
+
 def check_inside(path, *roots):
     """Refuse to touch anything outside work/ or final/ (select_inputs.py deletes its --out)."""
     real = os.path.realpath(path)
@@ -70,6 +92,27 @@ def fresh_dir(path):
         check_inside(path, WORK_DIR, FINAL_DIR)
     shutil.rmtree(path, ignore_errors=True)
     os.makedirs(path)
+
+
+def check_no_old_run(zip_name):
+    """
+    Stop before anything is overwritten: a finished run leaves work/rK_merged, final/ and the
+    zip behind, and a new run would empty them. Move them away first (e.g. to work_test15_vN/).
+    """
+    zip_path = os.path.join(REPO_DIR, zip_name)
+    old = []
+    if glob.glob(os.path.join(WORK_DIR, "r*_merged*")):
+        old.append("work/  (results of an earlier run)")
+    if aig_files(FINAL_DIR):
+        old.append("final/")
+    if os.path.exists(zip_path):
+        old.append(zip_name)
+    if old:
+        raise SystemExit(
+            "an earlier run is still here and would be overwritten:\n    " + "\n    ".join(old) +
+            "\nmove it away first, e.g.\n"
+            "    mv work work_test15_vN && mv final work_test15_vN/final && "
+            f"mv {zip_name} work_test15_vN/")
 
 
 def run_cmd(cmd, log_name):
@@ -187,26 +230,30 @@ def area_action_times(args):
     return rrr, slice_, extend
 
 
-def run_area_one(case, in_root, out_root, args, round_no, jobs):
-    """curve.py on one benchmark. Returns None on success, the error message otherwise."""
+def run_area_one(case, in_root, out_root, args, round_no, jobs, seed, tag):
+    """
+    curve.py on one benchmark with one seed. Output in out_root/<case><tag>/ (tag is "" or
+    "_s<seed>"). Returns None on success, the error message otherwise.
+    """
     rrr, slice_, extend = area_action_times(args)
     cmd = [sys.executable, AREA_PY, os.path.join(in_root, case),
-           "--out", os.path.join(out_root, case),
+           "--out", os.path.join(out_root, case + tag),
            "--budget", str(args.area_budget), "-j", str(jobs),
            "--rrr-time", str(rrr), "--slice", str(slice_), "--extend-slice", str(extend),
-           "--abc", ABC_BIN, "--truth-dir", TRUTH_DIR]
+           "--seed", str(seed), "--abc", ABC_BIN, "--truth-dir", TRUTH_DIR]
     try:
-        run_cmd(cmd, f"r{round_no}_area_{case}")
+        run_cmd(cmd, f"r{round_no}_area_{case}{tag}")
         return None
     except RuntimeError as err:
         return str(err)
 
 
-def run_area(in_root, out_root, cases, args, round_no):
+def run_area(in_root, out_root, cases, args, round_no, seeds=(1,)):
     """
-    area/curve.py once per benchmark. --area-parallel benchmarks run at the same time,
-    sharing --workers ABC runs (each gets workers // parallel). A failing benchmark is
-    reported, not fatal.
+    area/curve.py once per benchmark and seed. --area-parallel runs at the same time,
+    sharing --workers ABC runs (each gets workers // parallel). A failing run is
+    reported, not fatal. With several seeds every seed writes its own folder
+    out_root/<case>_s<seed>/; the merge step takes the fronts of all of them.
     """
     check_inside(out_root, WORK_DIR)
     os.makedirs(out_root, exist_ok=True)
@@ -214,21 +261,25 @@ def run_area(in_root, out_root, cases, args, round_no):
     for c in cases:
         if c not in todo:
             print(f"  {c}: no input AIG, skipped", flush=True)
-    parallel = max(1, min(args.area_parallel, len(todo) or 1))
+    multi = len(seeds) > 1
+    tasks = [(c, s, f"_s{s}" if multi else "") for c in todo for s in seeds]
+    parallel = max(1, min(args.area_parallel, len(tasks) or 1))
     jobs = max(1, args.workers // parallel)
     rrr, slice_, extend = area_action_times(args)
-    print(f"  {len(todo)} benchmarks, {parallel} at a time x {jobs} ABC runs each, "
-          f"{args.area_budget} s per benchmark (rrr2 {rrr} s, eslim3 slice {slice_} s); "
-          f"about {len(todo) * args.area_budget / parallel / 60:.0f} min", flush=True)
+    seed_note = f" x seeds {','.join(map(str, seeds))}" if multi else ""
+    print(f"  {len(todo)} benchmarks{seed_note}, {parallel} at a time x {jobs} ABC runs each, "
+          f"{args.area_budget} s per run (rrr2 {rrr} s, eslim slice {slice_} s); "
+          f"about {len(tasks) * args.area_budget / parallel / 60:.0f} min", flush=True)
     failed = []
     with ThreadPoolExecutor(max_workers=parallel) as pool:
-        futures = {c: pool.submit(run_area_one, c, in_root, out_root, args, round_no, jobs)
-                   for c in todo}
-        for c, fut in futures.items():
+        futures = {c + tag: pool.submit(run_area_one, c, in_root, out_root, args, round_no,
+                                        jobs, s, tag)
+                   for c, s, tag in tasks}
+        for name, fut in futures.items():
             err = fut.result()
             if err:
                 print(f"     !! {err}", flush=True)
-                failed.append(c)
+                failed.append(name)
     return failed
 
 
@@ -280,13 +331,17 @@ def load_vbs(case):
 
 
 def score(points, vbs):
-    """Contest score of one benchmark: average over VBS levels of floor(100*VBS/ours)."""
+    """
+    Contest score of one benchmark: average over VBS levels of floor(100*VBS/ours), at most
+    100 per level. The published VBS does not hold our points, but the contest's VBS will:
+    where we beat it, our point becomes the VBS and that level scores exactly 100.
+    """
     if not vbs:
         return None
     total = 0
     for level, best in vbs.items():
         ours = [a for l, a in points if l <= level]
-        total += int(100 * best / min(ours)) if ours else 0
+        total += min(100, int(100 * best / min(ours))) if ours else 0
     return total / len(vbs)
 
 
@@ -329,6 +384,40 @@ def summary(stages, cases):
     print(f"scores per stage: {os.path.relpath(path, REPO_DIR)}")
 
 
+def focus_cases(stages, cases, min_gain):
+    """
+    Benchmarks worth another round: score(last round) - score(round before) >= min_gain.
+    A big gain usually means area found a much smaller circuit at some level that delay has
+    not pushed to lower levels yet, so the next delay -> area round can use it; benchmarks that
+    only moved by a point or two are close to saturated.
+    """
+    names = list(stages)
+    before, last = read_manifest(stages[names[-2]]), read_manifest(stages[names[-1]])
+    chosen = []
+    print(f"  gain {names[-2]} -> {names[-1]} (run again if >= {min_gain:g}):", flush=True)
+    for case in cases:
+        vbs = load_vbs(case)
+        s0, s1 = score(before.get(case, []), vbs), score(last.get(case, []), vbs)
+        if s0 is None or s1 is None:
+            print(f"    {case}: no VBS table, skipped")
+            continue
+        gain = s1 - s0
+        mark = "run" if gain >= min_gain else "-"
+        print(f"    {case}  {s0:5.1f} -> {s1:5.1f}  ({gain:+5.1f})  {mark}")
+        if gain >= min_gain:
+            chosen.append(case)
+    return chosen
+
+
+def copy_cases(src_dir, dst_dir, cases):
+    """Copy the AIGs of the given benchmarks from src_dir into a fresh dst_dir (under work/)."""
+    fresh_dir(dst_dir)
+    for f in aig_files(src_dir):
+        m = CASE_RE.match(os.path.basename(f))
+        if m and m.group(1) in cases:
+            shutil.copy(f, dst_dir)
+
+
 # ---------------------------------------------------------------- main
 def default_cases():
     return [c for circuits in TEST_SET.values() for c in circuits]
@@ -338,7 +427,19 @@ def main():
     p = argparse.ArgumentParser(description="Run init -> delay -> area -> merge -> package.")
     p.add_argument("--cases", nargs="+", default=default_cases(),
                    help="benchmarks to run (default: the 15 of TEST_SET in gen_initial.py)")
+    p.add_argument("--init-dir", default="out",
+                   help="folder of gen_initial.py's AIGs (<dir>/<category>/<case>/*.aig), "
+                        "relative to the repository (default out; e.g. out_demo for the demo)")
     p.add_argument("--rounds", type=int, default=1, help="delay+area rounds (default 1)")
+    p.add_argument("--focus-from", type=int, default=3,
+                   help="from this round on, only rerun the benchmarks that gained at least "
+                        "--min-gain points in the round before (default 3; 0 = always run all)")
+    p.add_argument("--min-gain", type=float, default=3.0,
+                   help="score gain that earns a benchmark another round (default 3)")
+    p.add_argument("--r1-seeds", type=int, default=1,
+                   help="round 1 runs area/curve.py with seeds 1..N per benchmark and keeps "
+                        "the Pareto front of all of them (default 1; each extra seed costs "
+                        "one more round-1 area pass)")
     p.add_argument("--area-budget", type=int, default=300,
                    help="seconds of area/curve.py per benchmark (default 300)")
     p.add_argument("--area-parallel", type=int, default=4,
@@ -373,35 +474,72 @@ def main():
         if not os.path.exists(path):
             raise SystemExit(f"missing: {path}")
     cases = sorted(set(args.cases))
-    est = len(cases) * args.area_budget * args.rounds / max(1, args.area_parallel) / 3600
-    print(f"{len(cases)} benchmarks, {args.rounds} round(s); "
-          f"area alone needs about {0 if args.skip_area else est:.1f} h", flush=True)
+    init_src = os.path.join(REPO_DIR, args.init_dir)      # an absolute --init-dir stays as is
+    missing = [c for c in cases if not glob.glob(os.path.join(init_src, "*", c, "*.aig"))]
+    if missing:
+        raise SystemExit(f"no initial AIG in {init_src} for {missing}: run first\n"
+                         f"    python3 src/gen_initial.py --cases {' '.join(missing)} "
+                         f"--out {args.init_dir}")
+    focus_on = 2 <= args.focus_from <= args.rounds
+    if focus_on and not args.vbs:
+        raise SystemExit("--focus-from needs the VBS scores: drop --no-vbs or use --focus-from 0")
+    check_no_old_run(args.zip_name)
+    if not args.skip_area:
+        print(f"area eSLIM command: {choose_eslim()}", flush=True)
+    if args.r1_seeds < 1:
+        raise SystemExit("--r1-seeds must be at least 1")
+    full_rounds = args.focus_from - 1 if focus_on else args.rounds
+    passes = full_rounds + (args.r1_seeds - 1 if args.rounds >= 1 else 0)
+    est = len(cases) * args.area_budget * passes / max(1, args.area_parallel) / 3600
+    print(f"{len(cases)} benchmarks, {args.rounds} round(s)"
+          + (f" (from round {args.focus_from} on only those gaining >= {args.min_gain:g})"
+             if focus_on else "")
+          + f"; area alone needs about {0 if args.skip_area else est:.1f} h"
+          + (" for the full rounds" if focus_on else ""), flush=True)
     os.makedirs(WORK_DIR, exist_ok=True)
     t0 = time.time()
 
-    print("\n[collect] initial AIGs from out/", flush=True)
+    print(f"\n[collect] initial AIGs from {os.path.relpath(init_src, REPO_DIR)}/", flush=True)
     init_dir = os.path.join(WORK_DIR, "r0_init")
-    collect([os.path.join(OUT_DIR, "*", "*", "*.aig")], init_dir, cases, args, "r0_init")
+    collect([os.path.join(init_src, "*", "*", "*.aig")], init_dir, cases, args, "r0_init")
     stages = {"init": init_dir}
 
     cur = init_dir
     for k in range(1, args.rounds + 1):
-        sources = {"in": cur}
+        # which benchmarks this round works on (all of them, unless it is a focus round)
+        todo, round_in = cases, cur
+        if focus_on and k >= args.focus_from:
+            print(f"\n[round {k}] choose benchmarks", flush=True)
+            todo = focus_cases(stages, cases, args.min_gain)
+            if not todo:
+                print(f"  no benchmark gained {args.min_gain:g} points: stop after round {k - 1}")
+                break
+            print(f"  round {k} runs on {len(todo)} of {len(cases)}: {' '.join(todo)}", flush=True)
+            round_in = os.path.join(WORK_DIR, f"r{k}_in")      # only their AIGs go to delay
+            copy_cases(cur, round_in, set(todo))
+
+        sources = {"in": round_in}
         if not args.skip_delay:
             print(f"\n[round {k}] delay", flush=True)
-            sources["delay"] = run_delay(cur, os.path.join(WORK_DIR, f"r{k}_delay"), args,
+            sources["delay"] = run_delay(round_in, os.path.join(WORK_DIR, f"r{k}_delay"), args,
                                          f"r{k}_delay")
         if not args.skip_area:
             print(f"\n[round {k}] area", flush=True)
             area_in = os.path.join(WORK_DIR, f"r{k}_area_in")
             area_out = os.path.join(WORK_DIR, f"r{k}_area")
-            split_by_benchmark(sources, area_in, set(cases))
+            split_by_benchmark(sources, area_in, set(todo))
             fresh_dir(area_out)
-            failed = run_area(area_in, area_out, cases, args, k)
+            # several seeds only in round 1: there the first big step decides which region
+            # the curve ends up in, and the seed changes that step; later rounds converge
+            # to nearly the same curve whatever the seed (tests of 13 Dec 2026)
+            seeds = tuple(range(1, args.r1_seeds + 1)) if k == 1 else (1,)
+            failed = run_area(area_in, area_out, todo, args, k, seeds)
             if failed:
                 print(f"  !! area failed on {failed}; their delay/input points are still kept")
         print(f"\n[round {k}] merge", flush=True)
-        patterns = [os.path.join(d, "*.aig") for d in sources.values()]
+        # cur holds every benchmark, so the ones skipped this round keep their points
+        folders = list(dict.fromkeys([cur, *sources.values()]))    # unique, in order
+        patterns = [os.path.join(d, "*.aig") for d in folders]
         if not args.skip_area:
             patterns.append(os.path.join(WORK_DIR, f"r{k}_area", "*", "front", "*.aig"))
         merged = os.path.join(WORK_DIR, f"r{k}_merged")

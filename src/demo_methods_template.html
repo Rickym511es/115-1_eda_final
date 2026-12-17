@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法 demo</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
+    --text-primary: #191919; --text-secondary: #666666;
+    --edge: #a8a8a4; --edge-neg: #ec4647; --node-and: #ffffff; --node-stroke: #555555;
+    --crit: #f47230; --vbs: #191919; --past: #c9c9c4;
+    --pi: #257de0; --po: #00b894; --now: #257de0;
+    --code-bg: #f1f1ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-0: #111111; --surface-1: #191919; --border: #333333;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --edge: #626262; --edge-neg: #eb6263; --node-and: #191919; --node-stroke: #bbbbbb;
+      --crit: #e76624; --vbs: #efefef; --past: #444444;
+      --pi: #338ced; --po: #00a888; --now: #338ced; --code-bg: #232323;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #333333;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --edge: #626262; --edge-neg: #eb6263; --node-and: #191919; --node-stroke: #bbbbbb;
+    --crit: #e76624; --vbs: #efefef; --past: #444444;
+    --pi: #338ced; --po: #00a888; --now: #338ced; --code-bg: #232323;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100%;
+              display: flex; flex-direction: column; padding: 16px 22px; gap: 12px; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  header .case { font-size: 15px; color: var(--text-secondary); }
+  .top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .section { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border);
+             background: var(--surface-1); color: var(--text-secondary); }
+  .top h1 { margin: 0; font-size: 24px; font-weight: 650; }
+  .top .count { color: var(--text-secondary); font-size: 14px; margin-left: auto; }
+  .body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; min-height: 0; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; }
+  .main { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .cmd { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 15px;
+         background: var(--code-bg); border-radius: 8px; padding: 9px 12px; white-space: pre-wrap; word-break: break-word; }
+  .cmd .k { color: var(--text-secondary); margin-right: 8px; }
+  ul.why { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.65; }
+  .pair { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 340px; }
+  .panel { position: relative; padding: 8px 10px 6px; display: flex; flex-direction: column; }
+  .panel .cap { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+  .panel .cap b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .panel .cap .lbl { color: var(--text-secondary); }
+  .panel svg { flex: 1; width: 100%; min-height: 260px; }
+  aside { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .delta { padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .delta .k { font-size: 12px; color: var(--text-secondary); }
+  .delta .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .delta .d { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .delta .t { grid-column: span 2; font-size: 12px; color: var(--text-secondary); }
+  .chart { padding: 10px 12px 6px; }
+  .chart .k { font-size: 12px; color: var(--text-secondary); }
+  #pareto { width: 100%; height: 230px; display: block; }
+  table.mini { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  table.mini td, table.mini th { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+  table.mini td:first-child, table.mini th:first-child { text-align: left; }
+  table.mini th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+  table.mini tr.best td { font-weight: 650; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); padding: 0 4px; }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .controls button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+                     border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+  .controls .hint { width: 100%; font-size: 12px; color: var(--text-secondary); }
+  .g-in { transition: opacity 420ms ease; }
+  .summary { padding: 14px 16px; overflow: auto; }
+  .summary h2 { margin: 0 0 10px; font-size: 18px; }
+  .ok { font-weight: 650; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header><span class="case" id="about"></span></header>
+  <div class="top">
+    <span class="section" id="section"></span>
+    <h1 id="title"></h1>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="body">
+    <div class="main" id="main"></div>
+    <aside>
+      <div class="card delta" id="delta"></div>
+      <div class="card chart">
+        <div class="k">每一步的 (level, AND)；虛線 = VBS（各隊最佳）</div>
+        <svg id="pareto" viewBox="0 0 320 230" role="img" aria-label="Pareto"></svg>
+      </div>
+      <div class="legend">
+        <span><svg width="22" height="8"><line x1="1" y1="4" x2="21" y2="4" stroke="var(--crit)" stroke-width="3"/></svg> critical path（最長路徑）</span>
+        <span><svg width="22" height="8"><line x1="1" y1="4" x2="21" y2="4" stroke="var(--edge-neg)" stroke-width="1.5" stroke-dasharray="4 3"/></svg> 反相（NOT）</span>
+        <span><svg width="10" height="10"><rect width="10" height="10" rx="2" fill="var(--pi)"/></svg> 輸入</span>
+        <span><svg width="10" height="10"><path d="M0 0 L10 5 L0 10 Z" fill="var(--po)"/></svg> 輸出</span>
+      </div>
+      <div class="controls">
+        <button id="prev">◀ 上一步</button>
+        <button id="next">下一步 ▶</button>
+        <button id="theme" title="切換深色 / 淺色">◐</button>
+        <span class="hint">← → 換頁；橫軸 = level（delay），圓圈 = AND gate</span>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const SL = DATA.slides;
+const byId = Object.fromEntries(SL.map(s => [s.id, s]));
+const N = SL.length + 1;                      // + summary slide
+const el = (tag, attrs = {}, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+document.getElementById("about").textContent = `${DATA.case}：${DATA.about}`;
+let cur = 0;
+
+// draw one AIG into an svg; cols / tall give the shared scale of the slide
+function drawAig(svg, g, cols, tall) {
+  svg.innerHTML = "";
+  const W = 600, H = 420, MX = 34, MT = 26, MB = 18;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const cg = (W - 2 * MX) / Math.max(1, cols - 1), rg = (H - MT - MB) / Math.max(1, tall - 1);
+  const R = Math.max(2.2, Math.min(10, Math.min(cg, rg) * 0.3));
+  const pos = {};
+  for (const n of g.nodes)
+    pos[n.id] = [MX + n.col * cg, MT + (H - MT - MB) / 2 + (n.y - 0.5) * (g.tallest - 1) * rg, n.col];
+  const crit = new Set(g.crit.map(([a, b]) => a + ">" + b));
+  const critNodes = new Set(g.crit.flat());
+  for (let c = 1; c < g.cols - 1; c++) {
+    const t = el("text", { x: MX + c * cg, y: 12, "text-anchor": "middle", "font-size": 11, fill: "var(--text-secondary)" }, svg);
+    t.textContent = c;
+  }
+  const stagger = Math.min(80, 700 / g.cols);
+  const eg = el("g", {}, svg), cgp = el("g", {}, svg), ng = el("g", {}, svg);
+  for (const [s, t, neg] of g.edges) {
+    const [x1, y1] = pos[s], [x2, y2, c2] = pos[t], dx = (x2 - x1) * 0.5, on = crit.has(s + ">" + t);
+    el("path", { class: "g-in", d: `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`, fill: "none",
+                 stroke: on ? "var(--crit)" : (neg ? "var(--edge-neg)" : "var(--edge)"),
+                 "stroke-width": on ? Math.max(2.5, R / 2.2) : Math.max(0.6, Math.min(1.4, R / 5)),
+                 "stroke-dasharray": neg ? (on ? "7 3" : "4 3") : "none", opacity: 0,
+                 style: `transition-delay:${c2 * stagger}ms` }, on ? cgp : eg);
+  }
+  for (const n of g.nodes) {
+    const [x, y, c] = pos[n.id];
+    const grp = el("g", { class: "g-in", opacity: 0, style: `transition-delay:${c * stagger}ms` }, ng);
+    el("title", {}, grp).textContent = n.kind === "and" ? `AND，level ${n.level}` : n.label;
+    if (n.kind === "pi" || n.kind === "const") {
+      el("rect", { x: x - R, y: y - R, width: 2 * R, height: 2 * R, rx: 2, fill: "var(--pi)" }, grp);
+      el("text", { x: x - R - 4, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "var(--text-primary)" }, grp).textContent = n.label;
+    } else if (n.kind === "po") {
+      el("path", { d: `M${x - R},${y - R} L${x + R},${y} L${x - R},${y + R} Z`, fill: "var(--po)" }, grp);
+      el("text", { x: x + R + 4, y: y + 4, "font-size": 11, fill: "var(--text-primary)" }, grp).textContent = n.label;
+    } else {
+      el("circle", { cx: x, cy: y, r: R, fill: "var(--node-and)",
+                     stroke: critNodes.has(n.id) ? "var(--crit)" : "var(--node-stroke)",
+                     "stroke-width": critNodes.has(n.id) ? Math.max(2, R / 3.5) : Math.max(1, R / 6) }, grp);
+    }
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    svg.querySelectorAll(".g-in").forEach(e => e.setAttribute("opacity", 1))));
+}
+
+// small chart of every step's point
+const P = document.getElementById("pareto");
+const allPts = [...DATA.vbs, ...DATA.points];
+const L0 = Math.min(...allPts.map(p => p[0])) - 1, L1 = Math.max(...allPts.map(p => p[0])) + 1;
+const A1 = Math.max(...allPts.map(p => p[1])) * 1.08;
+const PL = 38, PR = 10, PT = 26, PB = 28;
+const px = l => PL + (l - L0) / (L1 - L0) * (320 - PL - PR);
+const py = a => PT + (1 - a / A1) * (230 - PT - PB);
+function drawChart(i) {
+  P.innerHTML = "";
+  for (let k = 0; k <= 4; k++) {
+    const a = A1 * k / 4;
+    el("line", { x1: PL, x2: 320 - PR, y1: py(a), y2: py(a), stroke: "var(--border)" }, P);
+    el("text", { x: PL - 5, y: py(a) + 4, "text-anchor": "end", "font-size": 10, fill: "var(--text-secondary)" }, P).textContent = Math.round(a);
+  }
+  const tick = Math.max(1, Math.ceil((L1 - L0) / 8));
+  for (let l = Math.ceil(L0); l <= L1; l += tick)
+    el("text", { x: px(l), y: 230 - PB + 14, "text-anchor": "middle", "font-size": 10, fill: "var(--text-secondary)" }, P).textContent = l;
+  el("text", { x: 320 - PR, y: 228, "text-anchor": "end", "font-size": 10, fill: "var(--text-secondary)" }, P).textContent = "level →";
+  el("text", { x: PL - 5, y: 10, "text-anchor": "end", "font-size": 10, fill: "var(--text-secondary)" }, P).textContent = "AND";
+  if (DATA.vbs.length) {
+    const v = [...DATA.vbs].sort((a, b) => a[0] - b[0]);
+    let d = "", best = Infinity;
+    v.forEach(([l, a]) => { if (a < best) { d += d ? ` L${px(l)},${py(best)} L${px(l)},${py(a)}` : `M${px(l)},${py(a)}`; best = a; } });
+    el("path", { d: d + ` L${px(L1)},${py(best)}`, fill: "none", stroke: "var(--vbs)", "stroke-width": 1.4, "stroke-dasharray": "5 4" }, P);
+  }
+  const upto = Math.min(i, SL.length - 1);
+  SL.forEach((s, j) => {
+    if (j > upto) return;
+    const g = s.graph, now = j === upto && i < SL.length;
+    const c = el("circle", { cx: px(g.levels), cy: py(g.ands), r: now ? 6 : 3.5,
+                             fill: now ? "var(--now)" : "var(--past)", stroke: "var(--surface-1)", "stroke-width": 2 }, P);
+    el("title", {}, c).textContent = `${s.title}：level ${g.levels}，${g.ands} 個 AND`;
+  });
+  if (i < SL.length && SL[i].from) {
+    const g = byId[SL[i].from].graph;
+    el("circle", { cx: px(g.levels), cy: py(g.ands), r: 6, fill: "none", stroke: "var(--now)", "stroke-width": 1.5, "stroke-dasharray": "2 2" }, P);
+  }
+}
+
+function deltaText(a, b) {
+  if (a === b) return "沒有變化";
+  const d = b - a;
+  return `${d > 0 ? "+" : "−"}${Math.abs(d)}（${d > 0 ? "+" : "−"}${Math.round(100 * Math.abs(d) / a)}%）`;
+}
+
+function showStep(i) {
+  const s = SL[i], g = s.graph, prev = s.from ? byId[s.from] : null;
+  document.getElementById("section").textContent = s.section;
+  document.getElementById("title").textContent = s.title;
+  const main = document.getElementById("main");
+  main.innerHTML = "";
+  const cmd = document.createElement("div");
+  cmd.className = "card cmd";
+  cmd.innerHTML = `<span class="k">ABC&gt;</span>`;
+  cmd.appendChild(document.createTextNode(s.cmd));
+  main.appendChild(cmd);
+  const ul = document.createElement("ul");
+  ul.className = "why";
+  s.lines.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  main.appendChild(ul);
+  if (s.id === "order" && DATA.orders.length) {
+    const tb = document.createElement("table");
+    tb.className = "mini card";
+    tb.innerHTML = "<tr><th>variable order</th><th>層數</th><th>AND 數</th></tr>" +
+      DATA.orders.map(([n, l, a]) => `<tr class="${n === DATA.best_order ? "best" : ""}"><td>${n}${n === DATA.best_order ? "（採用）" : ""}</td><td>${l}</td><td>${a}</td></tr>`).join("");
+    main.appendChild(tb);
+  }
+  const pair = document.createElement("div");
+  pair.className = "pair";
+  main.appendChild(pair);
+  const panels = [];
+  for (const [lbl, st] of [["之前：" + (prev ? prev.title : "—"), prev], ["之後", s]]) {
+    const pn = document.createElement("div");
+    pn.className = "card panel";
+    pn.innerHTML = st ? `<div class="cap"><span class="lbl">${lbl}</span><span><b>${st.graph.levels}</b> 層　<b>${st.graph.ands}</b> AND</span></div>`
+                      : `<div class="cap"><span class="lbl">之前：truth table（${2 ** g.inputs} 列的輸入 → 輸出對照表，還沒有電路）</span></div>`;
+    const svg = document.createElementNS(NS, "svg");
+    pn.appendChild(svg);
+    pair.appendChild(pn);
+    panels.push([svg, st]);
+  }
+  const both = [prev, s].filter(Boolean).map(x => x.graph);
+  const cols = Math.max(...both.map(x => x.cols)), tall = Math.max(...both.map(x => x.tallest));
+  panels.forEach(([svg, st]) => { if (st) drawAig(svg, st.graph, cols, tall); });
+
+  const dl = document.getElementById("delta");
+  dl.innerHTML = prev
+    ? `<div><div class="k">AND 數（area）</div><div class="v">${prev.graph.ands} → ${g.ands}</div><div class="d">${deltaText(prev.graph.ands, g.ands)}</div></div>
+       <div><div class="k">層數（delay）</div><div class="v">${prev.graph.levels} → ${g.levels}</div><div class="d">${deltaText(prev.graph.levels, g.levels)}</div></div>
+       <div class="t">現場執行時間 ${s.secs} 秒</div>`
+    : `<div><div class="k">AND 數（area）</div><div class="v">${g.ands}</div></div>
+       <div><div class="k">層數（delay）</div><div class="v">${g.levels}</div></div>
+       <div class="t">現場執行時間 ${s.secs} 秒</div>`;
+}
+
+function showSummary() {
+  document.getElementById("section").textContent = "總結";
+  document.getElementById("title").textContent = "每一步的結果與驗證";
+  const main = document.getElementById("main");
+  const last = SL[SL.length - 1].graph;
+  const vAt = DATA.vbs.filter(([l]) => l >= last.levels).sort((a, b) => a[0] - b[0])[0];
+  const exact = DATA.vbs.find(([l]) => l === last.levels);
+  const rows = SL.map((s, k) => `<tr><td>${k + 1}. ${s.section}：${s.title}</td><td>${s.graph.levels}</td><td>${s.graph.ands}</td><td>${s.secs}</td></tr>`).join("");
+  main.innerHTML = `<div class="card summary"><h2>從 truth table 到最後的電路</h2>
+    <table class="mini"><tr><th>步驟</th><th>層數</th><th>AND 數</th><th>秒</th></tr>${rows}</table>
+    <p style="font-size:16px;line-height:1.7;margin:14px 0 0">
+      ${SL[0].graph.ands} 個 AND、${SL[0].graph.levels} 層　→　<b>${last.ands} 個 AND、${last.levels} 層</b>
+      （面積 −${Math.round(100 * (1 - last.ands / SL[0].graph.ands))}%，層數 −${Math.round(100 * (1 - last.levels / SL[0].graph.levels))}%）<br>
+      和 truth table 的等價驗證（cec -n）：<span class="ok">${DATA.cec ? "✓ equivalent" : "✗ NOT equivalent"}</span><br>
+      ${exact ? `VBS 在第 ${exact[0]} 層是 ${exact[1]} 個 AND，這一層可得 ${Math.min(100, Math.floor(100 * exact[1] / last.ands))} 分（滿分 100）` : ""}
+    </p></div>`;
+  document.getElementById("delta").innerHTML =
+    `<div><div class="k">AND 數</div><div class="v">${SL[0].graph.ands} → ${last.ands}</div></div>
+     <div><div class="k">層數</div><div class="v">${SL[0].graph.levels} → ${last.levels}</div></div>
+     <div class="t">全部步驟共 ${SL.reduce((a, s) => a + s.secs, 0).toFixed(1)} 秒</div>`;
+}
+
+function show(i) {
+  if (i < 0 || i >= N) return;
+  cur = i;
+  document.getElementById("count").textContent = `${i + 1} / ${N}`;
+  if (i < SL.length) showStep(i); else showSummary();
+  drawChart(i);
+}
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.getElementById("theme").onclick = () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  show(cur);
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "PageDown") show(cur + 1);
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") show(cur - 1);
+});
+show(0);
+</script>
+</body>
+</html>

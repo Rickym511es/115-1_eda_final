@@ -146,11 +146,12 @@ from pathlib import Path
 
 from common import CURVES, REPO, apply_script, check_equivalence, find_truth, write_csv
 
-# The eSLIM command. The public ABC (Nov 2026) has &eslim and &eslim2 but no &eslim3;
-# with a missing command ABC aborts the whole script, so every press, extension and
-# ladder run that contains it fails. Default &eslim2 (same -D/-T/-N/-V options);
-# with an ABC that has &eslim3, run with  ESLIM_CMD=&eslim3.
-ESLIM = os.environ.get("ESLIM_CMD", "&eslim2")
+# The eSLIM command. &eslim3 only exists in ABC builds of 10-16 Nov 2026 (commits 5fa6c486
+# to aedfb546); commit ab6cebdd removed it again and folded the work into &eslim2. With a
+# missing command ABC aborts the whole script, so every press, extension and ladder run
+# that contains it fails. Default &eslim3; on a newer ABC run with  ESLIM_CMD=&eslim2
+# (src/pipeline.py checks the ABC and sets this by itself).
+ESLIM = os.environ.get("ESLIM_CMD", "&eslim3")
 
 # Press operators: they never add levels. Chosen with the operator benchmark (HISTORY.md:
 # 348 runs of 29 ABC commands on six strong samples, as given and after refine); the
