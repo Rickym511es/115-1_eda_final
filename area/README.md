@@ -1,148 +1,119 @@
-# Area optimization
+# Area：AIG 面積最佳化
 
-For the integrated structure screen, v2b Area search and repeated Delay rounds on the 15 test circuits, see the [Area v2 README](area_v2/README.md).
+給定一個電路的一組起點 AIG，Area 在不改變功能的前提下減少 AND 節點數，交付不同深度下面積最小的 Pareto 前緣。每個交付的 AIG 都會與原始 truth table 做組合等價檢查（CEC）。只用 Berkeley ABC 的指令；程式決定在哪個 AIG 上、跑哪個指令、跑多久、留下哪些結果。
 
-This folder holds the area part of the project: given the AIGs the teammates produce for a
-benchmark (a delay/area curve), make them smaller (fewer AND nodes) without changing their
-function. Only ABC and its built-in commands are used; the scripts decide which commands
-to run, on which AIG, for how long, and which results to keep.
+舊版 v10（`curve.py` 流程）整包移到 [v10/](v10/README.md)，只作參考。
 
-Only the current strategy is kept here. The earlier versions (single-AIG strategies, the
-operator benchmark, curve versions 1-3, the structure experiments), their results and why
-they were replaced are written up in [HISTORY.md](HISTORY.md) (in Chinese).
+## 目錄
 
-## Layout
-
-```
-area/
-  README.md          this file
-  HISTORY.md         development history: earlier versions, results, why they were replaced
-  common.py          shared helpers: run ABC, read sizes, check equivalence, write CSV
-  curve.py           the strategy: improve a whole delay/area curve (version 10)
-  tools/
-    make_curve.py    a stand-in input curve for one benchmark (until the teammates' AIGs arrive)
-    plot_curve.py    charts of one curve.py run
-    run_batch.py     curve.py on several benchmarks, a few at a time
-    analyze_batch.py contest scores, tables and charts of a batch
-    animate_run.py   process chart and step-by-step animation of a batch
-    animate_run.html the page template of the animation
-  charts/
-    ex204_curve.png      current result on ex204: input, result and best-known curves
-    ex204_progress.png   the same run over time: actions, time and savings per action kind
-    team*/               the batches on the teammates' AIGs, one folder per version
-                         (overview, scores, gains; compare: against the previous version)
-    gh_v7/ ... gh_v10/   versions 7 to 10 on the GitHub inputs: out/*/pareto and
-                         delay_output_aig/ together (compare: against the previous version;
-                         process.png and process.html: what every worker did, step by step)
-    gh_old_v9/ ... gh_old_v11/   the earlier branch from version 8 (HISTORY.md 5.9-5.11)
-    history/             the figures of HISTORY.md
-  docs/              PDFs for our own reading (not in git)
-  data/              everything the scripts generate (not in git)
-    curves/<bench>/input/   the input curve
-    curves/<bench>/run*/    curve.py results: front/, nodes.csv, actions.csv, charts
-```
-
-## The strategy (`curve.py`)
-
-- **Press.** Every point of the curve is pressed down with the level-preserving SAT-based
-  commands `&rrr2`, `&rrr2 -Y 1`, `&rrr2 -X 2` and `&eslim3` (`&transduction -l` as well
-  on AIGs of at most 500 ANDs). These were the only commands that kept saving area in the
-  operator benchmark.
-- **Curve value (version 5).** An action is worth how much it lowers the curve value
-  `phi = mean over levels L of log a(L)`, where `a(L)` is the smallest AIG within `L`
-  levels and `L` runs from the shallowest point to 2x the deepest input (`--depth-span`).
-  This is the log form of the contest score, without needing the best-known table: a point
-  that covers many levels is worth more, and a lineage behind the curve is worth something
-  only if it may get below it.
-- **Every point pressed once (version 6).** Before the curve value decides, each point
-  of the working curve gets one press. Version 5 skipped the shallow end entirely: a
-  shallow point is the smallest AIG of one level only, while the smallest point covers
-  dozens, so its value was always lower (ex200 5512/14 and ex281 2498/14 never got pressed).
-- **No double work (version 7).** A lineage within 1 % of a point that is no deeper is
-  a twin of it and only keeps the small `FLOOR` chance (on ex297 such lineages took 29 of
-  53 minutes of pressing in version 5); two `&rrr2` variants never run on the same AIG at
-  the same time.
-- **Pull left, then press (version 8).** A point of the output curve is remapped to
-  fewer levels (`&dch; &if -g`, or `&sopb`) and pressed once (`&rrr2 -Y 1`) to win back
-  the area the remapping added. The result is predicted from the level and AND ratios
-  seen so far on the benchmark and valued by the curve value like any other action, so
-  the scheduler pulls the small deep points that have a wide, high step to their left.
-  Each op runs once per point; a result the curve does not dominate becomes a new point,
-  a dominated one is deleted.
-- **Pulls predicted in two steps (version 10).** A pull either removes a level or it does
-  not, and one that keeps its depth also keeps its AND count (126 of 300 pulls in versions 8
-  and 9; on ex297 they took about a quarter of the worker time). The model first draws
-  whether a pull removes a level, with the share seen for that op on this benchmark (prior:
-  the pulls of versions 8 and 9, weight 2); a draw that keeps the depth is worth nothing.
-  Only then are the level and AND ratios drawn, from the pulls that removed a level.
-- **Deeper results within the counted levels (version 9).** A result of an extension, a
-  ladder step, a try or a pull that the working curve does not dominate is accepted if it
-  lies within the levels the curve value counts (`L <= L_max`): it joins the curve and gets
-  pressed. Deeper than `L_max` it stays in the output curve as a trial point (with the small
-  `FLOOR` chance); a dominated result is dropped. The depth teammate and the pull press
-  levels back, so a trade of levels for area is worth taking within that range. Up to
-  version 8 a deeper result had to lie below a tangent at the smallest point, relaxed by a
-  price per level measured with `&sopb`; on ex252, ex281 and ex297 that price was off and
-  every deep result became a trial point, although pulls brought such points back.
-- **Thompson sampling.** Each step draws a gain for every candidate action from a Gaussian
-  gain model (prior from measurements, shrinkage weight 2, decay 0.5 per repeat), turns it
-  into the drop of the curve value its result would cause, and runs the best drop per
-  second.
-- **Ladder.** `--ladder-workers` (default 2 of 8) are reserved for moves to the right.
-  They work, in turn, on depth caps +25 %, +50 %, +100 % of the smallest point (from the
-  smallest AIG within the cap: `&rrr2 -M m -Y 1`, then `&eslim3`) and on a free step (from
-  the smallest AIG met: `&rrr2 -M -1 -Y 1`, then `&eslim3 -D 0`), each run with a new seed.
-  The free step is a lottery: its median saving is under 1 %, but a few runs saved 10-58 %
-  (ex252 in version 8: 308/24 -> 163/35). When no step can run, the ladder's worker takes
-  the scheduler's picks until one can (version 10).
-- **Output.** The Pareto front of every AIG met, so the depth teammate also gets the small
-  deep ones.
-
-The full model with its parameters is in the docstring of `curve.py` and in
-`docs/strategy.pdf` (built from `docs/strategy.tex` with pdflatex).
-
-## Result of version 4 (ex204, 40 min, 8 workers; ANDs/levels)
-
-| | points |
+| 位置 | 內容 |
 |---|---|
-| input (16 AIGs, 7 build methods) | 4011/14, 3977/15, 1851/16, 1745/22, 1666/23 |
-| **result** | 2666/14, **1280/15**, 1196/19, 1191/20, 1169/24, 1157/26, 1126/27, 1122/40, 1116/71 |
-| best known (contest) | 1233/14, 1192/15, 904/16, 810/17, 772/19, 764/20, 636/24, 612/27, 587/29 |
+| `online.py` | Area 搜尋本體：每一步挑一個（AIG, action, seed）交給 ABC，結果通過 CEC 後加入 archive |
+| `library.py` | 13 個 action（由 9 個 ABC 指令組成）、品質函數 Q、資料位置 |
+| `pool/` | kNN 的訓練資料（`snapshots.csv`、`S2.csv`、`S3.csv`）與 100 題的 train／validation／test 分組（`split.csv`），已在 git 裡，不用重新訓練 |
+| `structural_roots/v1/` | 已驗證的結構起點快照（乘法、平方、旋轉等） |
+| `tools/structure_screen.py`、`tools/screen_solver.py` | 結構篩選：從 truth table 建構功能等價的 AIG 當額外起點 |
+| `tools/run_area_round.py` | 只跑 Area 一輪（結構篩選 + `online.py`），不載入 Delay |
+| `tools/run_compare.py` | 排程器比較實驗：同一批起點下 kNN、action-only、random、exhaustive |
+| `tools/area_round_report.py`、`tools/animate_area_round.py` | 結果表、圖與逐步播放的動畫 |
+| `tools/run_flow.py` | Area 與組員 Delay 模組的多輪串接（串接不屬於 Area 的範圍，這裡只保留可執行的版本） |
 
-Every result point passed `cec` against the truth table. At 15 levels the result is 1.07x
-the best known; the smallest area stays near 1100 while the best known reaches 587/29.
-HISTORY.md, sections 3 to 5, explains why this gap is structural.
+## 需要什麼
 
-## Running
+以下指令都在 **WSL 的專案根目錄**執行。需要 Python 3，以及專案固定版本的 Berkeley ABC `ff1075f9`。預設執行檔是 `/opt/abc-ff1075f9/abc`，同一目錄需有 `abc.rc`；若 ABC 在其他位置，把環境變數 `ABC` 設為該執行檔的絕對路徑。所有實驗都用這一版 ABC，不要換成較新的 upstream。
 
-ABC runs inside WSL (Ubuntu); run the Python scripts there, from the repository root:
+起點 AIG 不在 git 裡。直接執行 `online.py` 時用 `--input-dir` 指定一個放 `*.aig` 的資料夾即可，例如組員的 `out/<size>/<bench>/pareto/`。
 
-```bash
-python3 area/tools/make_curve.py --from-truth ex204
-python3 area/curve.py area/data/curves/ex204/input --budget 2400 -j 8 --out area/data/curves/ex204/run_v4
+## 只跑 Area 一輪
+
+最終版本是 v2b：kNN 排程（`k=5`）、以本輪實際收益修正預測（`--memory`）、不加固定成本（`--overhead 0`）、40% 的 worker 時間保留給最淺層面積最小的起點（`--root-quota 0.4 --root-smallest`）。預設 2 個 worker、一輪 3600 秒；沒有可做的動作時（都試過，或放不進剩餘時間）提早結束。
+
+```sh
+python3 area/online.py --bench ex276 --input-dir out/small/ex276/pareto --out runs/ex276_area \
+  --scheduler knn --k 5 --memory --overhead 0 --root-quota 0.4 --root-smallest
 ```
 
-On the teammates' AIGs (`out/<size>/<bench>/pareto` on main), several at once:
+結果在 `runs/ex276_area/front.csv`（每列一個通過 CEC 的 AIG，`L` 深度、`A` AND 數），全部結果在 `nodes.csv`，每個動作在 `actions.csv`。
 
-```bash
-python3 area/tools/run_batch.py out/small/ex212/pareto out/medium/ex281/pareto --name team --budget 1200 --jobs 3
+要連結構篩選一起跑（15 題的起點預設讀本機的 `area/data/github_in/<bench>/`）：
+
+```sh
+python3 area/tools/run_area_round.py prepare --bench ex297 --out area/data/redo/area_round
+python3 area/tools/run_area_round.py area --bench ex297 --out area/data/redo/area_round
 ```
 
-The area part reads both teammates' outputs on GitHub main as its input curve: the initial
-AIGs (`out/<size>/<bench>/pareto`) and the depth teammate's results (`delay_output_aig/`),
-copied into one folder per benchmark. The delay module itself is not run or changed here.
+結果圖用 Windows 的 Python（需要 matplotlib）在專案根目錄產生，輸出到 `area/charts/area_round/`。圖上的競賽最佳線取自 `results/pareto_tables`，只作參考，策略本身不讀。
 
-The chart scripts need matplotlib, which is installed for the Windows Python only:
-
-```bash
-python area/tools/plot_curve.py area/data/curves/ex204/run_v4
-python area/tools/analyze_batch.py --name team
-python area/tools/animate_run.py --name gh_v9 --baseline gh_v8
+```sh
+py area/tools/area_round_report.py     # summary.md、summary.csv、curves.png、process.png
+py area/tools/animate_area_round.py    # process.html：逐一播放每個 action
 ```
 
-`animate_run.py` writes `process.html`, a page to open in a browser: pick a benchmark, play
-or step through the run, and see which point every worker picked (and why), where each
-result went, and which results were dropped.
+**重複的 AIG。** 起點與搜尋結果都用 AIG 本體判斷是否重複：只比對檔頭、輸出與 AND 段。ABC 寫檔時會把時間寫進註解，比對整個檔案會漏掉同一個 AIG 的副本。A/L 相同但結構不同的 AIG 會保留。
 
-Every result is checked against the benchmark's truth table with
-`read_truth -xf exNNN.truth; cec -n file.aig`, and the outcome is written to `nodes.csv`.
+## 結構篩選（screen v3）
+
+每題在搜尋前做一次。原版篩選從 truth table 嘗試分組 ROM、旋轉對稱、可互換輸入與算術結構；screen v3（`tools/screen_solver.py`，`tools/tt.py` 提供 truth table 運算）再加三個方法，預設全開：
+
+| 方法 | 內容 |
+|---|---|
+| `shannon` | 依低成本指標選 2 個切割變數 x，遞迴合成 `F0 = F\|x=0`、`F1 = F\|x=1`（共 2 層，最底層用整表 mux tree 或分組 ROM），以 `MUX(x, F0, F1)` 重組 |
+| `davio` | 重組時另建 `F0 ^ (x & D)`、`F1 ^ (~x & D)`，`D = F0 ^ F1` 也遞迴合成；每個輸出各自挑 AND 數最少的重組 |
+| `legacy_sub` | 在切割產生的子表上重新檢查原有的旋轉、可互換輸入、算術與 ROM |
+
+每個候選先對全部列模擬驗證，再走 `strash → CEC → &dc3 → CEC`，兩個版本各自判定；與既有起點重複，或被原始起點在深度和面積兩項都支配者，不加入。`--screen-methods none`（`structure_screen.py` 為 `--methods none`）就是原版篩選。branch `area-screen-v3` 上另有 unate、輸出依賴、DSD、ACD、對稱與近似對稱，沒有效果，已刪除（保留在該 branch 的歷史裡）。
+
+篩選層級的效果（ABC ff1075f9，每題 60 秒上限，相對原版篩選的 ΔQ×1e3，`tools/screen_eval.py`）：
+
+| 設定 | validation 17 題 | test 15 題 |
+|---|---|---|
+| `shannon` | +1.1（3 題變好） | +0.0 |
+| `shannon,davio` | +7.4（4 題） | +56.4（2 題） |
+| `shannon,davio,legacy_sub`（預設） | +20.6（6 題） | +25.6（3 題） |
+
+沒有任何一題變差。是否保留 `legacy_sub` 只看 validation；test 只量測。test 上 ex273 從 +50.2 降到 +6.8：遞迴時每個子表只依 AND 數留 3 個解，`legacy_sub` 找到 AND 較少但深很多的子解（約 46 層），把原本 20 層的候選擠掉了。
+
+```sh
+python3 area/tools/test_screen_solver.py -v          # ABC=<abc 執行檔> 時另跑 CEC 測試
+python3 area/tools/screen_eval.py --out <dir> --bench ex265 ex275 --configs off shannon+davio all -j 4
+```
+
+## 排程器比較
+
+`tools/run_compare.py` 在 15 題 test 上比較四種排程：v2b（kNN）、action-only（同樣設定、不找鄰居）、random、exhaustive。每題先做一次結構篩選，四種排程用同一批起點，每次 2 個 worker、3600 秒，各跑 3 次（第 r 次用 `--seed r` 與 `--seed-offset 10*(r-1)`）。
+
+```sh
+python3 area/tools/run_compare.py prepare --out area/data/compare
+setsid nohup python3 area/tools/run_compare.py run --out area/data/compare \
+  > area/data/compare/run.log 2>&1 < /dev/null &
+python3 area/tools/run_compare.py status --out area/data/compare
+```
+
+## Area 與 Delay 串接（run_flow.py）
+
+`tools/run_flow.py` 逐題執行多輪 Area–Delay：Area 的前緣交給組員的 `delay/delay_ver1/delay_budget.py`（不做修改），合併後的前緣成為下一輪 Area 的起點。每輪 Area 的時間由 `--area-seconds` 決定（預設 1800 秒）。串接與 Delay 版本的選擇不屬於 Area 的範圍。
+
+```sh
+python3 area/tools/run_flow.py --bench ex278 --out runs/ex278_smoke \
+  --workers 1 --rounds 2 --area-seconds 15 --delay-steps 1 --no-extra-moves
+python3 area/tools/run_flow.py --out runs/area_delay_01
+```
+
+| 想查什麼 | 在輸出目錄中查看 |
+|---|---|
+| 最終可交付的電路 | `handoff/<bench>_<三位數深度>.aig` |
+| 哪個結構候選通過 CEC，面積與深度是多少 | `<bench>/screen.csv` |
+| 上一輪的哪些 AIG 成為本輪起點 | `<bench>/roundN/inputs.csv` |
+| Area 單獨的結果，以及接完 Delay 的結果 | `<bench>/roundN/area/front.csv` 與 `<bench>/roundN/front.csv` |
+| 本次使用的參數與 ABC 執行檔雜湊 | `run.json` |
+
+## 本機資料（不在 git 裡）
+
+`.gitignore` 排除 `area/data/`、`area/docs/`、`area/charts/` 與 `area/v10/` 的資料和文件。`pool/` 由 `tools/export_pool.py` 從本機的 `area/data/redo/stages/` 匯出，路徑欄位改成相對路徑；`online.py` 只讀其中的數值欄位。
+
+| 位置 | 用途 |
+|---|---|
+| `area/data/github_in/<bench>/` | 15 題的起點：組員的 `out/*/pareto` 與當時的 `delay_output_aig/`（所有 test 結果都用這一份） |
+| `area/data/pipeline/roots/<bench>/` | 85 題 train／validation 的起點 |
+| `area/data/redo/` | 訓練與各階段實驗的原始結果 |
+| `area/docs/` | 策略文件 `area_strategy.pdf`、實驗紀錄 `strategy_check.pdf`、結果整理 `area_results.pdf` |
