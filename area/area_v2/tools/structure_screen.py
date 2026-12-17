@@ -22,8 +22,9 @@ through &dc3 and checked again, as verify.py does; both versions are kept.
 
 Screen v3 (2026-12-17, tools/screen_solver.py): extended_candidates() adds recursive Shannon,
 unate and Davio splits, output dependency, DSD, ACD, generalized symmetry and near-symmetry with
-exact correction, each switched on by name (--methods). With no method on, candidates() and every
-caller behave exactly as before.
+exact correction, each switched on by name (--methods). candidates() itself is unchanged. Since
+2026-12-18 the flow (run_flow.py, run_area_round.py) and this tool run shannon,davio by default;
+--methods none / --screen-methods none gives the original screen exactly.
 
 Rule fixed before the run:
   cases      the 15 training/validation circuits of the three flat-deep-end types:
@@ -258,9 +259,9 @@ def main():
     ap.add_argument("-j", type=int, default=16)
     ap.add_argument("--measure-test", action="store_true",
                     help="apply the fixed screen to test circuits (measurement only; nothing is chosen)")
-    ap.add_argument("--methods", default="none",
-                    help="screen v3 methods: none (the original screen), all, or a comma list of "
-                         + ",".join(screen_solver.METHODS))
+    ap.add_argument("--methods", default=",".join(sorted(screen_solver.DEFAULT_METHODS)),
+                    help="screen v3 methods (default shannon,davio): none for the original screen, "
+                         "all, or a comma list of " + ",".join(screen_solver.METHODS))
     ap.add_argument("--seconds", type=float, default=60.0, help="screen v3 time limit per circuit")
     args = ap.parse_args()
     methods = screen_solver.parse_methods(args.methods)

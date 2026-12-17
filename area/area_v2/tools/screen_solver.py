@@ -34,6 +34,10 @@ from arithmetic_roots import AdderTree, matching_models
 
 METHODS = ("shannon", "unate", "davio", "ofd", "dsd", "acd", "symmetry", "near", "legacy_sub")
 SPLIT = ("shannon", "unate", "davio")
+# The flow's default (2026-12-18): on the 15 test circuits, recursive Shannon with Davio
+# recombination was the best single setting (SCREEN_V3.md, Sec. 4); "none" restores the
+# original screen.
+DEFAULT_METHODS = frozenset({"shannon", "davio"})
 
 
 def parse_methods(text):

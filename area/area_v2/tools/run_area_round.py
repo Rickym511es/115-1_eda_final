@@ -37,7 +37,7 @@ ONLINE = ["--scheduler", "knn", "--k", "5", "--memory", "--overhead", "0", "--ro
           "--root-smallest"]
 
 
-def prepare(bench, out, methods=frozenset(), seconds=60.0):
+def prepare(bench, out, methods=run_flow.structure_screen.screen_solver.DEFAULT_METHODS, seconds=60.0):
     case = out / bench
     case.mkdir(parents=True)
     truth = ROOT / "benchmarks/truth" / f"{bench}.truth"
@@ -86,8 +86,9 @@ def main():
     ap.add_argument("--deadline", type=int, default=1800)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--screen-methods", type=run_flow.structure_screen.screen_solver.parse_methods,
-                    default=frozenset(), metavar="LIST",
-                    help="screen v3 methods (prepare): none (default, the original screen), all, or a comma list")
+                    default=run_flow.structure_screen.screen_solver.DEFAULT_METHODS, metavar="LIST",
+                    help="screen v3 methods (prepare; default shannon,davio): none for the original "
+                         "screen, all, or a comma list")
     ap.add_argument("--screen-seconds", type=float, default=60.0)
     args = ap.parse_args()
     out = args.out.resolve()

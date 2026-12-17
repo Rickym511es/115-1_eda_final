@@ -4,7 +4,7 @@
 
 ## 摘要
 
-- **實作**：`tools/tt.py`（truth table 運算）與 `tools/screen_solver.py`（遞迴 `solve()`，9 個可開關方法），接到 `structure_screen.py`、`run_flow.py`、`run_area_round.py`。預設關閉，關閉時與 337d609 的原版篩選逐位元組相同。
+- **實作**：`tools/tt.py`（truth table 運算）與 `tools/screen_solver.py`（遞迴 `solve()`，9 個可開關方法），接到 `structure_screen.py`、`run_flow.py`、`run_area_round.py`。2026-12-18 起預設開啟 `shannon,davio`；`--screen-methods none` 時與 337d609 的原版篩選逐位元組相同。
 - **測試**：`test_screen_solver.py` 37 項全部通過，包含 ≤3 輸入的 278 個單輸出函數窮舉、固定 seed 多輸出、ABC CEC 與損壞候選；每個 detector 都有實際命中。
 - **正確性**：15 題 × 12 組 v3 設定共送出 853 個候選，raw 與 `&dc3` 兩個版本全部通過 CEC；送 ABC 前的全列模擬驗證失敗 0 次。
 - **15 題的收益**（相對「組員輸入＋原版 screen」，ΔQ×1e3，Q 的 L0／A0 取自組員輸入）：
@@ -20,7 +20,7 @@
 - **A/L 變化**只出現在 5 題（ex212、ex262、ex273、ex226、ex200），其餘 10 題的 v3 點全被組員輸入或原版 screen 支配。最大的變化：ex273 在 L=20 由 10887 → 9477 AND（Davio），ex262 在 L=15 由 2042 → 1626、L=18 由 1607 → 1367，ex226 在 L=23 由 28324 → 28092（最小 AND −0.82%）。原版 screen 本身在這 15 題的收益是 +3111.1，v3 再加的部分相對很小。
 - **各方法**：Davio 是唯一明顯有效的分解（超出 base +58.1）；ACD 只有 ex200 少 1 個 AND（+0.3）；unate、DSD、legacy_sub、OFD、symmetry、near 單獨加在 Shannon 上時，在這 15 題沒有任何超出 base 的收益。DSD 與 legacy_sub 只在和 Davio 一起用時，於 ex262 貢獻了 1367/18。
 - **時間分配的問題**：選定組合與 `all` 反而比單開 Davio 少，原因是頂層把 60 秒平分給各方法，Davio 切割分到的時間變少，ex273 的 9477/20 沒找到。
-- **建議**：若要開 v3，用 `--screen-methods shannon,davio`；要拿到合併後的 +104.1，可跑兩次（`shannon,davio` 與選定組合），或改為先給 Davio 切割固定時間（後續改進）。程式預設維持關閉。
+- **已採用（2026-12-18）**：`shannon,davio` 設為預設（`screen_solver.DEFAULT_METHODS`）。要拿到合併後的 +104.1，可另外跑選定組合再合併，或改為先給 Davio 切割固定時間（後續改進）。
 
 ## 1. 環境與基準（Step 0）
 
@@ -78,7 +78,7 @@
 
 ## 3. 方法開關
 
-`--screen-methods`（`run_flow.py`、`run_area_round.py`）或 `--methods`（`structure_screen.py`）：`none`（預設，原版篩選）、`all`、`base`（只有 v3 基礎建構，供歸因），或逗號分隔：`shannon unate davio ofd dsd acd symmetry near legacy_sub`。`--screen-seconds` 為 v3 每題時間上限。其餘參數在 `screen_solver.Config`：每層切割變數數 `vars_per_level=2`、最大分解深度 `max_depth=2`、每個狀態保留候選 `keep=3`（另加最淺者）、`leaf_vars=3`、OFD 基底上限 3、DSD |U| 上限 3、ACD bound set 2–3、近似對稱候選 2、修正上限 12.5%、每題交給 ABC 的候選上限 12。
+`--screen-methods`（`run_flow.py`、`run_area_round.py`）或 `--methods`（`structure_screen.py`）：預設 `shannon,davio`（`screen_solver.DEFAULT_METHODS`），`none`（原版篩選）、`all`、`base`（只有 v3 基礎建構，供歸因），或逗號分隔：`shannon unate davio ofd dsd acd symmetry near legacy_sub`。`--screen-seconds` 為 v3 每題時間上限。其餘參數在 `screen_solver.Config`：每層切割變數數 `vars_per_level=2`、最大分解深度 `max_depth=2`、每個狀態保留候選 `keep=3`（另加最淺者）、`leaf_vars=3`、OFD 基底上限 3、DSD |U| 上限 3、ACD bound set 2–3、近似對稱候選 2、修正上限 12.5%、每題交給 ABC 的候選上限 12。
 
 ## 4. 15 題的各方法收益與 AIG A/L 變化
 

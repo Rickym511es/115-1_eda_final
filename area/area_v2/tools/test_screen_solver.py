@@ -460,6 +460,13 @@ class Step10Regression(unittest.TestCase):
         self.assertFalse(rows_ok(s, bad, [f], k))
 
 
+class Defaults(unittest.TestCase):
+    def test_flow_default_and_off_switch(self):
+        self.assertEqual(ss.DEFAULT_METHODS, frozenset({"shannon", "davio"}))
+        self.assertEqual(ss.parse_methods("none"), frozenset())
+        self.assertEqual(ss.parse_methods("shannon,davio"), ss.DEFAULT_METHODS)
+
+
 class StepZCoverage(unittest.TestCase):
     """Sorted after Step1-Step9, so it sees their hits: every detector must have fired."""
 

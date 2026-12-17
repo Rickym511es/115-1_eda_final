@@ -124,9 +124,10 @@ def generate(bench, case):
     return sorted((case / "initial" / category / bench / "pareto").glob("*.aig"))
 
 
-def structural_starts(bench, truth, case, original, live, methods=frozenset(), seconds=60.0):
+def structural_starts(bench, truth, case, original, live,
+                      methods=structure_screen.screen_solver.DEFAULT_METHODS, seconds=60.0):
     """Original inputs plus the verified screen AIGs that no original input dominates. `methods`
-    switches on screen v3 (screen_solver.METHODS); with none, the screen is the original one."""
+    are the screen v3 methods (default shannon and davio); an empty set gives the original screen."""
     baseline = [measure(truth, p) for p in original]
     extra = verified_roots(V2 / "structural_roots/v1", bench, truth)
     if live:
@@ -210,9 +211,9 @@ def main():
     parser.add_argument("--from-truth", action="store_true", help="regenerate initial synthesis and first delay")
     parser.add_argument("--screen", choices=("live", "cached"), default="live")
     parser.add_argument("--screen-methods", type=structure_screen.screen_solver.parse_methods,
-                        default=frozenset(), metavar="LIST",
-                        help="screen v3 methods for the live screen: none (default, the original "
-                             "screen), all, or a comma list of "
+                        default=structure_screen.screen_solver.DEFAULT_METHODS, metavar="LIST",
+                        help="screen v3 methods for the live screen (default shannon,davio): none "
+                             "for the original screen, all, or a comma list of "
                              + ",".join(structure_screen.screen_solver.METHODS))
     parser.add_argument("--screen-seconds", type=float, default=60.0,
                         help="screen v3 time limit per circuit (default 60)")

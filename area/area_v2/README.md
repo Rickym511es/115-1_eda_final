@@ -29,15 +29,23 @@ python3 area/area_v2/tools/run_flow.py --bench ex275 --from-truth \
 ## 一題怎麼跑
 
 1. **取得起點。** 預設的 15 題取自 `data/pipeline/split.csv` 的 test 集，從 `area/data/github_in/<bench>/` 讀取 AIG。`--from-truth` 會改從 `benchmarks/truth/<bench>.truth` 呼叫組員的初始合成流程，再跑第一次 Delay，兩者的結果一起進入結構篩選。
-2. **每題做一次結構篩選。** 預設 `--screen live` 同時讀取已驗證的快照，並從 truth table 嘗試分組 ROM、旋轉對稱、可互換輸入與算術結構。新增起點必須通過 CEC、不能和已有的起點是同一個 AIG，且沒有原始起點在深度和面積兩項都至少一樣好。若沒有候選符合，直接用原始起點。`--screen cached` 可略過即時建構，只使用原始起點與快照。
+2. **每題做一次結構篩選。** 預設 `--screen live` 同時讀取已驗證的快照，並從 truth table 嘗試分組 ROM、旋轉對稱、可互換輸入與算術結構，以及 screen v3 的遞迴 Shannon／Davio 分解（見下方「結構篩選擴充」）。新增起點必須通過 CEC、不能和已有的起點是同一個 AIG，且沒有原始起點在深度和面積兩項都至少一樣好。若沒有候選符合，直接用原始起點。`--screen cached` 可略過即時建構，只使用原始起點與快照。
 3. **Area 壓面積。** v2b 使用既有 kNN 訓練資料（`k=5`），根據本輪收益與耗時更新動作排序，目標是將 40% 的 worker 時間用於最淺層、面積最小的起點。一般執行無須重新訓練。每輪在 `--area-seconds`（預設 1800 秒）到期，或沒有可做的動作時（都試過，或放不進剩餘時間）自動結束；`online.py` 單獨執行時的 `--deadline` 預設也是 1800 秒。
 4. **Delay 拉低深度，合併後再跑下一輪。** 使用組員的 `delay/delay_ver1/delay_budget.py`，不做任何修改（main 上另有 ver2、ver3，這裡沒有採用）。Delay 接收 Area 前緣與另外記錄的較淺結果。每個起點預設最多走五步；選下一步時，面積上限為該起點的 110%。若某個 recipe 超出此上限，卻改善整體前緣，仍會在通過 CEC 後保留。合併後的前緣就是下一輪 Area 的輸入。
 
 **重複的 AIG。** 起點與搜尋結果都用 AIG 本體判斷是否重複：只比對檔頭、輸出與 AND 段。ABC 寫檔時會把時間寫進註解，比對整個檔案會漏掉同一個 AIG 的副本，例如快照與即時篩選各產生一份，或組員的 `delay_*` 與 `init_*` 內容相同。A/L 相同但結構不同的 AIG 會保留。
 
-## 結構篩選擴充 screen v3（2026-12-17，預設關閉）
+## 結構篩選擴充 screen v3（2026-12-18 起預設開啟 `shannon,davio`）
 
-`tools/screen_solver.py` 從完整多輸出 truth table 遞迴建構更多功能等價的 AIG，`tools/tt.py` 提供共用的 truth table 運算。每個方法可單獨開關，全部關閉時與原本的篩選逐位元組相同（已對 337d609 的 `structure_screen.py` 比對 6 題）。
+`tools/screen_solver.py` 從完整多輸出 truth table 遞迴建構更多功能等價的 AIG，`tools/tt.py` 提供共用的 truth table 運算。每個方法可單獨開關。`run_flow.py`、`run_area_round.py` 與 `structure_screen.py` 預設開啟 `shannon,davio`；加 `--screen-methods none`（`structure_screen.py` 為 `--methods none`）就與原本的篩選逐位元組相同（已對 337d609 的 `structure_screen.py` 比對 6 題）。
+
+**預設 `shannon,davio` 做什麼。** 原版篩選之外，每題再從 truth table 建一批候選：
+1. 基礎建構：整張表的共享 mux tree（兩種變數順序）與分組 ROM（chunk 3）。原版只把 ABC 前最好的 ROM 送去編譯，這裡全部送進 `&dc3`。
+2. 遞迴切割：依低成本指標挑 2 個變數 x，算出 `F0 = F|x=0`、`F1 = F|x=1`、`D = F0 ^ F1`，三者各自再遞迴一層（共 2 層），最底層用基礎建構。
+3. 每個輸出各自挑重組方式：`MUX(x, F0, F1)`、`F0 ^ (x & D)` 或 `F1 ^ (~x & D)`，以全部輸出合計的唯一 AND 數決定（同一個 AIG builder，子結構會共用）。
+4. 每個候選先對全部列模擬驗證，再走原流程：`strash → CEC → &dc3 → CEC`，兩個版本各自判定；與既有起點重複或被原始輸入支配者不加入。
+
+15 題實測（相對原版篩選）：5 題的 front 多出新點，例如 ex262 1626/15（原 2042）、ex273 9477/20（原 10887）、ex212 282/12（原 296）、ex226 28095/23（原 28324）；淨 ΔQ×1e3 +80.6。成本是每題平均多約 18 秒建構，另加 ABC 編譯與兩次 CEC（大電路約 1 分鐘）；60 秒上限（`--screen-seconds`）只有 ex226、ex293 會碰到。
 
 | 方法 | 內容 |
 |---|---|
@@ -51,10 +59,11 @@ python3 area/area_v2/tools/run_flow.py --bench ex275 --from-truth \
 | `near` | 成對輸入（及全部輸入）的近似自對偶 G，加上完整修正 `E = F ^ G` |
 | `legacy_sub` | 在子表重新檢查原有的旋轉、可互換輸入、算術與 ROM |
 
-開啟方式（`all` 或逗號分隔的名稱；只寫 `base` 時只用 v3 的基礎建構，供歸因比較；`--screen-seconds` 是每題的時間上限，預設 60 秒）。在 15 題上單項最佳是 `shannon,davio`（相對原版 screen 淨 ΔQ×1e3 +80.6），預設仍為關閉：
+其他設定（`all` 或逗號分隔的名稱；只寫 `base` 時只用 v3 的基礎建構，供歸因比較）：
 
 ```sh
-python3 area/area_v2/tools/run_flow.py --out runs/v3_all --screen-methods all
+python3 area/area_v2/tools/run_flow.py --out runs/default                       # 預設 shannon,davio
+python3 area/area_v2/tools/run_flow.py --out runs/original --screen-methods none # 原版篩選
 python3 area/area_v2/tools/run_area_round.py prepare --bench ex297 --out <dir> --screen-methods shannon,davio,dsd
 ```
 
