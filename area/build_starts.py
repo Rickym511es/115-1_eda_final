@@ -1,11 +1,13 @@
 """First-round input line of the 15 test circuits: the structural multi-depth starts of
 truth_study/starts united with the teammates' input AIG curve (v2b's inputs before any screen),
-without dominated points.
+one AIG per depth.
 
-  build  read both sources, keep the (L, A) points no other point dominates (L' <= L and A' <= A),
-         and write starts/<bench>/<bench>_L<L>_A<A>.aig plus starts/manifest.csv
+  build  read both sources, keep for every depth L that a source reaches the AIG with the fewest
+         ANDs at that depth, and write starts/<bench>/<bench>_L<L>_A<A>.aig plus
+         starts/manifest.csv. A point is kept even when a shallower point has fewer ANDs: the
+         search starts from every depth the sources cover.
   check  re-read starts/: names, SHA-256, AND count and depth, every row of the truth table,
-         and that no point of a circuit dominates another
+         and that the folder holds exactly the smallest AIG of every depth of the sources
 
 Sources, both in git:
   truth  truth_study/starts/<bench>/*.aig, every row of truth_study/starts/manifest.csv
@@ -54,13 +56,12 @@ def body(data):
     return data[:end]
 
 
-def front(points):
-    """Points no other point dominates; for equal (L, A) the first one listed."""
-    kept = []
+def per_depth(points):
+    """The smallest point of every depth, by depth; for equal (L, A) the first one listed."""
+    best = {}
     for p in sorted(points, key=lambda p: (p["L"], p["A"], p["rank"])):
-        if not kept or p["A"] < kept[-1]["A"]:
-            kept.append(p)
-    return kept
+        best.setdefault(p["L"], p)
+    return [best[l] for l in sorted(best)]
 
 
 def team_folder(bench):
@@ -103,7 +104,7 @@ def build():
     rows = []
     for bench in BENCHES:
         points = candidates(bench)
-        kept = front(points)
+        kept = per_depth(points)
         (OUT / bench).mkdir()
         for p in kept:
             rel = f"{bench}/{bench}_L{p['L']}_A{p['A']}.aig"
@@ -130,7 +131,9 @@ def check(folder):
     for bench in BENCHES:
         lines = (TABLES / f"{bench}.truth").read_bytes().split()
         group = sorted((r for r in rows if r["bench"] == bench), key=lambda r: int(r["L"]))
-        last = None
+        expected = [(p["L"], p["A"], p["source"], p["sha256"]) for p in per_depth(candidates(bench))]
+        if [(int(r["L"]), int(r["A"]), r["source"], r["sha256"]) for r in group] != expected:
+            raise ValueError(f"{bench}: not the smallest AIG of every depth of the sources")
         for row in group:
             a, l = int(row["A"]), int(row["L"])
             rel = f"{bench}/{bench}_L{l}_A{a}.aig"
@@ -143,12 +146,9 @@ def check(folder):
                 raise ValueError(f"wrong AND count or depth: {rel}")
             if int(row["bad_rows"]) or int(row["rows"]) != len(lines[0]):
                 raise ValueError(f"wrong row counts: {rel}")
-            if last is not None and (l <= last[0] or a >= last[1]):
-                raise ValueError(f"{bench}: {a}/{l} is dominated by {last[1]}/{last[0]}")
-            last = (l, a)
             total += len(lines[0])
         print(f"{bench}  {describe([{'A': r['A'], 'L': r['L'], 'source': r['source']} for r in group])}  OK")
-    print(f"{len(rows)} AIGs, none dominated, {total} input assignments checked  "
+    print(f"{len(rows)} AIGs, one per depth of the sources, {total} input assignments checked  "
           "(A/L, * = from the teammates' curve)")
 
 

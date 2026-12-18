@@ -8,7 +8,7 @@ from truth_study.logic import verify
 
 # The first-round input line of the 15 test circuits (build_starts.py): the structural
 # multi-depth starts of truth_study/starts united with the teammates' input AIG curve
-# (out/<size>/<bench>/pareto, v2b's inputs), no point dominated.
+# (out/<size>/<bench>/pareto, v2b's inputs), the smallest AIG of every depth.
 STARTS = Path(__file__).resolve().parent / "starts"
 
 
