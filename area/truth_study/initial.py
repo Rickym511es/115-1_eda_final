@@ -30,7 +30,10 @@ def read(case, truth=None):
 
 
 def candidates(case, words):
-    if 275 <= case <= 278:
+    if case == 200:
+        yield "model", models.ex200
+        yield "arith", models.ex200_arith
+    elif 275 <= case <= 278:
         yield "delta", lambda g: models.sqrt_delta(g, 1)
         yield "threshold", lambda g: models.sqrt_threshold(g, g.x)
     elif case in (281, 282):

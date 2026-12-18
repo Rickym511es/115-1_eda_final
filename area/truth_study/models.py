@@ -34,6 +34,159 @@ def ex200(g):
     return [g.OR(d, g.AND(enabled, v)) for d, v in zip(default, z)] + [0]
 
 
+# ex200 as arithmetic: exp(x) = 2^t with t = x*log2(e). In 118 <= E <= 133, x = Ms 2^(sa-16)
+# with Ms = +-(128+f) and sa = E-118. T = floor(t 2^F) is split into n = floor(t) (8 bits, two's
+# complement) and the F fraction bits r; the output mantissa RNE(2^(7+r)) - 128 is a staircase of r.
+EXP_F, EXP_K, EXP_DROP, EXP_H = 15, 17, 3, 8
+EXP_C = round(2**EXP_K / math.log(2))           # log2(e) to 17 fraction bits, 189097
+EXP_W = EXP_K + 10                              # |Ms*C| < 2^(K+9)
+
+
+def naf(c):
+    """Non-adjacent form of c > 0: (position, +1 or -1) digits."""
+    out, j = [], 0
+    while c:
+        if c & 1:
+            d = 2 - (c & 3)
+            out.append((j, d))
+            c -= d
+        c >>= 1
+        j += 1
+    return out
+
+
+def exp_rows():
+    """NAF digits of C and the constant row: Ms C = sum of +-((128+f) XOR s) rows + const[s]."""
+    digits = naf(EXP_C)
+    a0 = sum(-255 << j for j, d in digits if d < 0)          # -(X<<j) = (~X)<<j - 255<<j
+    mask = (1 << EXP_W) - 1
+    return digits, (a0 & mask, (a0 - 255*EXP_C) & mask)      # s adds (1-256) C
+
+
+def exp_fixed(i):
+    """(n, r) exactly as the datapath of ex200_arith computes them, for 118 <= E <= 133."""
+    digits, const = exp_rows()
+    s, f, sa = i >> 15, i & 127, (i >> 7 & 255) - 118
+    X = (f ^ (127 if s else 0)) | (1-s) << 7
+    mask, keep = (1 << EXP_W) - 1, -(1 << EXP_DROP)
+    v = sum(((X if d > 0 else X ^ 255) << j) & keep for j, d in digits) + (const[s] & keep)
+    v &= mask
+    if s:
+        v |= ~mask
+    T = (v << sa >> (16 + EXP_K - EXP_F)) & ((1 << (EXP_F + 8)) - 1)
+    return T >> EXP_F, T & ((1 << EXP_F) - 1)
+
+
+def exp_staircase():
+    """f thresholds of overflow and underflow at E = 133, and the 256-word table
+    base | theta << 8 with mantissa + 128*carry = base[r >> 7] + (r mod 128 > theta[r >> 7])."""
+    region = [i for i in range(1 << 16) if 118 <= i >> 7 & 255 <= 133]
+    limits = []
+    for s, special in ((0, 0x7f80), (1, 0)):
+        hits = [i for i in region if exp_code(i) == special]
+        found = sorted(i & 127 for i in hits)
+        assert all(i >> 7 & 255 == 133 and i >> 15 == s for i in hits)
+        assert found == list(range(found[0], 128))
+        limits.append(found[0])
+    stairs = {}
+    for i in region:
+        if i >> 7 & 255 == 133 and (i & 127) >= limits[i >> 15]:
+            continue
+        n, r = exp_fixed(i)
+        code = exp_code(i)
+        carry = ((code >> 7) - 127 - n) % 256
+        assert carry < 2 and not (carry and code & 127)
+        m = (code & 127) + 128*carry
+        assert stairs.setdefault(r, m) == m              # the mantissa depends on r alone
+    low = EXP_F - EXP_H
+    top = (1 << low) - 1
+    buckets = [[] for _ in range(1 << EXP_H)]
+    for r, m in stairs.items():
+        buckets[r >> low].append((r & top, m))
+    table, last = [], 0
+    for points in buckets:
+        values = sorted({m for _, m in points})
+        base, theta = (values[0] if values else last), top      # theta = top: never steps
+        if len(values) == 2:
+            assert values[1] == values[0] + 1
+            lo = max(r for r, m in points if m == values[0])
+            hi = min(r for r, m in points if m == values[1]) - 1
+            assert lo <= hi
+            # Any theta in [lo, hi] works: take the one with the most trailing ones.
+            theta = next((((lo + 1) >> z) + ((lo + 1) % (1 << z) > 0) << z) - 1
+                         for z in range(low + 1, -1, -1)
+                         if (((lo + 1) >> z) + ((lo + 1) % (1 << z) > 0) << z) - 1 <= hi)
+        else:
+            assert len(values) <= 1
+        table.append(base | theta << 8)
+        last = values[-1] if values else last
+    return limits, table
+
+
+def greater(g, a, b):
+    """a > b for unsigned words, LSB first."""
+    c = 0
+    for x, y in zip(a, b):
+        y ^= 1
+        c = g.OR(g.AND(x, y), g.AND(c, g.OR(x, y)))
+    return c
+
+
+def ex200_arith(g):
+    """The same function as ex200 with a constant multiplier, a shifter and a 256-word staircase
+    table instead of the 4096-word ROM. Deeper, with about a third of the ANDs."""
+    x = g.x
+    f, e, s = x[0:7], x[7:15], x[15]
+    (over, under), table = exp_staircase()
+    digits, const = exp_rows()
+    sa = g.add(e[0:4], bits(10, 4))                     # E - 118 for E = 118..133
+    b = [g.XOR(v, s) for v in f] + [s ^ 1]
+    cols = [[] for _ in range(EXP_W)]
+    for j, d in digits:
+        for k in range(8):
+            if EXP_DROP <= j + k < EXP_W:
+                cols[j + k].append(b[k] if d > 0 else b[k] ^ 1)
+    for p in range(EXP_DROP, EXP_W):
+        v0, v1 = const[0] >> p & 1, const[1] >> p & 1
+        lit = v0 if v0 == v1 else (s if v1 else s ^ 1)
+        if lit:
+            cols[p].append(lit)
+    V = g.sum_columns(cols[EXP_DROP:])
+    R = 16 + EXP_K - EXP_F
+    top = R + EXP_F + 8
+
+    def vbit(q):
+        return 0 if q < EXP_DROP else V[q - EXP_DROP] if q < EXP_W else s
+
+    vec = {p: vbit(p) for p in range(R - 15, top)}
+    for j in range(4):                                  # shift left by sa, 1, 2, 4, 8
+        d = 1 << j
+        vec = {p: g.mux(sa[j], vec[p], vec[p - d]) for p in range(R + 2*d - 16, top)}
+    T = [vec[p] for p in range(R, top)]
+    r, n = T[:EXP_F], T[EXP_F:]
+    low = EXP_F - EXP_H
+    word = g.rom(r[low:], table, 8 + low, 4)
+    carry = greater(g, r[:low], word[8:])
+    m = []
+    for v in word[:8]:
+        m.append(g.XOR(v, carry))
+        carry = g.AND(v, carry)
+    expo = g.add(n, bits(127, 8), m[7])
+    at133 = g.AND(g.AND(sa[0], sa[1]), g.AND(sa[2], sa[3]))
+    ovf = g.AND(at133, g.AND(s ^ 1, g.ge(f, over)))
+    unf = g.AND(at133, g.AND(s, g.ge(f, under)))
+    keep = g.OR(ovf, unf) ^ 1
+    z = [g.AND(v, keep) for v in m[:7]] + [g.OR(ovf, g.AND(v, keep)) for v in expo]
+    # Outside 118..133: the constant outputs of ex200.
+    nan = g.ge(x[:15], 0x7f81)
+    low_e = g.ge(x[7:15], 118) ^ 1
+    high = g.ge(x[7:15], 134)
+    enabled = g.OR(low_e, high) ^ 1
+    inf = g.AND(high, g.OR(nan, s ^ 1))
+    default = [0]*6 + [nan] + [g.OR(low_e, inf)]*7 + [inf]
+    return [g.OR(d, g.AND(enabled, v)) for d, v in zip(default, z)] + [0]
+
+
 def ex212(g):
     x = g.x
     e = x[7:15]

@@ -8,7 +8,7 @@ import sys
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from truth_study.depths import seed
+from truth_study.depths import seeds
 from truth_study.initial import BENCHES, HERE, TABLES
 from truth_study.logic import verify
 from truth_study.rewrite import decode
@@ -24,8 +24,7 @@ def check(folder):
     total = front = 0
     for bench in BENCHES:
         lines = (TABLES / f"{bench}.truth").read_bytes().split()
-        parent = seed(bench, lines)
-        digest = sha256(parent.read_bytes()).hexdigest()
+        digests = {p.name: sha256(p.read_bytes()).hexdigest() for p in seeds(bench, lines)}
         group = sorted((r for r in rows if r["bench"] == bench), key=lambda r: int(r["L"]))
         depths = [int(r["L"]) for r in group]
         if len(depths) < 6 or len(depths) != len(set(depths)):
@@ -34,7 +33,7 @@ def check(folder):
         for row in group:
             a, l = int(row["A"]), int(row["L"])
             rel = f"{bench}/{bench}_L{l}_A{a}.aig"
-            if row["aig"] != rel or row["seed"] != parent.name or row["seed_sha256"] != digest:
+            if row["aig"] != rel or digests.get(row["seed"]) != row["seed_sha256"]:
                 raise ValueError(f"unexpected source or name: {rel}")
             data = (folder / rel).read_bytes()
             if sha256(data).hexdigest() != row["sha256"]:

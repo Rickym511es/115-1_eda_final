@@ -1,5 +1,6 @@
 case,variant,inputs,outputs,rows,unique_words,mux_A,mux_L,A,L,area_saved_pct,bad_rows,file
 ex200,model,16,16,65536,2005,5203,30,4134,18,20.55,0,ex200_model.aig
+ex200,arith,16,16,65536,2005,5203,30,1353,104,74.00,0,ex200_arith.aig
 ex212,model,16,16,65536,16259,614,26,294,17,52.12,0,ex212_model.aig
 ex226,model,16,16,65536,28657,46789,30,31472,23,32.74,0,ex226_model.aig
 ex246,model,16,8,65536,255,6006,28,291,30,95.15,0,ex246_model.aig
