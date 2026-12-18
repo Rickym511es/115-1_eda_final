@@ -2,20 +2,51 @@
 
 ## 給負責串接流程的組員
 
-**這 15 題的第一輪起點只讀 [truth_study/starts/](truth_study/starts/)。請勿呼叫舊 AIG 產生器，也不要混入舊起點。**
+**這 15 題的第一輪起點只讀 [starts/](starts/)。請勿呼叫舊 AIG 產生器，也不要另外混入其他起點。**
 
-1. 從 repo 根目錄讀取 `area/truth_study/starts/<bench>/*.aig`。每題把該資料夾的 **6 或 7 個檔案全部**交給第一輪。例如 ex273 應載入 L25、28、30、32、37、48 共 6 個深度。
-2. 若從 [manifest.csv](truth_study/starts/manifest.csv) 讀取，按 `bench` 篩選，再用 **清單所在目錄**拼接 `aig` 欄。不要載入 `seed` 欄，該欄只記錄來源。保留 `pareto=0` 的探索用起點，避免在搜尋前就丟掉不同結構。
-3. 直接執行 `area/online.py` 時，這 15 題預設就會讀取對應的多深度起點，並核對清單、雜湊、真值表與 A/L。第一輪也可以明確指定下方的 `--input-dir`。若驗證失敗請停止，不要回退到舊版輸入。
+1. 從 repo 根目錄讀取 `area/starts/<bench>/*.aig`，每題把該資料夾的**檔案全部**交給第一輪。例如 ex273 應載入 14 個深度：L16–23 的 8 個來自組員的 input curve，L25–48 的 6 個來自結構多深度起點。
+2. 若從 [manifest.csv](starts/manifest.csv) 讀取，按 `bench` 篩選，再用**清單所在目錄**拼接 `aig` 欄。`source` 欄是 `truth`（結構多深度起點）或 `team`（組員的 input curve），`origin` 欄只記錄來源檔案，不要另外載入。
+3. 直接執行 `area/online.py` 時，這 15 題預設就會讀取 `area/starts/<bench>`，並核對清單、雜湊、真值表與 A/L。第一輪也可以明確指定下方的 `--input-dir`。若驗證失敗請停止，不要回退到舊版輸入。
 4. 下一輪若要換成上游交來的電路，使用 `--input-dir <新目錄>`，每個目錄只放同一題的 AIG。此時不要加 `--structural-roots`，避免追加第一輪的起點。
 
-**請勿混用** `src/gen_initial.py`、`out/*/<bench>/pareto/`、`area/data/github_in/`、舊的 `round1/inputs/` 或封存快照。`area/truth_study/aig/` 中的 21 個檔案是重建用母圖。分支 `area` 的 `area/archive/` 保留舊版本，正式模組不依賴其中任何檔案。
+`starts/` 已經包含 `truth_study/starts/` 和 `out/*/<bench>/pareto/` 中沒有被支配的點，**請勿再另外加入**這兩個來源，也不要混用 `src/gen_initial.py`、`area/data/github_in/`、舊的 `round1/inputs/` 或封存快照。`area/truth_study/aig/` 中的 21 個檔案是重建用母圖。分支 `area` 的 `area/archive/` 保留舊版本，正式模組不依賴其中任何檔案。
 
-這批共 **92 個 AIG**。15 題各自選一張由真值表模型建立的母圖，同一套 [depths.py](truth_study/depths.py) 對每張圖執行相同重寫與篩選。交接檔已逐列模擬驗證，後續 Area 搜尋仍使用 Berkeley ABC。各題深度、重建及查驗指令見 [多深度起點說明](truth_study/README.md#多深度起點)。
+## 第一輪起點（starts/）
+
+[build_starts.py](build_starts.py) 把兩條起點線合併成一條，只留下沒有被支配的點（不存在另一個點同時 L′ ≤ L 且 A′ ≤ A）：
+
+| 來源 | 位置 | 內容 |
+|---|---|---|
+| `truth` | [truth_study/starts/](truth_study/README.md#多深度起點) | 由真值表推導結構後重寫出的多深度起點，15 題共 92 個 |
+| `team` | `out/<size>/<bench>/pareto/` | 組員原本獨立產生的 input AIG curve，也就是 v2b 的輸入（不含 structure screen），15 題共 98 個 |
+
+每個來源檔案在比較前都會對真值表的全部列做模擬驗證。A/L 是 AIG 本體的 AND 數與 AND 層數，與 `online.py` 載入時用 ABC 量到的相同。L、A 都相同時保留 `truth` 的版本。輸出檔只保留 AIGER 本體（去掉符號表與註解）。結構起點中原本為了保留不同結構而留下的被支配點（`pareto=0`），在這裡同樣會被移除。
+
+合併後共 **115 個 AIG**，每題 2–14 個。粗體標出被保留的 `truth` 點，其餘都來自 `team`：
+
+| 題號 | 點數 | 起點線 A/L（由淺到深） |
+|---|---:|---|
+| ex200 | 6 | 5537/14、4312/15、**3993/16**、3868/17、3791/19、3674/21 |
+| ex212 | 5 | 365/8、330/9、**288/10**、271/15、268/16 |
+| ex226 | 4 | 49425/16、49150/17、39930/19、**29059/20** |
+| ex246 | 10 | 795/12、770/13、747/14、**333/21、318/22、294/23、286/24、282/25、265/26、258/27** |
+| ex252 | 4 | 2344/15、2275/16、**188/20、158/21** |
+| ex262 | 10 | 2916/13、2883/14、2042/15、1814/16、1711/17、1607/18、**279/19、253/20、244/21、223/25** |
+| ex273 | 14 | 21546/16、21501/17、12829/18、11521/19、10887/20、10752/21、10670/22、10439/23、**877/25、788/28、778/30、741/32、718/37、669/48** |
+| ex275 | 2 | 43/7、42/8 |
+| ex276 | 7 | 120/9、107/10、105/11、100/12、96/16、**93/22、83/29** |
+| ex277 | 12 | 299/10、279/11、250/12、241/13、229/14、**227/22、197/25、187/29、171/34、168/37、157/39、132/42** |
+| ex278 | 11 | 685/12、605/13、531/14、515/15、476/17、**342/28、276/34、251/46、246/49、228/52、192/57** |
+| ex281 | 8 | 2221/13、2083/14、2005/15、**248/16、199/18、177/20、130/28、129/30** |
+| ex282 | 9 | 2881/15、2823/16、1754/17、**282/18、214/20、196/22、178/26、139/30、138/32** |
+| ex293 | 2 | **757/13、656/14** |
+| ex297 | 11 | 40401/16、34148/18、33554/19、33060/20、32696/21、32204/22、32180/23、**6560/33、6436/34、6282/38、6246/39** |
 
 ```sh
-# 在 repo 根目錄檢查整套交接檔，不會產生或覆寫起點
-python3 area/truth_study/check_starts.py
+# 在 repo 根目錄檢查 starts/，不會產生或覆寫起點
+python3 area/build_starts.py check
+# 從兩個來源重新產生 starts/（會覆寫）
+python3 area/build_starts.py build
 ```
 
 ## 模組與資料
@@ -25,8 +56,11 @@ python3 area/truth_study/check_starts.py
 | [online.py](online.py) | 每次處理一題，輸出該輪的面積與深度前緣 |
 | [library.py](library.py) | ABC 指令、面積與深度量測、等價檢查及品質函數 |
 | [structural_inputs.py](structural_inputs.py) | 載入起點清單，檢查各檔案 |
+| [starts/](starts/) | 15 題第一輪的起點線，含 `manifest.csv` |
+| [build_starts.py](build_starts.py) | 產生與檢查 `starts/`，只需 Python 標準函式庫 |
 | [pool/](pool/) | 已訓練的 kNN 資料，含 `snapshots.csv`、`S2.csv`、`S3.csv` 與分組表 `split.csv`，無須重新訓練 |
-| [truth_study/](truth_study/README.md) | 15 題模型、母圖、同一套多深度重寫程式、交接用 AIG 與檢查工具 |
+| [truth_study/](truth_study/README.md) | 15 題模型、母圖、同一套多深度重寫程式與檢查工具；其多深度起點是 `starts/` 的來源之一 |
+| [../out/](../out/) | 組員的初始 AIG；`out/<size>/<bench>/pareto/` 是 `starts/` 的另一個來源 |
 | [../benchmarks/truth/](../benchmarks/truth/) | repo 內既有的原始真值表，生成與驗證都需要 |
 
 ## 需要什麼
@@ -37,10 +71,10 @@ python3 area/truth_study/check_starts.py
 
 以下示範直接執行 Area，使用 v2b：kNN 排程（`k=5`）、以本輪實際收益修正預測（`--memory`）、不加固定成本（`--overhead 0`）、40% 的 worker 時間保留給最淺層面積最小的起點（`--root-quota 0.4 --root-smallest`），並保留比起點更淺的結果（`--keep-shallower`）。預設 2 個 worker、一輪 3600 秒；沒有可做的動作時（都試過，或放不進剩餘時間）提早結束。
 
-`--keep-shallower` 是正式設定的一部分，請勿省略。多深度起點由 Python 重寫產生、未經 ABC 整理，`&dc3`、`&resyn3rs` 這類動作常同時減少深度與 AND 數（92 個起點上 184 次中有 118 次）。加了這個參數，這些更淺的結果通過等價檢查後會進入 archive 並繼續壓縮；沒加的話只記在 `shallower.csv`，本輪不會再處理。
+`--keep-shallower` 是正式設定的一部分，請勿省略。結構多深度起點由 Python 重寫產生、未經 ABC 整理，`&dc3`、`&resyn3rs` 這類動作常同時減少深度與 AND 數（92 個結構起點上 184 次中有 118 次）。加了這個參數，這些更淺的結果通過等價檢查後會進入 archive 並繼續壓縮；沒加的話只記在 `shallower.csv`，本輪不會再處理。
 
 ```sh
-python3 area/online.py --bench ex276 --input-dir area/truth_study/starts/ex276 --out runs/ex276_area \
+python3 area/online.py --bench ex276 --input-dir area/starts/ex276 --out runs/ex276_area \
   --scheduler knn --k 5 --memory --overhead 0 --root-quota 0.4 --root-smallest --keep-shallower
 ```
 
@@ -54,10 +88,13 @@ python3 area/online.py --bench ex276 --input-dir area/truth_study/starts/ex276 -
 
 ## 從原始真值表重建起點
 
-一般串接可直接使用已提交的 92 個檔案。重建與查驗只需 Python。第一步會更新 `truth_study/aig/` 的母圖及 `metrics.csv`。第二步請指定尚不存在的目錄。
+一般串接可直接使用已提交的 `starts/`。重建與查驗只需 Python。第一步會更新 `truth_study/aig/` 的母圖及 `metrics.csv`。第二步請指定尚不存在的目錄。重建出的結構起點要先放回 `truth_study/starts/`（含 `manifest.csv`），再用 `build_starts.py build` 與組員的 curve 合併成新的 `starts/`。
 
 ```sh
 python3 area/truth_study/run.py
 python3 area/truth_study/depths.py --out area/data/rebuilt_starts
 python3 area/truth_study/check_starts.py area/data/rebuilt_starts
+# 把 area/data/rebuilt_starts 換到 area/truth_study/starts 之後
+python3 area/build_starts.py build
+python3 area/build_starts.py check
 ```

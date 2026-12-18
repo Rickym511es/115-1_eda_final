@@ -5,8 +5,9 @@ One root per benchmark (docs/strategy_check.pdf, item 5): every input AIG of the
 start; L0 and A0 come from the shallowest input. Workers choose a (start, action, seed) tuple,
 run it, check the result against the truth table, and book its gain in Q (Eq. 1) against the
 live front at completion. Results shallower than their start are archived with --keep-shallower,
-which the final version uses (the multi-depth starts are not ABC-normalized, so cheap press
-actions often cut depth and ANDs together); without it they are only logged in shallower.csv.
+which the final version uses (the structural multi-depth starts are not ABC-normalized, so cheap
+press actions often cut depth and ANDs together); without it they are only logged in
+shallower.csv.
 
 Schedulers
   random      uniform over eligible tuples
@@ -41,7 +42,8 @@ Run inside WSL from the repository root:
       --root-quota 0.4 --root-smallest --keep-shallower --out runs/ex276_area
 The final version is the kNN line above (version 2b, keeping shallower results); --workers 2
 and --deadline 3600 are the defaults, --pool defaults to area/pool. The 15 tests use
-area/truth_study/starts/<bench>.
+area/starts/<bench> (build_starts.py: the structural multi-depth starts and the teammates' input
+AIG curve, v2b's inputs, without dominated points).
 """
 import argparse
 import csv

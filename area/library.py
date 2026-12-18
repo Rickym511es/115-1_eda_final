@@ -46,8 +46,9 @@ def bench_set(name, stages=("subset1",)):
 
 
 def roots_dir(bench):
-    """Use bundled multi-depth starts for test cases, local training inputs otherwise."""
-    test = os.path.join(REPO, "area/truth_study/starts", bench)
+    """Use the bundled first-round starts (area/starts) for test cases, local training inputs
+    otherwise."""
+    test = os.path.join(REPO, "area/starts", bench)
     return test if split().get(bench) == "test" else os.path.join(PIPE, "roots", bench)
 
 
