@@ -6,14 +6,10 @@
 
 1. 從 repo 根目錄讀取 `area/truth_study/starts/<bench>/*.aig`。每題把該資料夾的 **6 或 7 個檔案全部**交給第一輪。例如 ex273 應載入 L25、28、30、32、37、48 共 6 個深度。
 2. 若從 [manifest.csv](truth_study/starts/manifest.csv) 讀取，按 `bench` 篩選，再用 **清單所在目錄**拼接 `aig` 欄。不要載入 `seed` 欄，該欄只記錄來源。保留 `pareto=0` 的探索用起點，避免在搜尋前就丟掉不同結構。
-3. 若缺檔、雜湊不符或題號不支援，請回報錯誤，避免自動回退。現有流程入口尚未改接這一批檔案。串接時請明確傳入每題目錄，以下方 `--input-dir` 範例為準。
+3. 直接執行 `area/online.py` 時，這 15 題預設就會讀取對應的多深度起點，並核對清單、雜湊、真值表與 A/L。第一輪也可以明確指定下方的 `--input-dir`。若驗證失敗請停止，不要回退到舊版輸入。
+4. 下一輪若要換成上游交來的電路，使用 `--input-dir <新目錄>`，每個目錄只放同一題的 AIG。此時不要加 `--structural-roots`，避免追加第一輪的起點。
 
-| 請勿當成第一輪輸入 | 原因 |
-|---|---|
-| `src/gen_initial.py`、`--from-truth`、`out/*/<bench>/pareto/` | 舊的初始合成路徑與舊產物 |
-| `area/data/github_in/`、舊版 `round1/inputs/`、`archive/`、`structural_roots/v1/` | 舊交接檔、舊執行結果或封存快照 |
-| `truth_study/aig/`、`tools/structure_screen.py`、`--structural-roots` | 第一階段母圖或其入口，未包含完整多深度集合 |
-| `run_area_round.py prepare`、`run_compare.py prepare`、`run_flow.py` 的預設準備步驟 | 可能讀取舊輸入或重建母圖，請由串接端跳過舊的起點準備步驟 |
+**請勿混用** `src/gen_initial.py`、`out/*/<bench>/pareto/`、`area/data/github_in/`、舊的 `round1/inputs/` 或封存快照。`area/truth_study/aig/` 中的 21 個檔案是重建用母圖。分支 `area` 的 `area/archive/` 保留舊版本，正式模組不依賴其中任何檔案。
 
 這批共 **92 個 AIG**。15 題各自選一張由真值表模型建立的母圖，同一套 [depths.py](truth_study/depths.py) 對每張圖執行相同重寫與篩選。交接檔已逐列模擬驗證，後續 Area 搜尋仍使用 Berkeley ABC。各題深度、重建及查驗指令見 [多深度起點說明](truth_study/README.md#多深度起點)。
 
@@ -22,21 +18,16 @@
 python3 area/truth_study/check_starts.py
 ```
 
-舊版 v10（`curve.py` 流程）整包移到 [v10/](v10/README.md)，只作參考。
+## 模組與資料
 
-## 目錄
-
-| 位置 | 內容 |
+| 位置 | 串接用途 |
 |---|---|
-| `online.py` | Area 搜尋本體：每一步挑一個（AIG, action, seed）交給 ABC，結果通過 CEC 後加入 archive |
-| `library.py` | 13 個 action（由 9 個 ABC 指令組成）、品質函數 Q、資料位置 |
-| `pool/` | kNN 的訓練資料（`snapshots.csv`、`S2.csv`、`S3.csv`）與 100 題的 train／validation／test 分組（`split.csv`），已在 git 裡，不用重新訓練 |
-| [truth_study/](truth_study/README.md) | 逐題推導、母圖、共用的多深度生成與驗證程式 |
-| [tools/structure_screen.py](tools/structure_screen.py) | 舊的單階段入口，僅供重現母圖，請勿用於本次交接 |
-| `tools/run_area_round.py` | 舊的單輪實驗入口，prepare 不會讀取這次的多深度集合 |
-| `tools/run_compare.py` | 先前的排程器比較實驗，prepare 未改接多深度集合 |
-| `tools/area_round_report.py`、`tools/animate_area_round.py` | 結果表、圖與逐步播放的動畫 |
-| `tools/run_flow.py` | 舊的多輪串接範例，尚未接入這次的多深度集合 |
+| [online.py](online.py) | 每次處理一題，輸出該輪的面積與深度前緣 |
+| [library.py](library.py) | ABC 指令、面積與深度量測、等價檢查及品質函數 |
+| [structural_inputs.py](structural_inputs.py) | 載入起點清單，檢查各檔案 |
+| [pool/](pool/) | 已訓練的 kNN 資料，含 `snapshots.csv`、`S2.csv`、`S3.csv` 與分組表 `split.csv`，無須重新訓練 |
+| [truth_study/](truth_study/README.md) | 15 題模型、母圖、同一套多深度重寫程式、交接用 AIG 與檢查工具 |
+| [../benchmarks/truth/](../benchmarks/truth/) | repo 內既有的原始真值表，生成與驗證都需要 |
 
 ## 需要什麼
 
@@ -51,17 +42,20 @@ python3 area/online.py --bench ex276 --input-dir area/truth_study/starts/ex276 -
   --scheduler knn --k 5 --memory --overhead 0 --root-quota 0.4 --root-smallest
 ```
 
-結果在 `runs/ex276_area/front.csv`（每列一個通過 CEC 的 AIG，`L` 深度、`A` AND 數），全部結果在 `nodes.csv`，每個動作在 `actions.csv`。
+預設讀取 `area/pool/`，如需明確指定可加 `--pool area/pool`。每題每輪請使用新的輸出目錄，程式成功結束後再讀取結果。工作路徑請避免空白，以符合目前 ABC 的指令格式。
 
-**重複的 AIG。** 起點與搜尋結果都用 AIG 本體判斷是否重複：只比對檔頭、輸出與 AND 段。ABC 寫檔時會把時間寫進註解，比對整個檔案會漏掉同一個 AIG 的副本。A/L 相同但結構不同的 AIG 會保留。
-
-## 先前實驗的本機資料（不作為本次輸入）
-
-`.gitignore` 排除 `area/data/`、`area/docs/`、`area/charts/` 與 `area/v10/` 的資料和文件。`pool/` 由 `tools/export_pool.py` 從本機的 `area/data/redo/stages/` 匯出，路徑欄位改成相對路徑；`online.py` 只讀其中的數值欄位。
-
-| 位置 | 用途 |
+| 輸出檔 | 如何使用 |
 |---|---|
-| `area/data/github_in/<bench>/` | 舊實驗起點，組員的 `out/*/pareto` 與當時的 `delay_output_aig/` |
-| `area/data/pipeline/roots/<bench>/` | 85 題 train／validation 的起點 |
-| `area/data/redo/` | 訓練與各階段實驗的原始結果 |
-| `area/docs/` | 策略文件 `area_strategy.pdf`、實驗紀錄 `strategy_check.pdf`、結果整理 `area_results.pdf` |
+| `front.csv` | 本輪前緣，欄位 `L,A,path` 分別為 AND 層數、AND 數與 AIG 絕對路徑。路徑可能指向原輸入，交接前請保留該資料夾 |
+| `shallower.csv` | 有更淺的結果時才會產生。若下游也需要這些電路，請合併讀取相同的三個欄位 |
+| `nodes.csv`、`progress.csv`、`actions.csv` | 供追蹤搜尋歷程。沒有執行動作時可能沒有 `actions.csv` |
+
+## 從原始真值表重建起點
+
+一般串接可直接使用已提交的 92 個檔案。重建與查驗只需 Python。第一步會更新 `truth_study/aig/` 的母圖及 `metrics.csv`。第二步請指定尚不存在的目錄。
+
+```sh
+python3 area/truth_study/run.py
+python3 area/truth_study/depths.py --out area/data/rebuilt_starts
+python3 area/truth_study/check_starts.py area/data/rebuilt_starts
+```

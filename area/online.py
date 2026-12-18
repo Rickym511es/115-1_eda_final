@@ -38,7 +38,7 @@ Run inside WSL from the repository root:
   python3 area/online.py --bench ex276 --scheduler knn --k 5 --memory --overhead 0 \\
       --root-quota 0.4 --root-smallest --out runs/ex276_area
 The final version is the kNN line above (version 2b); --workers 2 and --deadline 3600 are the
-defaults, --pool defaults to the committed area/pool, --input-dir to the circuit's local inputs.
+defaults, --pool defaults to area/pool. The 15 tests use area/truth_study/starts/<bench>.
 """
 import argparse
 import csv
@@ -53,7 +53,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import library as lib  # noqa: E402
-from structural_inputs import add_snapshot_argument, verified_roots
+from structural_inputs import STARTS, add_snapshot_argument, verified_roots
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEDS = 3
@@ -160,8 +160,13 @@ class Search:
         self.work = {"all": 0.0, "root": 0.0, "lane": 0.0}
         self.running = {}
         root_dir = args.input_dir or lib.roots_dir(args.bench)
-        inputs = sorted(glob.glob(os.path.join(root_dir, "*.aig")))
-        if args.structural_roots:
+        bundled = os.path.realpath(root_dir) == os.path.realpath(STARTS / args.bench)
+        if bundled:
+            inputs = verified_roots(STARTS, args.bench, self.truth)
+        else:
+            inputs = sorted(glob.glob(os.path.join(root_dir, "*.aig")))
+        if args.structural_roots and not (bundled and os.path.realpath(args.structural_roots)
+                                         == os.path.realpath(STARTS)):
             inputs.extend(verified_roots(args.structural_roots, args.bench, self.truth))
         for f in inputs:
             st = lib.aig_stats(f)
