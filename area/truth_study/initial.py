@@ -1,8 +1,16 @@
-"""Generate verified initial AIGs without running the study or constructing the MUX baseline."""
+"""Build structural AIGs from the test truth tables, with no precomputed AIG inputs."""
+import argparse
+import csv
 from pathlib import Path
+import sys
 
-from . import models
-from .logic import AIG, verify
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from truth_study import models
+    from truth_study.logic import AIG, verify
+else:
+    from . import models
+    from .logic import AIG, verify
 
 HERE = Path(__file__).resolve().parent
 TABLES = HERE.parents[1] / "benchmarks" / "truth"
@@ -52,3 +60,27 @@ def initial_aigs(bench, truth, cached=False):
             data = g.binary(build(g))
         area, depth = verify(data, lines)
         yield name, data, area, depth
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bench", nargs="+", choices=BENCHES, default=BENCHES)
+    parser.add_argument("--out", required=True, type=Path, help="new output directory")
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=False)
+    rows = []
+    for bench in dict.fromkeys(args.bench):
+        truth = TABLES / f"{bench}.truth"
+        for name, data, area, depth in initial_aigs(bench, truth, cached=False):
+            path = args.out / f"{bench}_{name}.aig"
+            path.write_bytes(data)
+            rows.append((bench, name, area, depth, path.name))
+            print(f"{path.name}  A={area} L={depth}  all rows OK", flush=True)
+    with (args.out / "initial.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(("bench", "variant", "A", "L", "file"))
+        writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()
