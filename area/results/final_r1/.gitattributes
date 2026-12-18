@@ -1,0 +1,2 @@
+# AIGER files are binary: no line-ending conversion
+*.aig binary

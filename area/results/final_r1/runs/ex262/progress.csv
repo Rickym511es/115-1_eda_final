@@ -1,0 +1,294 @@
+seconds,event,Q,points,archive
+0.3,start,0.199497,4,6
+0.5,dc3 on 4: ok same depth,0.203092,4,7
+0.6,dc3 on 0: ok same depth,0.206162,4,8
+0.8,dc3 on 7: ok no gain,0.206162,4,8
+0.8,resyn3rs on 4: ok same depth,0.206162,4,9
+1.0,resyn3rs on 7: ok no gain,0.206162,4,9
+1.0,dc3 on 2: ok same depth,0.213044,4,10
+1.3,dc3 on 6: ok no gain,0.213044,4,10
+1.6,dc3 on 8: ok no gain,0.213044,4,10
+1.8,dc3 on 1: ok same depth,0.214859,4,11
+2.2,dc3 on 3: ok same depth,0.214859,4,12
+2.5,dc3 on 11: ok no gain,0.214859,4,12
+2.7,dc3 on 5: ok shallower,0.214859,4,13
+3.0,dc3 on 12: ok shallower,0.215385,5,14
+3.2,dc3 on 13: ok same depth,0.216184,5,15
+3.5,dc3 on 14: ok no gain,0.216184,5,15
+3.8,dc3 on 10: ok no gain,0.216184,5,15
+4.0,dc3 on 9: ok no gain,0.216184,5,15
+61.1,eslim2 -D1 -v on 7: ok same depth,0.224991,2,16
+61.4,dc3 on 15: ok same depth,0.225863,2,17
+61.8,dc3 on 16: ok no gain,0.225863,2,17
+64.1,eslim2 -D1 on 4: ok shallower,0.234191,2,18
+124.2,eslim2 -D1 -v on 16: ok no gain,0.234191,2,18
+141.9,ladder+50% on 16: ok deeper,0.241767,3,19
+142.2,dc3 on 18: ok no gain,0.241767,3,19
+142.4,dc3 on 17: ok no gain,0.241767,3,19
+142.6,resyn3rs on 18: ok no gain,0.241767,3,19
+184.4,eslim2 -D1 -v on 16: ok no gain,0.241767,3,19
+219.0,ladder free on 16: ok deeper,0.241767,3,20
+244.4,eslim2 -D1 on 4: ok shallower,0.241767,3,21
+244.7,dc3 on 19: ok no gain,0.241767,3,21
+244.9,dc3 on 20: ok no gain,0.241767,3,21
+245.1,resyn3rs on 19: ok no gain,0.241767,3,21
+245.3,resyn3rs on 20: ok no gain,0.241767,3,21
+279.2,eslim2 -D1 -v on 16: ok no gain,0.241767,3,21
+327.0,ladder+50% on 16: ok deeper,0.241767,3,22
+327.2,dc3 on 21: ok no gain,0.241767,3,22
+327.4,resyn3rs on 21: ok no gain,0.241767,3,22
+339.3,eslim2 -D1 on 16: ok no gain,0.241767,3,22
+339.5,resyn3rs on 16: ok no gain,0.241767,3,22
+399.6,eslim2 -D1 on 16: ok no gain,0.241767,3,22
+403.7,ladder+100% on 16: ok deeper,0.241767,3,23
+463.8,eslim2 -D1 on 16: ok no gain,0.241767,3,23
+464.0,dc3 on 22: ok no gain,0.241767,3,23
+464.2,resyn3rs on 22: ok no gain,0.241767,3,23
+474.1,ladder free on 16: ok deeper,0.241767,3,24
+513.3,rrr2 -Y1 on 16: ok no gain,0.241767,3,24
+513.6,dc3 on 23: ok no gain,0.241767,3,24
+513.8,resyn3rs on 23: ok no gain,0.241767,3,24
+540.4,ladder+50% on 16: ok deeper,0.241767,3,25
+579.4,rrr2 -Y1 on 16: ok no gain,0.241767,3,25
+579.6,dc3 on 24: ok no gain,0.241767,3,25
+579.8,resyn3rs on 24: ok no gain,0.241767,3,25
+591.0,ladder+100% on 16: ok deeper,0.241767,3,26
+639.5,rrr2 -Y1 on 16: ok no gain,0.241767,3,26
+639.8,dc3 on 25: ok no gain,0.241767,3,26
+640.0,resyn3rs on 25: ok no gain,0.241767,3,26
+655.1,ladder free on 16: ok deeper,0.241767,3,27
+655.4,dc3 on 26: ok no gain,0.241767,3,27
+655.6,resyn3rs on 26: ok no gain,0.241767,3,27
+716.6,ladder+100% on 16: ok deeper,0.241767,3,28
+716.9,dc3 on 27: ok no gain,0.241767,3,28
+717.2,resyn3rs on 27: ok no gain,0.241767,3,28
+729.6,ladder+50% on 18: ok no gain,0.241767,3,28
+795.3,ladder+50% on 17: ok deeper,0.241767,3,29
+795.6,dc3 on 28: ok no gain,0.241767,3,29
+795.7,resyn3rs on 28: ok no gain,0.241767,3,29
+805.1,ladder free on 17: ok deeper,0.241767,3,30
+805.4,dc3 on 29: ok no gain,0.241767,3,30
+805.6,resyn3rs on 29: ok no gain,0.241767,3,30
+855.8,eslim2 -D1 -v on 4: ok shallower,0.241767,3,31
+856.1,dc3 on 30: ok no gain,0.241767,3,31
+856.3,resyn3rs on 30: ok no gain,0.241767,3,31
+865.6,eslim2 -D1 on 4: ok shallower,0.241767,3,32
+865.9,dc3 on 31: ok no gain,0.241767,3,32
+926.1,deepsyn on 16: ok deeper,0.242645,4,33
+926.4,dc3 on 32: ok no gain,0.242645,4,33
+931.7,ladder free on 17: ok deeper,0.242645,4,34
+932.0,dc3 on 33: ok no gain,0.242645,4,34
+932.2,resyn3rs on 33: ok no gain,0.242645,4,34
+999.0,ladder free on 32: ok deeper,0.242645,4,35
+999.3,dc3 on 34: ok no gain,0.242645,4,35
+999.5,resyn3rs on 34: ok no gain,0.242645,4,35
+1004.9,ladder+100% on 32: ok deeper,0.242645,4,36
+1005.2,dc3 on 35: ok no gain,0.242645,4,36
+1005.4,resyn3rs on 35: ok no gain,0.242645,4,36
+1074.6,ladder+100% on 17: ok deeper,0.242645,4,37
+1074.9,dc3 on 36: ok no gain,0.242645,4,37
+1075.1,resyn3rs on 36: ok no gain,0.242645,4,37
+1080.3,ladder+50% on 32: ok deeper,0.242645,4,38
+1080.5,dc3 on 37: ok no gain,0.242645,4,38
+1080.7,resyn3rs on 37: ok no gain,0.242645,4,38
+1135.2,eslim2 -D1 -v on 4: ok shallower,0.242645,4,39
+1135.5,dc3 on 38: ok no gain,0.242645,4,39
+1135.7,resyn3rs on 38: ok no gain,0.242645,4,39
+1151.7,ladder free on 32: ok deeper,0.242645,4,40
+1152.1,dc3 on 39: ok no gain,0.242645,4,40
+1152.3,resyn3rs on 39: ok no gain,0.242645,4,40
+1212.1,ladder+50% on 32: ok deeper,0.242645,4,41
+1212.4,dc3 on 40: ok no gain,0.242645,4,41
+1212.7,resyn3rs on 40: ok no gain,0.242645,4,41
+1227.7,ladder free on 32: ok deeper,0.242645,4,42
+1228.0,dc3 on 41: ok no gain,0.242645,4,42
+1228.2,resyn3rs on 41: ok no gain,0.242645,4,42
+1270.8,eslim2 -D0 on 16: ok deeper,0.242645,4,43
+1271.1,dc3 on 42: ok no gain,0.242645,4,43
+1288.3,eslim2 -D1 -v on 4: ok shallower,0.242645,4,44
+1288.6,dc3 on 43: ok no gain,0.242645,4,44
+1341.7,ladder+100% on 32: ok deeper,0.242645,4,45
+1342.1,dc3 on 44: ok no gain,0.242645,4,45
+1342.3,resyn3rs on 44: ok no gain,0.242645,4,45
+1368.8,ladder+50% on 32: ok deeper,0.242645,4,46
+1369.2,dc3 on 45: ok no gain,0.242645,4,46
+1369.4,resyn3rs on 45: ok no gain,0.242645,4,46
+1402.4,eslim2 -D2 on 16: ok deeper,0.242645,4,47
+1402.7,dc3 on 46: ok no gain,0.242645,4,47
+1429.6,deepsyn on 16: ok deeper,0.242645,4,48
+1430.0,dc3 on 47: ok no gain,0.242645,4,48
+1430.2,resyn3rs on 47: ok no gain,0.242645,4,48
+1452.4,rrr2 -Y1 on 4: ok same depth,0.242645,4,49
+1452.7,dc3 on 48: ok no gain,0.242645,4,49
+1478.0,ladder+100% on 32: ok deeper,0.242645,4,50
+1478.3,dc3 on 49: ok no gain,0.242645,4,50
+1478.5,resyn3rs on 49: ok no gain,0.242645,4,50
+1529.8,ladder+100% on 17: ok deeper,0.242645,4,51
+1530.1,dc3 on 50: ok no gain,0.242645,4,51
+1530.3,resyn3rs on 50: ok no gain,0.242645,4,51
+1548.3,ladder+50% on 18: ok no gain,0.242645,4,51
+1551.0,rrr2 -Y1 on 4: ok same depth,0.242645,4,51
+1609.2,eslim2 -D0 on 16: ok deeper,0.242645,4,52
+1609.5,dc3 on 51: ok no gain,0.242645,4,52
+1609.7,resyn3rs on 51: ok no gain,0.242645,4,52
+1620.6,ladder free on 17: ok deeper,0.242645,4,53
+1620.9,dc3 on 52: ok no gain,0.242645,4,53
+1621.1,resyn3rs on 52: ok no gain,0.242645,4,53
+1639.3,rrr2 -Y1 on 4: ok same depth,0.242645,4,53
+1685.4,ladder free on 18: ok no gain,0.242645,4,53
+1713.0,ladder+50% on 18: ok no gain,0.242645,4,53
+1759.9,ladder+50% on 17: ok deeper,0.242645,4,54
+1760.3,dc3 on 53: ok no gain,0.242645,4,54
+1760.5,resyn3rs on 53: ok no gain,0.242645,4,54
+1773.2,deepsyn on 16: ok deeper,0.242645,4,55
+1773.6,dc3 on 54: ok no gain,0.242645,4,55
+1820.6,eslim2 -D2 on 16: ok deeper,0.242645,4,56
+1821.1,dc3 on 55: ok no gain,0.242645,4,56
+1847.0,ladder+100% on 17: ok deeper,0.242645,4,57
+1847.4,dc3 on 56: ok no gain,0.242645,4,57
+1847.5,resyn3rs on 56: ok no gain,0.242645,4,57
+1898.0,ladder+100% on 18: ok no gain,0.242645,4,57
+1923.4,ladder free on 18: ok no gain,0.242645,4,57
+1971.8,ladder+50% on 17: ok deeper,0.242645,4,58
+1972.1,dc3 on 57: ok no gain,0.242645,4,58
+1972.3,resyn3rs on 57: ok no gain,0.242645,4,58
+1981.5,eslim2 -D0 on 16: ok deeper,0.242645,4,59
+1981.8,dc3 on 58: ok no gain,0.242645,4,59
+1982.0,resyn3rs on 58: ok no gain,0.242645,4,59
+2042.1,eslim2 -D2 on 16: ok deeper,0.242645,4,60
+2042.5,dc3 on 59: ok no gain,0.242645,4,60
+2042.6,ladder free on 18: ok no gain,0.242645,4,60
+2102.8,deepsyn on 32: ok no gain,0.242645,4,60
+2119.1,ladder+100% on 18: ok no gain,0.242645,4,60
+2176.5,ladder+25% on 18: ok no gain,0.242645,4,60
+2190.1,ladder+100% on 18: ok no gain,0.242645,4,60
+2236.7,deepsyn on 32: ok no gain,0.242645,4,60
+2264.8,ladder+25% on 18: ok no gain,0.242645,4,60
+2294.8,eslim2 -D0 on 32: ok deeper,0.242645,4,61
+2295.1,dc3 on 60: ok no gain,0.242645,4,61
+2295.3,resyn3rs on 60: ok no gain,0.242645,4,61
+2324.9,eslim2 -D2 on 32: ok deeper,0.242645,4,62
+2325.3,dc3 on 61: ok no gain,0.242645,4,62
+2325.5,resyn3rs on 61: ok no gain,0.242645,4,62
+2355.5,deepsyn on 32: ok deeper,0.242645,4,63
+2355.9,dc3 on 62: ok shallower,0.242645,4,64
+2356.2,dc3 on 63: ok no gain,0.242645,4,64
+2400.4,ladder+25% on 18: ok no gain,0.242645,4,64
+2400.6,resyn3rs on 42: ok no gain,0.242645,4,64
+2414.3,eslim2 -D0 on 32: ok deeper,0.242645,4,65
+2414.7,dc3 on 64: ok no gain,0.242645,4,65
+2414.9,resyn3rs on 64: ok no gain,0.242645,4,65
+2460.7,eslim2 -D1 on 2: ok shallower,0.242798,5,66
+2461.1,dc3 on 65: ok no gain,0.242798,5,66
+2475.0,eslim2 -D2 on 32: ok deeper,0.242798,5,67
+2475.3,dc3 on 66: ok no gain,0.242798,5,67
+2475.5,resyn3rs on 66: ok no gain,0.242798,5,67
+2543.8,ladder+50% on 65: ok deeper,0.246612,5,68
+2544.1,dc3 on 67: ok no gain,0.246612,5,68
+2544.3,resyn3rs on 67: ok no gain,0.246612,5,68
+2557.5,ladder free on 65: ok deeper,0.260443,6,69
+2557.8,dc3 on 68: ok no gain,0.260443,6,69
+2558.0,resyn3rs on 68: ok no gain,0.260443,6,69
+2621.3,ladder+50% on 65: ok deeper,0.260584,6,70
+2621.7,dc3 on 69: ok no gain,0.260584,6,70
+2632.0,ladder free on 65: ok deeper,0.260584,6,71
+2632.4,dc3 on 70: ok no gain,0.260584,6,71
+2695.4,ladder+100% on 65: ok deeper,0.260584,6,72
+2695.8,dc3 on 71: ok no gain,0.260584,6,72
+2707.8,ladder free on 65: ok deeper,0.260584,6,73
+2708.2,dc3 on 72: ok no gain,0.260584,6,73
+2775.2,ladder+50% on 65: ok deeper,0.260584,6,74
+2775.6,dc3 on 73: ok no gain,0.260584,6,74
+2782.9,ladder+100% on 65: ok deeper,0.260584,6,75
+2783.3,dc3 on 74: ok no gain,0.260584,6,75
+2849.5,ladder free on 69: ok no gain,0.260584,6,75
+2860.2,ladder+100% on 65: ok deeper,0.260584,6,76
+2860.6,dc3 on 75: ok no gain,0.260584,6,76
+2922.6,ladder free on 69: ok no gain,0.260584,6,76
+2935.0,ladder+50% on 67: ok no gain,0.260584,6,76
+2998.7,ladder+50% on 69: ok no gain,0.260584,6,76
+3007.4,ladder free on 69: ok deeper,0.260584,6,77
+3007.8,dc3 on 76: ok no gain,0.260584,6,77
+3074.1,ladder free on 67: ok no gain,0.260584,6,77
+3083.3,ladder+50% on 67: ok no gain,0.260584,6,77
+3152.5,ladder+50% on 69: ok deeper,0.265394,6,78
+3152.9,dc3 on 77: ok no gain,0.265394,6,78
+3153.1,resyn3rs on 77: ok no gain,0.265394,6,78
+3157.4,ladder+50% on 67: ok no gain,0.265394,6,78
+3223.9,ladder+100% on 77: ok no gain,0.265394,6,78
+3233.3,ladder+100% on 69: ok no gain,0.265394,6,78
+3295.3,ladder+50% on 77: ok no gain,0.265394,6,78
+3306.4,ladder free on 67: ok no gain,0.265394,6,78
+3365.4,ladder free on 77: ok deeper,0.269039,7,79
+3365.8,dc3 on 78: ok no gain,0.269039,7,79
+3366.0,resyn3rs on 78: ok no gain,0.269039,7,79
+3379.0,ladder+50% on 77: ok no gain,0.269039,7,79
+3438.5,ladder+100% on 77: ok no gain,0.269039,7,79
+3450.5,ladder free on 67: ok no gain,0.269039,7,79
+3511.7,ladder+50% on 77: ok no gain,0.269039,7,79
+3526.5,ladder+100% on 77: ok no gain,0.269039,7,79
+3571.8,eslim2 -D1 -v on 78: ok no gain,0.269039,7,79
+3572.0,resyn3rs on 32: ok no gain,0.269039,7,79
+3572.1,resyn3rs on 69: ok no gain,0.269039,7,79
+3572.3,resyn3rs on 70: ok no gain,0.269039,7,79
+3572.4,resyn3rs on 71: ok no gain,0.269039,7,79
+3572.6,resyn3rs on 74: ok no gain,0.269039,7,79
+3572.8,resyn3rs on 65: ok no gain,0.269039,7,79
+3573.0,resyn3rs on 0: ok same depth,0.269039,7,80
+3573.1,dc3 on 79: ok same depth,0.269039,7,81
+3573.3,dc3 on 80: ok no gain,0.269039,7,81
+3573.5,resyn3rs on 1: ok same depth,0.269039,7,82
+3573.7,dc3 on 81: ok same depth,0.269039,7,83
+3573.8,dc3 on 82: ok no gain,0.269039,7,83
+3574.0,resyn3rs on 2: ok same depth,0.269039,7,84
+3574.2,dc3 on 83: ok no gain,0.269039,7,84
+3574.4,resyn3rs on 3: ok same depth,0.269039,7,85
+3574.6,dc3 on 84: ok no gain,0.269039,7,85
+3574.7,resyn3rs on 5: ok shallower,0.269039,7,86
+3574.9,dc3 on 85: ok no gain,0.269039,7,86
+3575.1,resyn3rs on 6: ok no gain,0.269039,7,86
+3575.2,resyn3rs on 8: ok no gain,0.269039,7,86
+3575.4,resyn3rs on 9: ok no gain,0.269039,7,86
+3575.6,resyn3rs on 10: ok no gain,0.269039,7,86
+3575.8,resyn3rs on 11: ok same depth,0.269039,7,87
+3575.9,dc3 on 86: ok no gain,0.269039,7,87
+3576.1,resyn3rs on 12: ok same depth,0.269039,7,88
+3576.2,dc3 on 87: ok no gain,0.269039,7,88
+3576.4,resyn3rs on 13: ok same depth,0.269039,7,89
+3576.6,dc3 on 88: ok no gain,0.269039,7,89
+3576.7,resyn3rs on 14: ok no gain,0.269039,7,89
+3576.9,resyn3rs on 15: ok same depth,0.269039,7,90
+3577.1,dc3 on 89: ok no gain,0.269039,7,90
+3577.3,resyn3rs on 89: ok no gain,0.269039,7,90
+3577.5,resyn3rs on 17: ok no gain,0.269039,7,90
+3577.6,resyn3rs on 31: ok no gain,0.269039,7,90
+3577.8,resyn3rs on 43: ok no gain,0.269039,7,90
+3578.0,resyn3rs on 46: ok no gain,0.269039,7,90
+3578.1,resyn3rs on 48: ok no gain,0.269039,7,90
+3578.3,resyn3rs on 54: ok no gain,0.269039,7,90
+3578.5,resyn3rs on 55: ok no gain,0.269039,7,90
+3578.7,resyn3rs on 59: ok no gain,0.269039,7,90
+3578.9,resyn3rs on 62: ok shallower,0.269039,7,91
+3579.0,dc3 on 90: ok no gain,0.269039,7,91
+3579.2,resyn3rs on 63: ok no gain,0.269039,7,91
+3579.4,resyn3rs on 72: ok no gain,0.269039,7,91
+3579.6,resyn3rs on 73: ok no gain,0.269039,7,91
+3579.8,resyn3rs on 75: ok no gain,0.269039,7,91
+3580.0,resyn3rs on 76: ok no gain,0.269039,7,91
+3580.2,resyn3rs on 79: ok same depth,0.269039,7,92
+3580.3,dc3 on 91: ok no gain,0.269039,7,92
+3580.5,resyn3rs on 80: ok no gain,0.269039,7,92
+3580.7,resyn3rs on 81: ok same depth,0.269039,7,93
+3580.9,dc3 on 92: ok no gain,0.269039,7,93
+3581.1,resyn3rs on 82: ok no gain,0.269039,7,93
+3581.3,resyn3rs on 83: ok no gain,0.269039,7,93
+3581.5,resyn3rs on 84: ok no gain,0.269039,7,93
+3581.7,resyn3rs on 85: ok no gain,0.269039,7,93
+3581.9,resyn3rs on 86: ok no gain,0.269039,7,93
+3582.1,resyn3rs on 87: ok no gain,0.269039,7,93
+3582.2,resyn3rs on 88: ok no gain,0.269039,7,93
+3582.4,resyn3rs on 90: ok no gain,0.269039,7,93
+3582.6,resyn3rs on 91: ok no gain,0.269039,7,93
+3582.8,resyn3rs on 92: ok no gain,0.269039,7,93
+3586.6,eslim2 -D1 -v on 77: ok no gain,0.269039,7,93
+3586.6,end,0.269039,7,93

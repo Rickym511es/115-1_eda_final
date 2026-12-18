@@ -1,0 +1,72 @@
+id,L,A,parent,action,born,path
+0,16,248,,input,0.1,area/truth_study/starts/ex281/ex281_L16_A248.aig
+1,18,199,,input,0.1,area/truth_study/starts/ex281/ex281_L18_A199.aig
+2,20,177,,input,0.1,area/truth_study/starts/ex281/ex281_L20_A177.aig
+3,28,130,,input,0.2,area/truth_study/starts/ex281/ex281_L28_A130.aig
+4,30,129,,input,0.2,area/truth_study/starts/ex281/ex281_L30_A129.aig
+5,31,131,,input,0.3,area/truth_study/starts/ex281/ex281_L31_A131.aig
+6,28,117,4,resyn3rs,0.5,area/data/final_r1/ex281/run/aig/n4_resyn3rs_1.aig
+7,16,195,0,resyn3rs,0.6,area/data/final_r1/ex281/run/aig/n0_resyn3rs_1.aig
+8,20,150,2,resyn3rs,1.1,area/data/final_r1/ex281/run/aig/n2_resyn3rs_1.aig
+9,18,162,1,resyn3rs,1.6,area/data/final_r1/ex281/run/aig/n1_resyn3rs_1.aig
+10,18,160,9,resyn3rs,2.3,area/data/final_r1/ex281/run/aig/n9_resyn3rs_1.aig
+11,16,190,7,eslim2 -D1,61.0,area/data/final_r1/ex281/run/aig/n7_eslim2_-D1_1.aig
+12,28,117,4,eslim2 -D1 -v,62.7,area/data/final_r1/ex281/run/aig/n4_eslim2_-D1_-v_1.aig
+13,28,117,5,eslim2 -D1 -v,121.4,area/data/final_r1/ex281/run/aig/n5_eslim2_-D1_-v_1.aig
+14,28,117,4,eslim2 -D1,182.1,area/data/final_r1/ex281/run/aig/n4_eslim2_-D1_1.aig
+15,28,117,3,dc3,193.4,area/data/final_r1/ex281/run/aig/n3_dc3_1.aig
+16,28,117,4,eslim2 -D1 -v,242.5,area/data/final_r1/ex281/run/aig/n4_eslim2_-D1_-v_2.aig
+17,28,117,5,eslim2 -D1 -v,270.9,area/data/final_r1/ex281/run/aig/n5_eslim2_-D1_-v_2.aig
+18,28,117,4,eslim2 -D1 -v,353.8,area/data/final_r1/ex281/run/aig/n4_eslim2_-D1_-v_3.aig
+19,29,117,4,rrr2 -Y1,388.9,area/data/final_r1/ex281/run/aig/n4_rrr2_-Y1_1.aig
+20,28,117,4,eslim2 -D1,454.5,area/data/final_r1/ex281/run/aig/n4_eslim2_-D1_2.aig
+21,28,117,4,eslim2 -D1,552.1,area/data/final_r1/ex281/run/aig/n4_eslim2_-D1_3.aig
+22,26,119,8,ladder free,644.2,area/data/final_r1/ex281/run/aig/n8_ladder_free_1.aig
+23,28,117,10,ladder free,649.2,area/data/final_r1/ex281/run/aig/n10_ladder_free_1.aig
+24,28,118,22,eslim2 -D0,712.4,area/data/final_r1/ex281/run/aig/n22_eslim2_-D0_1.aig
+25,29,117,5,rrr2 -Y1,786.8,area/data/final_r1/ex281/run/aig/n5_rrr2_-Y1_1.aig
+26,26,119,8,ladder free,841.4,area/data/final_r1/ex281/run/aig/n8_ladder_free_2.aig
+27,26,119,8,ladder free,920.9,area/data/final_r1/ex281/run/aig/n8_ladder_free_3.aig
+28,28,117,5,eslim2 -D1 -v,1052.3,area/data/final_r1/ex281/run/aig/n5_eslim2_-D1_-v_3.aig
+29,28,117,5,eslim2 -D1,1123.0,area/data/final_r1/ex281/run/aig/n5_eslim2_-D1_1.aig
+30,28,117,10,ladder free,1196.0,area/data/final_r1/ex281/run/aig/n10_ladder_free_2.aig
+31,28,118,22,eslim2 -D0,1223.1,area/data/final_r1/ex281/run/aig/n22_eslim2_-D0_3.aig
+32,28,117,5,eslim2 -D1,1346.1,area/data/final_r1/ex281/run/aig/n5_eslim2_-D1_2.aig
+33,28,117,10,ladder free,1419.6,area/data/final_r1/ex281/run/aig/n10_ladder_free_3.aig
+34,28,117,5,eslim2 -D1,1514.0,area/data/final_r1/ex281/run/aig/n5_eslim2_-D1_3.aig
+35,28,118,22,ladder free,1708.7,area/data/final_r1/ex281/run/aig/n22_ladder_free_1.aig
+36,26,119,8,ladder+50%,1987.7,area/data/final_r1/ex281/run/aig/n8_ladderp50pc_1.aig
+37,28,117,8,ladder+50%,2062.8,area/data/final_r1/ex281/run/aig/n8_ladderp50pc_2.aig
+38,26,119,8,ladder+100%,2088.0,area/data/final_r1/ex281/run/aig/n8_ladderp100pc_1.aig
+39,26,119,8,ladder+50%,2136.4,area/data/final_r1/ex281/run/aig/n8_ladderp50pc_3.aig
+40,28,117,3,eslim2 -D1 -v,2157.5,area/data/final_r1/ex281/run/aig/n3_eslim2_-D1_-v_1.aig
+41,26,119,8,ladder+100%,2275.8,area/data/final_r1/ex281/run/aig/n8_ladderp100pc_2.aig
+42,28,117,3,eslim2 -D1,2288.0,area/data/final_r1/ex281/run/aig/n3_eslim2_-D1_1.aig
+43,28,117,3,eslim2 -D1 -v,2345.9,area/data/final_r1/ex281/run/aig/n3_eslim2_-D1_-v_2.aig
+44,26,119,8,ladder+100%,2363.5,area/data/final_r1/ex281/run/aig/n8_ladderp100pc_3.aig
+45,28,117,3,eslim2 -D1,2416.2,area/data/final_r1/ex281/run/aig/n3_eslim2_-D1_2.aig
+46,28,117,3,eslim2 -D1 -v,2432.6,area/data/final_r1/ex281/run/aig/n3_eslim2_-D1_-v_3.aig
+47,28,117,3,eslim2 -D1,2486.8,area/data/final_r1/ex281/run/aig/n3_eslim2_-D1_3.aig
+48,18,159,10,ladder+50%,2561.0,area/data/final_r1/ex281/run/aig/n10_ladderp50pc_1.aig
+49,28,117,48,ladder free,2624.1,area/data/final_r1/ex281/run/aig/n48_ladder_free_1.aig
+50,18,157,48,ladder+50%,2626.3,area/data/final_r1/ex281/run/aig/n48_ladderp50pc_1.aig
+51,26,119,50,ladder free,2691.6,area/data/final_r1/ex281/run/aig/n50_ladder_free_1.aig
+52,26,119,50,ladder+50%,2700.9,area/data/final_r1/ex281/run/aig/n50_ladderp50pc_1.aig
+53,28,117,50,ladder free,2765.5,area/data/final_r1/ex281/run/aig/n50_ladder_free_2.aig
+54,28,117,50,ladder free,2837.4,area/data/final_r1/ex281/run/aig/n50_ladder_free_3.aig
+55,26,119,50,ladder+100%,2903.7,area/data/final_r1/ex281/run/aig/n50_ladderp100pc_1.aig
+56,28,117,50,ladder+100%,2971.3,area/data/final_r1/ex281/run/aig/n50_ladderp100pc_2.aig
+57,28,117,3,rrr2 -Y1,2985.6,area/data/final_r1/ex281/run/aig/n3_rrr2_-Y1_1.aig
+58,28,117,50,ladder+100%,3035.7,area/data/final_r1/ex281/run/aig/n50_ladderp100pc_3.aig
+59,16,201,0,dc3,3542.3,area/data/final_r1/ex281/run/aig/n0_dc3_1.aig
+60,16,195,59,resyn3rs,3542.6,area/data/final_r1/ex281/run/aig/n59_resyn3rs_1.aig
+61,18,163,1,dc3,3543.1,area/data/final_r1/ex281/run/aig/n1_dc3_1.aig
+62,18,158,61,resyn3rs,3543.3,area/data/final_r1/ex281/run/aig/n61_resyn3rs_1.aig
+63,18,154,62,resyn3rs,3543.5,area/data/final_r1/ex281/run/aig/n62_resyn3rs_1.aig
+64,20,148,2,dc3,3544.0,area/data/final_r1/ex281/run/aig/n2_dc3_1.aig
+65,20,146,64,resyn3rs,3544.2,area/data/final_r1/ex281/run/aig/n64_resyn3rs_1.aig
+66,29,117,4,dc3,3544.6,area/data/final_r1/ex281/run/aig/n4_dc3_1.aig
+67,29,117,5,dc3,3545.3,area/data/final_r1/ex281/run/aig/n5_dc3_1.aig
+68,18,160,9,dc3,3549.3,area/data/final_r1/ex281/run/aig/n9_dc3_1.aig
+69,18,154,62,dc3,3550.6,area/data/final_r1/ex281/run/aig/n62_dc3_1.aig
+70,16,195,59,dc3,3551.9,area/data/final_r1/ex281/run/aig/n59_dc3_1.aig
