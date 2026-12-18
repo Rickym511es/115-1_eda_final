@@ -43,7 +43,7 @@ Run inside WSL from the repository root:
 The final version is the kNN line above (version 2b, keeping shallower results); --workers 2
 and --deadline 3600 are the defaults, --pool defaults to area/pool. The 15 tests use
 area/starts/<bench> (build_starts.py: the structural multi-depth starts and the teammates' input
-AIG curve, v2b's inputs, without dominated points).
+AIG curve, v2b's inputs, the smallest AIG of every depth).
 """
 import argparse
 import csv
