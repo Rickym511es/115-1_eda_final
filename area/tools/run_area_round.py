@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""One area round with the structure screen wired in (2026-12-13), on the 15 test circuits.
+"""Prepare verified truth-table starts and run one Area round without loading Delay.
 
-Area only. The roots are exactly those of tools/run_flow.py (its structural_starts, live screen):
-the teammates' inputs plus every verified AIG of the structural_roots/v1 snapshot and of the live
-screen (structure_screen.candidates, compile_job) that no input dominates. online.py then runs
-with run_flow.py's arguments (version 2b: kNN, k=5, --memory, --overhead 0, --root-quota 0.4,
---root-smallest, 2 workers, seed 1) until every legal tuple has been tried or --deadline seconds
-have passed. run_flow.py imports the Delay module at the top; this round never loads it.
+External AIGs are optional for the 15 supported tests. The area stage still uses ABC.
 
-  prepare  screen one circuit; write <out>/<bench>/screen*, round1/inputs (links) and inputs.csv
+  prepare  prepare one circuit; write <out>/<bench>/screen*, round1/inputs and inputs.csv
   area     run online.py on those inputs into <out>/<bench>/round1/area; write round1/area.json
 
 Run inside WSL from the repository root:
@@ -37,35 +32,33 @@ ONLINE = ["--scheduler", "knn", "--k", "5", "--memory", "--overhead", "0", "--ro
           "--root-smallest"]
 
 
-def prepare(bench, out, methods=run_flow.structure_screen.screen_solver.DEFAULT_METHODS, seconds=60.0):
+def prepare(bench, out, *, cached=False):
+    out = out.resolve()
     case = out / bench
     case.mkdir(parents=True)
     truth = ROOT / "benchmarks/truth" / f"{bench}.truth"
     original = sorted(Path(lib.roots_dir(bench)).glob("*.aig"))
-    if not original:
-        raise RuntimeError(f"{bench}: no input AIGs in {lib.roots_dir(bench)}")
     t0 = time.time()
     with tempfile.TemporaryDirectory() as scratch:   # ABC writes its history to the cwd
         previous = Path.cwd()
         os.chdir(scratch)
         try:
-            roots = run_flow.structural_starts(bench, truth, case, original, True, methods, seconds)
+            roots = run_flow.structural_starts(bench, truth, case, original, not cached,
+                                               cec=bool(original) or Path(lib.ABC).is_file())
         finally:
             os.chdir(previous)
-    inputs = case / "round1/inputs"
-    inputs.mkdir(parents=True)
-    for index, path in enumerate(roots):
-        (inputs / f"root{index:04d}.aig").symlink_to(path)
-    run_flow.write_rows(case / "round1/inputs.csv", ("root", "source"),
-                        ((f"root{i:04d}.aig", p) for i, p in enumerate(roots)))
+    run_flow.write_inputs(case / "round1", roots)
     info = {"bench": bench, "originals": len(original), "roots": len(roots),
             "screen_added": len(roots) - len(original), "prepare_seconds": round(time.time() - t0, 1),
-            "screen_methods": sorted(methods)}
+            "generator": "truth_study", "screen": "cached" if cached else "live"}
     (case / "prepare.json").write_text(json.dumps(info, indent=2) + "\n")
     print(json.dumps(info), flush=True)
 
 
 def area(bench, out, deadline, workers):
+    marker = out / bench / "prepare.json"
+    if not marker.is_file() or json.loads(marker.read_text()).get("generator") != "truth_study":
+        raise ValueError(f"{bench}: prepare truth_study inputs in a new output directory first")
     folder = out / bench / "round1"
     cmd = [sys.executable, str(V2 / "online.py"), "--bench", bench,
            "--input-dir", str(folder / "inputs"), "--out", str(folder / "area"), *ONLINE,
@@ -85,15 +78,12 @@ def main():
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--deadline", type=int, default=3600)
     ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--screen-methods", type=run_flow.structure_screen.screen_solver.parse_methods,
-                    default=run_flow.structure_screen.screen_solver.DEFAULT_METHODS, metavar="LIST",
-                    help="screen v3 methods (prepare; default shannon,davio,legacy_sub): none for the original "
-                         "screen, all, or a comma list")
-    ap.add_argument("--screen-seconds", type=float, default=60.0)
+    ap.add_argument("--screen", choices=("live", "cached"), default="live",
+                    help="prepare from the models or recheck the bundled truth_study AIGs")
     args = ap.parse_args()
     out = args.out.resolve()
     if args.stage == "prepare":
-        prepare(args.bench, out, args.screen_methods, args.screen_seconds)
+        prepare(args.bench, out, cached=args.screen == "cached")
     else:
         area(args.bench, out, args.deadline, args.workers)
 

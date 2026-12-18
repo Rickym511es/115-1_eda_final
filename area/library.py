@@ -30,7 +30,8 @@ def split_rows():
     """bench -> row of pool/split.csv (set: train / validation / test; stage: the order
     in which training circuits are used), docs/strategy_check.pdf Sec. 5."""
     import csv
-    return {r["bench"]: r for r in csv.DictReader(open(os.path.join(POOL, "split.csv")))}
+    with open(os.path.join(POOL, "split.csv"), newline="") as stream:
+        return {r["bench"]: r for r in csv.DictReader(stream)}
 
 
 def split():

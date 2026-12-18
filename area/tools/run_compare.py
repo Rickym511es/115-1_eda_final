@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scheduler comparison on the 15 test circuits (2026-12-18), for the presentation.
 
-Every arm starts from the same inputs: the teammates' AIGs plus the structure screen, made once
+Every arm starts from the same inputs: the truth_study AIGs plus optional external inputs, made once
 per circuit by run_area_round.prepare. Every run is one area round of --deadline seconds with
 --workers workers. Only the choice of the next (AIG, action, seed) differs:
 
@@ -17,7 +17,7 @@ of the seeded actions; dc3 and resyn3rs have none). The runs are interleaved, re
 replicate, circuit by circuit, with the arms in a shuffled order, so every arm sees about the
 same machine load.
 
-  prepare  the inputs of every circuit into <out>/<bench>/round1 (screen + teammates' inputs)
+  prepare  the inputs of every circuit into <out>/<bench>/round1 (15-case models + optional external inputs)
   run      every (replicate, circuit, arm) not finished yet, --slots at a time; restartable
            (a folder without run.json is deleted and run again)
   status   finished, running and left
@@ -51,13 +51,22 @@ ARMS = {
 }
 
 
+def guard_inputs(args):
+    for b in args.bench:
+        marker = args.out / b / "prepare.json"
+        if marker.exists() and json.loads(marker.read_text()).get("generator") != "truth_study":
+            sys.exit(f"{b}: old structure screen inputs, choose a new --out")
+
+
 def prepare(args):
     """run_area_round.py prepare per circuit, --slots circuits at a time."""
+    guard_inputs(args)
     running = []
     todo = [b for b in args.bench if not (args.out / b / "prepare.json").exists()]
     for b in args.bench:
         if (args.out / b).exists() and b in todo:
             shutil.rmtree(args.out / b)          # an interrupted prepare
+    failed = []
     while todo or running:
         while todo and len(running) < args.slots:
             b = todo.pop(0)
@@ -71,7 +80,11 @@ def prepare(args):
             if p.poll() is not None:
                 log.close()
                 running.remove(item)
+                if p.returncode:
+                    failed.append(b)
                 print(f"{time.strftime('%H:%M:%S')} prepared {b} (exit {p.returncode})", flush=True)
+    if failed:
+        sys.exit(f"prepare failed for {failed}, see the prepare logs")
 
 
 def jobs(args):
@@ -89,6 +102,7 @@ def folder(args, r, b, a):
 
 
 def run(args):
+    guard_inputs(args)
     todo = []
     for r, b, a in jobs(args):
         d = folder(args, r, b, a)
@@ -144,7 +158,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stage", choices=["prepare", "run", "status"])
     ap.add_argument("--out", type=Path, default=AREA / "data/compare")
-    ap.add_argument("--bench", nargs="+", default=TEST)
+    ap.add_argument("--bench", nargs="+", choices=TEST, default=TEST)
     ap.add_argument("--arms", nargs="+", default=list(ARMS), choices=list(ARMS))
     ap.add_argument("--replicates", type=int, default=3)
     ap.add_argument("--deadline", type=int, default=3600)

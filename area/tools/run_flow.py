@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run initial synthesis, structure screening and alternating Area/Delay on the project circuits."""
+"""Run initial synthesis, case-specific initialization and alternating Area/Delay on the project circuits."""
 import argparse
 import csv
 from hashlib import sha256
@@ -19,7 +19,6 @@ sys.path[:0] = [str(V2), str(ROOT / "delay/delay_ver1")]
 import delay_budget
 import library as lib
 import structure_screen
-from structural_inputs import verified_roots
 
 
 def read_rows(path):
@@ -124,35 +123,37 @@ def generate(bench, case):
     return sorted((case / "initial" / category / bench / "pareto").glob("*.aig"))
 
 
-def structural_starts(bench, truth, case, original, live,
-                      methods=structure_screen.screen_solver.DEFAULT_METHODS, seconds=60.0):
-    """Original inputs plus the verified screen AIGs that no original input dominates. `methods`
-    are the screen v3 methods (default shannon, davio and legacy_sub); an empty set gives the original screen."""
-    baseline = [measure(truth, p) for p in original]
-    extra = verified_roots(V2 / "structural_roots/v1", bench, truth)
-    if live:
-        screen = case / "screen"
-        log = []
-        for kind, config, gates, depth, blif in structure_screen.candidates(bench):
-            result = structure_screen.compile_job(bench, kind, config, blif, str(screen))
-            log.append((kind, config, gates, depth, *result))
-        if methods:
-            v3, info = structure_screen.extended_candidates(bench, methods, seconds)
-            for index, (kind, config, gates, depth, blif) in enumerate(v3):
-                result = structure_screen.compile_job(bench, kind, str(index), blif, str(screen))
-                log.append((kind, config, gates, depth, *result))
-            (case / "screen_v3.json").write_text(json.dumps(info, indent=2) + "\n")
-        write_rows(case / "screen.csv", ("kind", "config", "gates", "depth", "L", "A", "cec",
-                   "dc3_L", "dc3_A", "dc3_cec", "seconds"), log)
-        extra += sorted((screen / bench).glob("*.aig"))
+def structural_starts(bench, truth, case, original, live=True, *, cec=True):
+    """Keep external inputs and add distinct case-specific starts they do not dominate."""
     roots = list(original)
-    digests = {lib.aig_hash(p) for p in original}
-    for path in map(Path, extra):
-        digest = lib.aig_hash(path)
-        if digest not in digests and not dominated(measure(truth, path), baseline):
-            roots.append(path)
-            digests.add(digest)
+    if bench in structure_screen.BENCHES:
+        rows = structure_screen.generate(bench, truth, case / "screen", cached=not live, cec=cec)
+        structure_screen.write_report(case / "screen.csv", rows)
+        baseline = [measure(truth, p) for p in original]
+        digests = {lib.aig_hash(p) for p in original}
+        for row in rows:
+            path = Path(row["aig"])
+            digest = lib.aig_hash(path)
+            if digest not in digests and not dominated((row["L"], row["A"]), baseline):
+                roots.append(path)
+                digests.add(digest)
+    if not roots:
+        raise RuntimeError(f"{bench}: no original inputs or supported truth-table model")
     return roots
+
+
+def write_inputs(folder, roots):
+    inputs = folder / "inputs"
+    inputs.mkdir(parents=True)
+    for index, path in enumerate(roots):
+        dest = inputs / f"root{index:04d}.aig"
+        try:
+            dest.symlink_to(path.resolve())
+        except OSError:
+            # Windows without the symbolic-link privilege.
+            shutil.copyfile(path, dest)
+    write_rows(folder / "inputs.csv", ("root", "source"),
+               ((f"root{i:04d}.aig", p) for i, p in enumerate(roots)))
 
 
 def run_case(bench, output, args):
@@ -167,18 +168,11 @@ def run_case(bench, output, args):
         original = list(dict.fromkeys(initial + [p for _, _, p in early]))
     else:
         original = sorted(Path(lib.roots_dir(bench)).glob("*.aig"))
-    if not original:
-        raise RuntimeError(f"{bench}: missing initial handoff")
-    roots = structural_starts(bench, truth, case, original, args.screen == "live",
-                              args.screen_methods, args.screen_seconds)
+    roots = structural_starts(bench, truth, case, original, args.screen == "live")
     for number in range(1, args.rounds + 1):
         folder = case / f"round{number}"
+        write_inputs(folder, roots)
         inputs = folder / "inputs"
-        inputs.mkdir(parents=True)
-        for index, path in enumerate(roots):
-            (inputs / f"root{index:04d}.aig").symlink_to(path)
-        write_rows(folder / "inputs.csv", ("root", "source"), (
-            (f"root{i:04d}.aig", p) for i, p in enumerate(roots)))
         area = folder / "area"
         subprocess.run([sys.executable, str(V2 / "online.py"), "--bench", bench,
                         "--input-dir", str(inputs), "--out", str(area), "--scheduler", "knn",
@@ -209,14 +203,8 @@ def main():
     parser.add_argument("--bench", nargs="+", choices=sorted(lib.split()), default=lib.bench_set("test"))
     parser.add_argument("--out", required=True, type=Path, help="new run directory")
     parser.add_argument("--from-truth", action="store_true", help="regenerate initial synthesis and first delay")
-    parser.add_argument("--screen", choices=("live", "cached"), default="live")
-    parser.add_argument("--screen-methods", type=structure_screen.screen_solver.parse_methods,
-                        default=structure_screen.screen_solver.DEFAULT_METHODS, metavar="LIST",
-                        help="screen v3 methods for the live screen (default shannon,davio,legacy_sub): none "
-                             "for the original screen, all, or a comma list of "
-                             + ",".join(structure_screen.screen_solver.METHODS))
-    parser.add_argument("--screen-seconds", type=float, default=60.0,
-                        help="screen v3 time limit per circuit (default 60)")
+    parser.add_argument("--screen", choices=("live", "cached"), default="live",
+                        help="build truth_study starts or recheck the bundled 15-case AIGs")
     parser.add_argument("--rounds", type=int, default=2)
     parser.add_argument("--area-seconds", type=int, default=1800)
     parser.add_argument("--workers", type=int, default=2)
@@ -234,7 +222,7 @@ def main():
         parser.error(f"choose a new output directory: {output}")
     output.mkdir(parents=True)
     (output / "handoff").mkdir()
-    settings = {**vars(args), "screen_methods": sorted(args.screen_methods), "out": str(output), "abc": lib.ABC,
+    settings = {**vars(args), "generator": "truth_study", "out": str(output), "abc": lib.ABC,
                 "abc_sha256": sha256(Path(lib.ABC).read_bytes()).hexdigest()}
     (output / "run.json").write_text(json.dumps(settings, indent=2) + "\n")
     # ABC writes history to its cwd.
