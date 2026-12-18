@@ -1,4 +1,4 @@
-"""Produce per-depth AIGs strictly from the truth-study seed of each benchmark."""
+"""Produce per-depth AIGs strictly from the truth-study seeds of each benchmark."""
 import argparse
 import csv
 from hashlib import sha256
@@ -15,12 +15,23 @@ from truth_study.rewrite import (
 )
 
 
-def seed(bench, lines):
-    """Use the minimum-AND seed, breaking ties by depth then filename."""
+# Benchmarks searched from several seeds. ex200: the table seed (4134/18) is the only one that
+# reaches depth 16-24, the arithmetic seed (1353/104) the only one below 1956 ANDs, and neither
+# search reaches the depths of the other. Every other benchmark uses its minimum-AND seed.
+SEEDS = {"ex200": ("model", "arith")}
+
+
+def seeds(bench, lines):
+    """The seeds of a benchmark: the minimum-AND one (ties by depth, then filename) unless listed."""
     files = sorted(CACHE.glob(f"{bench}_*.aig"))
     if not files:
         raise FileNotFoundError(f"missing truth-study seed for {bench}")
-    return min(files, key=lambda path: verify(path.read_bytes(), lines))
+    if bench in SEEDS:
+        chosen = [CACHE / f"{bench}_{name}.aig" for name in SEEDS[bench]]
+        for path in chosen:
+            verify(path.read_bytes(), lines)
+        return chosen
+    return [min(files, key=lambda path: verify(path.read_bytes(), lines))]
 
 
 def trials(root):
@@ -85,7 +96,7 @@ def explore(root):
 def front_levels(best):
     front = []
     minimum = float("inf")
-    for level, (area, _, _) in sorted(best.items()):
+    for level, (area, *_) in sorted(best.items()):
         if area < minimum:
             minimum = area
             front.append(level)
@@ -110,20 +121,24 @@ def choose(best, target=6):
 
 def build(bench, out):
     lines = (TABLES / f"{bench}.truth").read_bytes().split()
-    parent = seed(bench, lines)
-    data = parent.read_bytes()
-    best = explore(decode(data))
+    parents = seeds(bench, lines)
+    best = {}
+    for parent in parents:                  # per depth the smallest; ties keep the earlier seed
+        for l, (area, recipe, raw) in explore(decode(parent.read_bytes())).items():
+            if l not in best or area < best[l][0]:
+                best[l] = area, recipe, raw, parent
     front = front_levels(best)
     chosen = choose(best)
     if len(chosen) < 6:
         raise ValueError(f"{bench}: fewer than six verified depth choices available")
-    print(bench, parent.name, "L:A", " ".join(
+    print(bench, " ".join(p.name for p in parents), "L:A", " ".join(
         f"{l}:{best[l][0]}" + ("*" if l in front else "") for l in chosen), flush=True)
     rows = []
     folder = out / bench
     folder.mkdir()
     for l in chosen:
-        area, recipe, raw = best[l]
+        area, recipe, raw, parent = best[l]
+        data = parent.read_bytes()
         path = folder / f"{bench}_L{l}_A{area}.aig"
         path.write_bytes(raw)
         if verify(path.read_bytes(), lines) != (area, l):

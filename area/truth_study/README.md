@@ -2,14 +2,14 @@
 
 [逐題實驗紀錄](EXPERIMENTS.md) · [生成入口](initial.py) · [結構公式](models.py) · [AIG 建圖與驗證](logic.py) · [量測結果](metrics.csv)
 
-這一步從 [15 份真值表](../../benchmarks/truth/) 建立 **21 個初始 AIG**，也稱為母圖。15 題共用讀表、建圖、輸出與驗證程序，各題的布林結構來自逐題分析。程式依題號選擇已推導的公式，沒有對未知電路做通用結構推斷。
+這一步從 [15 份真值表](../../benchmarks/truth/) 建立 **22 個初始 AIG**，也稱為母圖。15 題共用讀表、建圖、輸出與驗證程序，各題的布林結構來自逐題分析。程式依題號選擇已推導的公式，沒有對未知電路做通用結構推斷。
 
 ## 直接從零生成
 
 從 repo 根目錄執行，使用 Python 3.10 以上的標準函式庫。只需 `area/truth_study/` 下的 Python 原始碼與 `benchmarks/truth/` 中對應的輸入。可在沒有任何既有 AIG、ABC 或 training pool 的目錄重建。為了避免混入舊檔，`--out` 請指定尚未建立的目錄。
 
 ```sh
-# 全部 15 題，生成 21 個結構 AIG 與 initial.csv
+# 全部 15 題，生成 22 個結構 AIG 與 initial.csv
 python3 area/truth_study/initial.py --out area/data/initial_from_truth
 
 # 只重建指定題目
@@ -28,7 +28,8 @@ python3 area/truth_study/initial.py --bench ex252 ex281 ex293 --out area/data/in
 
 | 題號 | 建構函式 | 生成的結構 |
 |---|---|---|
-| ex200、ex212、ex226 | `ex200`、`ex212`、`ex226` | 指數函數的常數區、浮點平方、正弦奇對稱與修正表 |
+| ex200 | `ex200`、`ex200_arith` | 指數函數，有常數區加窄查表、定點乘法求 2^t 兩版 |
+| ex212、ex226 | `ex212`、`ex226` | 浮點平方、正弦奇對稱與修正表 |
 | ex246、ex252 | `ex246`、`ex252` | 浮點乘法、四路內積與量化 |
 | ex262、ex273 | `ex262`、`ex273` | 二補數乘法、合併交叉項的平方 |
 | ex275～ex278 | `sqrt_delta`、`sqrt_threshold` | 每題各有差值遞推與平行門檻兩版 |
@@ -44,7 +45,7 @@ python3 area/truth_study/initial.py --bench ex252 ex281 ex293 --out area/data/in
 # 選用。重現 ex281、ex282、ex293 的推導檢查
 python3 area/truth_study/derive.py
 
-# 重建第一階段 21 個母圖與實驗量測
+# 重建第一階段 22 個母圖與實驗量測
 python3 area/truth_study/run.py
 
 # 從母圖衍生多深度起點，重新讀檔驗證
@@ -54,13 +55,15 @@ python3 area/truth_study/check_starts.py area/data/rebuilt_starts
 
 ## 多深度起點
 
-**流程串接不直接讀這裡，而是讀 [area/starts/](../starts/)。** 那是本目錄的多深度起點與組員的 input AIG curve（`out/<size>/<bench>/pareto/`）合併後、每個深度保留面積最小點的起點線，由 [build_starts.py](../build_starts.py) 產生，規則見 [Area README](../README.md#第一輪起點starts)。本目錄的 [manifest.csv](starts/manifest.csv) 記錄 15 題、92 個檔案，是 `area/starts/` 的來源之一；每個 `aig` 路徑都相對於 `starts/`。請勿使用舊 AIG 產生器，也不要另加 `aig/` 母圖或之前的執行結果。
+**流程串接不直接讀這裡，而是讀 [area/starts/](../starts/)。** 那是本目錄的多深度起點與組員的 input AIG curve（`out/<size>/<bench>/pareto/`）合併後、每個深度保留面積最小點的起點線，由 [build_starts.py](../build_starts.py) 產生，規則見 [Area README](../README.md#第一輪起點starts)。本目錄的 [manifest.csv](starts/manifest.csv) 記錄 15 題、102 個檔案，是 `area/starts/` 的來源之一；每個 `aig` 路徑都相對於 `starts/`。請勿使用舊 AIG 產生器，也不要另加 `aig/` 母圖或之前的執行結果。
 
-每個數字組合為 **L/A**，即最長 AND 層數和可達的 AND 數。粗體是本次搜尋的 61 個 Pareto 點。另 31 個檔案保留不同深度，供下游搜尋使用。不同深度並不保證有額外的面積收益，例如 ex200 和 ex226 的最淺版本也是目前找到面積最小的版本。
+每個數字組合為 **L/A**，即最長 AND 層數和可達的 AND 數。粗體是本次搜尋的 76 個 Pareto 點。另 26 個檔案保留不同深度，供下游搜尋使用。不同深度並不保證有額外的面積收益，例如 ex226 的最淺版本也是目前找到面積最小的版本。
+
+ex200 的 16 個檔案來自兩張母圖：16/3993 來自查表版，其餘 15 個來自算術版（見[實驗紀錄](EXPERIMENTS.md#ex200)）。算術版把 L47 以上的面積壓到查表版的一半以下，但到不了 L46 以內。
 
 | 題號 | 檔案數 | 各版本 L/A |
 |---|---:|---|
-| [ex200](starts/ex200/) | 6 | **16/3993**、17/3994、18/3998、19/4101、22/4103、24/4105 |
+| [ex200](starts/ex200/) | 16 | **16/3993**、**47/1928**、**49/1906**、**56/1639**、**57/1628**、**58/1600**、**59/1582**、**61/1525**、**62/1524**、**63/1495**、**65/1462**、**73/1416**、**74/1385**、**97/1333**、**99/1286**、**101/1285** |
 | [ex212](starts/ex212/) | 6 | **10/288**、12/294、15/300、**16/279**、17/280、18/292 |
 | [ex226](starts/ex226/) | 6 | **20/29059**、21/29165、22/29761、23/30457、24/31460、26/31464 |
 | [ex246](starts/ex246/) | 7 | **21/333**、**22/318**、**23/294**、**24/286**、**25/282**、**26/265**、**27/258** |
@@ -78,10 +81,10 @@ python3 area/truth_study/check_starts.py area/data/rebuilt_starts
 
 ### 15 題使用同一套流程
 
-1. [depths.py](depths.py) 只從 `truth_study/aig/<bench>_*.aig` 讀取此研究的母圖。逐一檢查全部輸入，選 AND 數最少的一張，平手時選較淺者，再按檔名排序。每題交接檔共用同一個母圖雜湊。
+1. [depths.py](depths.py) 只從 `truth_study/aig/<bench>_*.aig` 讀取此研究的母圖。逐一檢查全部輸入，選 AND 數最少的一張，平手時選較淺者，再按檔名排序。唯一的例外是 ex200：查表版展開後落在 L16–24，算術版展開後落在 L47 以上，所以兩張都展開，同深度取 AND 數較少者（平手留查表版）。manifest 的 `seed` 與 `seed_sha256` 欄記錄每個檔案來自哪張母圖。
 2. [rewrite.py](rewrite.py) 直接讀入母圖的二進位 AIG。所有題目共用同一份參數清單。做等價節點合併、AND 與 XOR 樹平衡、共用因子提取、多工器重組、關鍵路徑的前瞻計算和局部 Shannon 切割。重寫階段不依題號選擇演算法，也不靠插入空閘增加深度。
 3. 按實際可達電路計算 A 和 L，同深度只保留 A 最小者。對第一輪的非支配候選繼續做合併、因式分解及平衡。最終保留所有非支配深度。若不足 6 種，優先補入相對於同深度限制下最佳面積增幅小的其他深度。母圖本身若勝出也可以直接出現在交接目錄。
-4. [check_starts.py](check_starts.py) 重新讀取每個檔案，檢查母圖和交接檔 SHA-256、可達 AND 數、深度、Pareto 標記與完整真值表。92 個版本共比對 2,731,520 組輸入，差異為 0。本次未另跑 ABC CEC。
+4. [check_starts.py](check_starts.py) 重新讀取每個檔案，檢查母圖和交接檔 SHA-256、可達 AND 數、深度、Pareto 標記與完整真值表。102 個版本共比對 3,386,880 組輸入，差異為 0。本次未另跑 ABC CEC。
 
 ```sh
 # 直接驗證交接目錄
