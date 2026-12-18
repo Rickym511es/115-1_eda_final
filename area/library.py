@@ -30,7 +30,8 @@ def split_rows():
     """bench -> row of pool/split.csv (set: train / validation / test; stage: the order
     in which training circuits are used), docs/strategy_check.pdf Sec. 5."""
     import csv
-    return {r["bench"]: r for r in csv.DictReader(open(os.path.join(POOL, "split.csv")))}
+    with open(os.path.join(POOL, "split.csv"), newline="") as stream:
+        return {r["bench"]: r for r in csv.DictReader(stream)}
 
 
 def split():
@@ -45,8 +46,8 @@ def bench_set(name, stages=("subset1",)):
 
 
 def roots_dir(bench):
-    """Starting AIGs: the teammates' files for the 15 test circuits, the pipeline's for the 85."""
-    test = os.path.join(REPO, "area/data/github_in", bench)
+    """Use bundled multi-depth starts for test cases, local training inputs otherwise."""
+    test = os.path.join(REPO, "area/truth_study/starts", bench)
     return test if split().get(bench) == "test" else os.path.join(PIPE, "roots", bench)
 
 

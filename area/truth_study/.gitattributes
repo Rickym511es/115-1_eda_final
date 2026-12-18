@@ -1,0 +1,3 @@
+aig/*.aig binary
+starts/*/*.aig binary
+starts/manifest.csv text eol=lf
