@@ -54,7 +54,7 @@ python3 area/truth_study/check_starts.py area/data/rebuilt_starts
 
 ## 多深度起點
 
-**流程串接只讀 [starts/](starts/) 下該題的所有 AIG。請勿使用舊 AIG 產生器，也不要另加 `aig/` 母圖或之前的執行結果。** 此目錄的 [manifest.csv](starts/manifest.csv) 記錄 15 題、92 個檔案。每個 `aig` 路徑都相對於 `starts/`。完整交接規則見 [Area README](../README.md)。
+**流程串接不直接讀這裡，而是讀 [area/starts/](../starts/)。** 那是本目錄的多深度起點與組員的 input AIG curve（`out/<size>/<bench>/pareto/`）合併、去除被支配點後的起點線，由 [build_starts.py](../build_starts.py) 產生，規則見 [Area README](../README.md#第一輪起點starts)。本目錄的 [manifest.csv](starts/manifest.csv) 記錄 15 題、92 個檔案，是 `area/starts/` 的來源之一；每個 `aig` 路徑都相對於 `starts/`。請勿使用舊 AIG 產生器，也不要另加 `aig/` 母圖或之前的執行結果。
 
 每個數字組合為 **L/A**，即最長 AND 層數和可達的 AND 數。粗體是本次搜尋的 61 個 Pareto 點。另 31 個檔案保留不同深度，供下游搜尋使用。不同深度並不保證有額外的面積收益，例如 ex200 和 ex226 的最淺版本也是目前找到面積最小的版本。
 
