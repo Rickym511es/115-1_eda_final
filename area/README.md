@@ -35,11 +35,13 @@ python3 area/truth_study/check_starts.py
 
 ## 只跑 Area 一輪
 
-以下示範直接執行 Area，使用 v2b：kNN 排程（`k=5`）、以本輪實際收益修正預測（`--memory`）、不加固定成本（`--overhead 0`）、40% 的 worker 時間保留給最淺層面積最小的起點（`--root-quota 0.4 --root-smallest`）。預設 2 個 worker、一輪 3600 秒；沒有可做的動作時（都試過，或放不進剩餘時間）提早結束。
+以下示範直接執行 Area，使用 v2b：kNN 排程（`k=5`）、以本輪實際收益修正預測（`--memory`）、不加固定成本（`--overhead 0`）、40% 的 worker 時間保留給最淺層面積最小的起點（`--root-quota 0.4 --root-smallest`），並保留比起點更淺的結果（`--keep-shallower`）。預設 2 個 worker、一輪 3600 秒；沒有可做的動作時（都試過，或放不進剩餘時間）提早結束。
+
+`--keep-shallower` 是正式設定的一部分，請勿省略。多深度起點由 Python 重寫產生、未經 ABC 整理，`&dc3`、`&resyn3rs` 這類動作常同時減少深度與 AND 數（92 個起點上 184 次中有 118 次）。加了這個參數，這些更淺的結果通過等價檢查後會進入 archive 並繼續壓縮；沒加的話只記在 `shallower.csv`，本輪不會再處理。
 
 ```sh
 python3 area/online.py --bench ex276 --input-dir area/truth_study/starts/ex276 --out runs/ex276_area \
-  --scheduler knn --k 5 --memory --overhead 0 --root-quota 0.4 --root-smallest
+  --scheduler knn --k 5 --memory --overhead 0 --root-quota 0.4 --root-smallest --keep-shallower
 ```
 
 預設讀取 `area/pool/`，如需明確指定可加 `--pool area/pool`。每題每輪請使用新的輸出目錄，程式成功結束後再讀取結果。工作路徑請避免空白，以符合目前 ABC 的指令格式。
@@ -47,7 +49,7 @@ python3 area/online.py --bench ex276 --input-dir area/truth_study/starts/ex276 -
 | 輸出檔 | 如何使用 |
 |---|---|
 | `front.csv` | 本輪前緣，欄位 `L,A,path` 分別為 AND 層數、AND 數與 AIG 絕對路徑。路徑可能指向原輸入，交接前請保留該資料夾 |
-| `shallower.csv` | 有更淺的結果時才會產生。若下游也需要這些電路，請合併讀取相同的三個欄位 |
+| `shallower.csv` | 只在未加 `--keep-shallower` 且有更淺的結果時產生；正式設定下更淺的結果已在 `front.csv` 中。若出現此檔且下游也需要這些電路，請合併讀取相同的三個欄位 |
 | `nodes.csv`、`progress.csv`、`actions.csv` | 供追蹤搜尋歷程。沒有執行動作時可能沒有 `actions.csv` |
 
 ## 從原始真值表重建起點

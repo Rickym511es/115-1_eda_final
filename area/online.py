@@ -4,7 +4,9 @@
 One root per benchmark (docs/strategy_check.pdf, item 5): every input AIG of the benchmark is a
 start; L0 and A0 come from the shallowest input. Workers choose a (start, action, seed) tuple,
 run it, check the result against the truth table, and book its gain in Q (Eq. 1) against the
-live front at completion. Shallower results are logged and not archived (the strategy's rule).
+live front at completion. Results shallower than their start are archived with --keep-shallower,
+which the final version uses (the multi-depth starts are not ABC-normalized, so cheap press
+actions often cut depth and ANDs together); without it they are only logged in shallower.csv.
 
 Schedulers
   random      uniform over eligible tuples
@@ -29,16 +31,17 @@ Version 3 (area_strategy.pdf, Sec. 7), the deep-end lane:
                      orchestrate -l then &eslim2 -D 0), each from
                      the smallest AIG at that moment. The lane pauses after --lane-pause steps in
                      a row without a smaller AIG and resumes when another worker finds one. Its
-                     results enter the archive under the usual rules (CEC, no shallower results);
+                     results enter the archive under the usual rules (CEC, --keep-shallower);
                      its seconds are booked apart, so neither the memory nor the root quota sees
                      them.
   --lane-max-ands N  the lane runs only if the smallest input AIG has at most N ANDs (0: always)
 
 Run inside WSL from the repository root:
   python3 area/online.py --bench ex276 --scheduler knn --k 5 --memory --overhead 0 \\
-      --root-quota 0.4 --root-smallest --out runs/ex276_area
-The final version is the kNN line above (version 2b); --workers 2 and --deadline 3600 are the
-defaults, --pool defaults to area/pool. The 15 tests use area/truth_study/starts/<bench>.
+      --root-quota 0.4 --root-smallest --keep-shallower --out runs/ex276_area
+The final version is the kNN line above (version 2b, keeping shallower results); --workers 2
+and --deadline 3600 are the defaults, --pool defaults to area/pool. The 15 tests use
+area/truth_study/starts/<bench>.
 """
 import argparse
 import csv
@@ -514,7 +517,8 @@ def main():
     ap.add_argument("--k", type=int, default=10, help="neighbours of the knn scheduler")
     ap.add_argument("--actions", nargs="+", default=list(lib.LIBRARY))
     ap.add_argument("--keep-shallower", action="store_true",
-                    help="archive results shallower than their start (item 1)")
+                    help="archive results shallower than their start (item 1); "
+                         "part of the final version")
     ap.add_argument("--overhead", type=float, default=lib.OVERHEAD,
                     help="seconds added to each pooled outcome in the rate estimate "
                          "(S5: 2; version 2: 0)")
