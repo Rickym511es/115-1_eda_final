@@ -7,7 +7,9 @@ two AIGs of every step side by side with the critical path marked.
   python3 src/demo_methods.py --case ex265 --out demo/methods_ex265
 
 The steps copy what the modules do (gen_initial, delay, area) with fixed seeds and
-iteration limits instead of time limits, so every run gives the same numbers.
+iteration limits instead of time limits, so every run with the same ABC gives the same
+numbers. The seeds are chosen for the project's ABC (ff1075f9); another ABC build can
+give other numbers.
 Output: <out>/sNN.aig (the AIG after every step) and <out>/index.html (open in a browser;
 right / left arrow = next / previous slide). Running it again overwrites <out>.
 """
@@ -62,11 +64,11 @@ STEPS = [
      "&get; &rrr2; &put",
      ["area 模組的主要工具：用 SAT 找出多餘的連線，再用其他節點替代（resubstitution）",
       "預設不允許層數增加，所以 delay 不變、面積變小"]),
-    ("ladder", "壓 area", "允許層數暫時變深（&rrr2 -M 15）", "rrr",
-     "&get; &rrr2 -M 15 -Y 1 -R 1; &put",
-     ["-M 15：搜尋過程中允許層數暫時增加 15%，-Y 1：反覆執行直到沒有改善",
-      "可以跳出「層數不能變」造成的局部最佳",
-      "area 模組的 ladder 就是這個想法：多給一點層數的空間，換更小的面積"]),
+    ("ladder", "壓 area", "允許層數增加，換更小的面積（&rrr2 -M 15）", "rrr",
+     "&get; &rrr2 -M 15 -Y 1 -R 2; &put",
+     ["-M 15：允許層數最多增加 15%；-Y 1：反覆執行直到沒有改善",
+      "可以跳出「層數不能變」造成的局部最佳：多花一點 delay，面積可以再小很多",
+      "area 模組的 ladder 就是這個想法；不同的取捨各成一個 Pareto 點，所以要交一整條曲線"]),
 ]
 
 
