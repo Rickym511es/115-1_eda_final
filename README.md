@@ -20,9 +20,8 @@ area/                    壓 area 的模組（說明在 area/README.md）
 delay/                   壓 delay 的模組（說明在 delay/delay_ver3/DELAY_MODULE.md）
 benchmarks/truth/        比賽的 100 個 truth table
 results/pareto_tables/   比賽公布的 Pareto 表，最後一欄是 VBS
-out/                     gen_initial.py 跑 15 題測試集的結果，也是 starts/ 的來源之一
+out/                     gen_initial.py 跑 15 題測試集的 Pareto 點（out/<size>/<題>/pareto/），是 starts/ 的來源之一
 submission/              最終結果（AIG、交件 zip、Pareto 圖）
-demo/                    事先產生好的 demo 網頁
 ```
 
 ## 環境與套件（Package / Environment）
@@ -71,11 +70,16 @@ python3 src/pipeline.py --cases ex275 --rounds 2 --area-budget 300
 
 ### 1. 第一輪的起點
 
-`out/` 和 `area/starts/` 都已經在 git 裡，直接跑第 2 步就可以。要重新產生的話：
+`area/starts/` 已經附上，直接跑第 2 步就可以。檢查 starts 的指令（只讀不寫）：
 
 ```bash
-python3 src/gen_initial.py               # 15 題測試集，寫到 out/
-python3 area/build_starts.py check       # 檢查 area/starts/（只讀不寫）
+python3 area/build_starts.py check
+```
+
+`out/` 只附上各題的 `pareto/`，`build_starts.py` 會讀這些檔案。要重新跑 `gen_initial.py` 的話，請寫到另一個資料夾，不然會覆蓋掉附上的 `pareto/`：
+
+```bash
+python3 src/gen_initial.py --out out_new
 ```
 
 `area/starts/<題>/` 是兩個來源合併的結果：`out/<size>/<題>/pareto/`，以及 `area/truth_study/starts/`。每個深度只留 AND 數最小的電路。重新產生 starts 的步驟見 `area/README.md`。
