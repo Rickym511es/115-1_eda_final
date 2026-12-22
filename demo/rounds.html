@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pareto curve per round</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #dcdcd8;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
+  --s-kept: #257de0; --s-area: #f47230; --s-delay: #00b894;
+  --prev: #b4b4b4; --vbs: #555555; --accent-bg: #e8f0fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #333333;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --s-kept: #338ced; --s-area: #e76624; --s-delay: #00a888;
+    --prev: #5a5a5a; --vbs: #bbbbbb; --accent-bg: #1d2a3b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { min-height: 100vh; background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.5 "Segoe UI", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; padding: 20px 28px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); margin: 0 0 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.row .lab { color: var(--text-secondary); width: 64px; font-size: 13px; }
+button { font: inherit; font-size: 14px; border: 1px solid var(--border); background: var(--surface-1);
+  color: var(--text-primary); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+button.stage { padding: 6px 16px; font-size: 16px; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; margin-top: 8px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+#chart { width: 100%; height: auto; display: block; }
+.what { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.desc { color: var(--text-secondary); font-size: 14px; margin-bottom: 12px; }
+.big { font-size: 34px; font-weight: 700; line-height: 1.1; }
+.delta { font-size: 16px; font-weight: 600; margin-left: 6px; }
+.k { color: var(--text-secondary); font-size: 13px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+td, th { padding: 3px 6px; text-align: right; border-bottom: 1px solid var(--grid); }
+td:first-child, th:first-child { text-align: left; }
+tr.cur td { background: var(--accent-bg); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.counts div { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+#tip { position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1);
+  font-size: 13px; padding: 4px 8px; border-radius: 5px; display: none; white-space: nowrap; }
+.note { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+details { margin-top: 10px; font-size: 14px; }
+.keys { font-size: 12px; color: var(--text-secondary); }
+@media (max-width: 900px) { .main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <h1 id="title"></h1>
+  <p class="sub">每一輪合併之後的 Pareto 點。橫軸是層數（delay），縱軸是 AND 數（area，log scale），越往左下越好。
+    <span class="keys">鍵盤：← → 換輪，↑ ↓ 換題目</span></p>
+  <div class="row"><span class="lab">題目</span><span id="cases" class="row" style="margin:0"></span></div>
+  <div class="row"><span class="lab">階段</span><span id="stages" class="row" style="margin:0"></span></div>
+  <div class="main">
+    <div class="card">
+      <svg id="chart" viewBox="0 0 760 470" role="img" aria-label="Pareto curve"></svg>
+      <div class="legend">
+        <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--vbs)" stroke-width="2" stroke-dasharray="5 4"/></svg>VBS（各隊最佳）</span>
+        <span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--prev)" stroke-width="2"/></svg>上一階段</span>
+        <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--s-kept)"/></svg>保留下來的點</span>
+        <span><svg width="12" height="12"><rect x="1.5" y="1.5" width="9" height="9" fill="var(--s-area)"/></svg>這一輪 area 新產生</span>
+        <span><svg width="12" height="12"><path d="M6 1 L11 11 L1 11 Z" fill="var(--s-delay)"/></svg>這一輪 delay 新產生</span>
+      </div>
+      <div id="clip" class="note"></div>
+      <details><summary>表格</summary><div id="table"></div></details>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="what" id="what"></div>
+        <div class="desc" id="desc"></div>
+        <div class="k">這一題的分數</div>
+        <div><span class="big" id="score"></span><span class="delta" id="delta"></span></div>
+        <div class="counts" id="counts" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <table id="hist"></table>
+      </div>
+    </div>
+  </div>
+  <div id="tip"></div>
+</div>
+<script>
+const D = {"cases":["ex200","ex212","ex226","ex246","ex252","ex262","ex273","ex275","ex276","ex277","ex278","ex281","ex282","ex293","ex297"],"data":{"ex200":{"vbs":[[13,7617],[14,3388],[15,3338],[16,3245],[17,3212],[18,3183],[19,3168],[21,3128],[22,3044],[23,2677],[24,2587],[25,2547],[26,2534],[27,1700],[28,1517],[29,1424],[30,1354],[31,1292],[32,1278],[33,1269],[34,1258],[35,1246],[36,1239],[37,1237],[38,1217],[39,1185],[41,1136],[43,1130],[44,1121],[45,1112],[46,1107],[47,1099],[48,1096],[49,1094],[50,1093],[51,1092],[52,1088],[53,1082],[54,1080],[55,1079],[56,1077],[57,1075],[58,1073],[59,1072],[60,1070],[61,1065],[62,1063],[63,1062],[64,1061],[65,1059],[66,1058],[67,1057],[68,1056],[70,1055]],"rounds":[{"ran":true,"points":[[14,5537,"start"],[15,4312,"start"],[16,3993,"start"],[17,3868,"start"],[19,3791,"start"],[21,3674,"start"],[47,1928,"start"],[49,1906,"start"],[56,1639,"start"],[57,1628,"start"],[58,1600,"start"],[59,1582,"start"],[61,1525,"start"],[62,1524,"start"],[63,1495,"start"],[65,1462,"start"],[73,1416,"start"],[74,1385,"start"],[97,1333,"start"],[99,1286,"start"],[101,1285,"start"]],"score":55.6},{"ran":true,"points":[[14,4902,"area"],[15,4312,"kept"],[16,3993,"kept"],[17,3868,"kept"],[19,3791,"kept"],[20,3634,"area"],[42,1208,"area"],[45,1178,"area"],[46,1154,"area"],[47,1152,"area"],[49,1142,"area"],[51,1128,"area"],[67,1112,"area"],[71,1091,"area"],[74,1076,"area"]],"score":73.6},{"ran":true,"points":[[14,3333,"area"],[33,1486,"area"],[34,1404,"area"],[35,1316,"area"],[36,1243,"area"],[38,1232,"area"],[39,1221,"area"],[40,1047,"area"],[41,1031,"area"],[43,1021,"area"],[46,1014,"area"],[48,1000,"area"],[59,992,"area"]],"score":88.7},{"ran":true,"points":[[14,3330,"area"],[33,1307,"area"],[34,1200,"area"],[36,1166,"area"],[38,1139,"area"],[39,1118,"area"],[40,1047,"kept"],[41,1009,"area"],[42,1008,"area"],[43,1007,"area"],[44,1005,"area"],[45,1004,"area"],[48,982,"area"],[51,980,"area"]],"score":89.4}]},"ex212":{"vbs":[[8,263],[9,248],[10,234],[11,200],[12,191],[13,183],[15,178],[16,170],[17,161],[19,154],[20,151],[32,147],[34,144],[36,140],[37,138],[38,137]],"rounds":[{"ran":true,"points":[[8,365,"start"],[9,330,"start"],[10,288,"start"],[15,271,"start"],[16,268,"start"]],"score":61.8},{"ran":true,"points":[[8,244,"area"],[10,232,"area"],[11,219,"area"],[12,215,"area"],[13,202,"area"],[15,197,"area"],[17,188,"area"],[24,185,"area"]],"score":85.6},{"ran":true,"points":[[8,244,"kept"],[9,236,"area"],[10,205,"area"],[11,201,"area"],[12,198,"area"],[13,189,"area"],[17,187,"area"],[24,184,"area"]],"score":87.8},{"ran":false,"points":[[8,244,"kept"],[9,236,"kept"],[10,205,"kept"],[11,201,"kept"],[12,198,"kept"],[13,189,"kept"],[17,187,"kept"],[24,184,"kept"]],"score":87.8}]},"ex226":{"vbs":[[16,61762],[17,33818],[18,32537],[19,32055],[20,31652],[21,31484],[25,31417],[26,31268],[28,31254],[29,31234],[30,31225],[31,31178],[154,11309],[156,11030],[157,10219],[160,10209],[164,9950],[166,9374],[167,9109],[173,9053],[174,8972],[176,8764],[180,8536],[182,8469],[183,8080],[185,8062],[188,8012],[192,7861],[198,7639],[201,7630],[204,7567],[208,7557],[209,7441],[211,7319],[216,7256],[223,7229],[234,7211],[236,7167],[245,7158],[252,7132],[254,7068],[255,7060],[258,7008],[260,7004],[268,6985],[274,6977],[280,6943],[282,6934],[283,6927],[284,6913],[290,6899],[292,6874],[300,6869],[302,6825],[304,6803],[306,6797],[313,6791],[314,6782],[315,6780],[328,6763],[342,6728],[347,6719],[351,6685],[356,6682],[370,6671],[372,6666],[431,6661]],"rounds":[{"ran":true,"points":[[16,49425,"start"],[17,49150,"start"],[19,39930,"start"],[20,29059,"start"]],"score":37.8},{"ran":true,"points":[[16,48904,"area"],[19,26875,"area"]],"score":39.9},{"ran":true,"points":[[16,48815,"area"],[19,26501,"area"]],"score":40.2},{"ran":false,"points":[[16,48815,"kept"],[19,26501,"kept"]],"score":40.2}]},"ex246":{"vbs":[[11,218],[12,176],[13,156],[14,153],[15,147],[17,144],[18,142],[19,141],[20,138],[26,137],[30,136]],"rounds":[{"ran":true,"points":[[12,795,"start"],[13,770,"start"],[14,747,"start"],[21,333,"start"],[22,318,"start"],[23,294,"start"],[24,286,"start"],[25,282,"start"],[26,265,"start"],[27,258,"start"]],"score":23.5},{"ran":true,"points":[[12,210,"area"],[15,192,"area"],[17,175,"area"],[18,153,"area"],[19,147,"area"]],"score":77.5},{"ran":true,"points":[[11,214,"area"],[12,209,"area"],[13,164,"area"],[15,151,"area"],[16,149,"area"],[17,146,"area"]],"score":94.5},{"ran":true,"points":[[11,214,"kept"],[12,169,"area"],[13,160,"area"],[14,159,"area"],[15,150,"area"],[16,147,"area"],[17,145,"area"]],"score":96.9}]},"ex252":{"vbs":[[14,703],[15,307],[16,299],[17,156],[18,145],[19,137],[20,136],[21,128],[22,126],[23,124],[24,123],[25,121],[29,120]],"rounds":[{"ran":true,"points":[[15,2344,"start"],[16,2275,"start"],[20,188,"start"],[21,158,"start"]],"score":44.8},{"ran":true,"points":[[14,858,"area"],[15,477,"area"],[18,138,"area"],[20,126,"area"],[22,125,"area"],[26,124,"area"]],"score":86.7},{"ran":true,"points":[[14,462,"area"],[17,147,"area"],[18,138,"kept"],[20,126,"kept"],[22,125,"kept"],[24,124,"area"],[29,123,"area"]],"score":93.9},{"ran":true,"points":[[14,461,"area"],[15,456,"area"],[16,169,"area"],[17,147,"kept"],[18,138,"kept"],[20,126,"kept"],[22,125,"kept"],[24,124,"kept"],[29,123,"kept"]],"score":96.8}]},"ex262":{"vbs":[[13,1779],[14,1545],[15,956],[16,229],[17,226],[18,221],[19,216],[20,214],[23,212],[24,211],[25,209],[29,206],[34,202],[35,201],[37,200]],"rounds":[{"ran":true,"points":[[13,2916,"start"],[14,2883,"start"],[15,2042,"start"],[16,1814,"start"],[17,1711,"start"],[18,1607,"start"],[19,279,"start"],[20,253,"start"],[21,244,"start"],[25,223,"start"]],"score":65.7},{"ran":true,"points":[[13,2263,"area"],[15,1697,"area"],[16,1601,"area"],[17,1529,"area"],[18,1420,"area"],[19,255,"area"],[20,240,"area"],[21,217,"area"],[23,214,"area"],[26,213,"area"],[30,211,"area"]],"score":72.8},{"ran":true,"points":[[13,2018,"area"],[14,1746,"area"],[15,1524,"area"],[16,238,"area"],[19,219,"area"],[20,218,"area"],[21,215,"area"],[23,214,"kept"],[24,212,"area"],[30,211,"kept"]],"score":92.9},{"ran":true,"points":[[13,1873,"area"],[14,1722,"area"],[15,248,"area"],[16,238,"kept"],[17,225,"area"],[19,219,"kept"],[20,217,"area"],[21,215,"kept"],[23,214,"kept"],[24,212,"kept"],[29,211,"area"]],"score":96.7}]},"ex273":{"vbs":[[15,26652],[16,12423],[17,6220],[18,4547],[19,813],[20,750],[21,718],[22,701],[23,686],[24,681],[25,671],[26,670],[27,669],[29,662],[31,645],[32,636],[37,621],[39,618],[40,617],[46,614],[58,607],[59,592],[61,590]],"rounds":[{"ran":true,"points":[[16,21546,"start"],[17,21501,"start"],[18,12829,"start"],[19,11521,"start"],[20,10887,"start"],[21,10752,"start"],[22,10670,"start"],[23,10439,"start"],[25,877,"start"],[28,788,"start"],[30,778,"start"],[32,741,"start"],[37,718,"start"],[48,669,"start"]],"score":54.1},{"ran":true,"points":[[16,20757,"area"],[18,11615,"area"],[19,10974,"area"],[20,10526,"area"],[21,10471,"area"],[22,10329,"area"],[23,690,"area"],[27,682,"area"],[28,680,"area"],[43,649,"area"],[44,648,"area"],[45,647,"area"],[48,646,"area"]],"score":68.1},{"ran":true,"points":[[16,20548,"area"],[17,10920,"area"],[18,10524,"area"],[19,10365,"area"],[20,819,"area"],[21,745,"area"],[22,731,"area"],[23,690,"kept"],[27,682,"kept"],[28,680,"kept"],[29,678,"area"],[30,675,"area"],[42,650,"area"],[43,649,"kept"],[44,648,"kept"],[45,647,"kept"],[47,646,"area"]],"score":81.1},{"ran":true,"points":[[16,20407,"area"],[17,10672,"area"],[18,10356,"area"],[19,10331,"area"],[20,817,"area"],[21,740,"area"],[22,731,"kept"],[23,690,"kept"],[27,681,"area"],[28,680,"kept"],[29,673,"area"],[42,649,"area"],[44,646,"area"]],"score":81.3}]},"ex275":{"vbs":[[6,33],[7,32]],"rounds":[{"ran":true,"points":[[7,43,"start"],[8,42,"start"]],"score":37.0},{"ran":true,"points":[[6,33,"area"],[7,32,"area"]],"score":100.0},{"ran":true,"points":[[6,33,"kept"],[7,32,"kept"]],"score":100.0},{"ran":false,"points":[[6,33,"kept"],[7,32,"kept"]],"score":100.0}]},"ex276":{"vbs":[[8,69],[9,67],[10,64],[11,61],[12,60],[13,59],[14,58],[17,57],[19,56]],"rounds":[{"ran":true,"points":[[9,120,"start"],[10,107,"start"],[11,105,"start"],[12,100,"start"],[16,96,"start"],[22,93,"start"],[29,83,"start"]],"score":51.8},{"ran":true,"points":[[9,69,"area"],[10,66,"area"],[11,64,"area"],[20,58,"area"]],"score":82.1},{"ran":true,"points":[[9,67,"area"],[10,66,"kept"],[11,64,"kept"],[15,63,"area"],[18,58,"area"],[21,57,"area"]],"score":83.6},{"ran":false,"points":[[9,67,"kept"],[10,66,"kept"],[11,64,"kept"],[15,63,"kept"],[18,58,"kept"],[21,57,"kept"]],"score":83.6}]},"ex277":{"vbs":[[10,148],[11,145],[12,123],[13,121],[14,115],[18,109],[19,108],[20,107],[21,103],[22,102],[23,101],[24,100],[25,99],[26,98],[27,97],[28,96],[29,95],[31,94],[34,93]],"rounds":[{"ran":true,"points":[[10,299,"start"],[11,279,"start"],[12,250,"start"],[13,241,"start"],[14,229,"start"],[22,227,"start"],[25,197,"start"],[29,187,"start"],[34,171,"start"],[37,168,"start"],[39,157,"start"],[42,132,"start"]],"score":48.2},{"ran":true,"points":[[10,196,"area"],[14,161,"area"],[16,154,"area"],[19,140,"area"],[23,134,"area"],[24,130,"area"],[31,121,"area"]],"score":72.9},{"ran":true,"points":[[10,196,"kept"],[11,176,"area"],[12,165,"area"],[13,156,"area"],[15,148,"area"],[18,144,"area"],[19,140,"kept"],[22,131,"area"],[23,130,"area"],[27,127,"area"],[30,119,"area"]],"score":76.0},{"ran":true,"points":[[10,175,"area"],[11,173,"area"],[12,155,"area"],[13,151,"area"],[14,149,"area"],[15,147,"area"],[18,144,"kept"],[19,140,"kept"],[20,129,"area"],[21,127,"area"],[24,108,"area"],[28,106,"area"]],"score":83.8}]},"ex278":{"vbs":[[12,437],[13,359],[14,284],[15,279],[16,256],[17,240],[18,226],[19,223],[20,208],[22,199],[23,198],[24,195],[25,192],[26,190],[27,188],[28,187],[29,183],[30,181],[32,179],[35,177],[37,175],[38,173],[39,171],[40,170],[41,169],[43,166],[45,163]],"rounds":[{"ran":true,"points":[[12,685,"start"],[13,605,"start"],[14,531,"start"],[15,515,"start"],[17,476,"start"],[28,342,"start"],[34,276,"start"],[46,251,"start"],[49,246,"start"],[52,228,"start"],[57,192,"start"]],"score":52.1},{"ran":true,"points":[[12,448,"area"],[25,235,"area"],[28,210,"area"],[31,208,"area"],[32,207,"area"],[33,204,"area"],[38,195,"area"],[53,188,"area"]],"score":72.7},{"ran":true,"points":[[12,441,"area"],[13,439,"area"],[14,437,"area"],[21,294,"area"],[22,261,"area"],[24,251,"area"],[25,229,"area"],[26,212,"area"],[27,209,"area"],[28,208,"area"],[30,203,"area"],[31,202,"area"],[32,201,"area"],[36,194,"area"],[39,190,"area"],[49,189,"area"],[53,188,"kept"]],"score":78.4},{"ran":true,"points":[[12,441,"kept"],[13,439,"kept"],[14,437,"kept"],[15,413,"area"],[18,403,"area"],[21,277,"area"],[22,248,"area"],[23,243,"area"],[24,227,"area"],[25,222,"area"],[26,211,"area"],[27,209,"kept"],[28,207,"area"],[30,202,"area"],[31,199,"area"],[35,197,"area"],[36,194,"kept"],[39,190,"kept"],[49,189,"kept"],[53,188,"kept"]],"score":80.2}]},"ex281":{"vbs":[[12,205],[13,189],[14,164],[15,157],[16,146],[18,137],[19,135],[20,134],[22,127],[24,124],[26,119],[28,118]],"rounds":[{"ran":true,"points":[[13,2221,"start"],[14,2083,"start"],[15,2005,"start"],[16,248,"start"],[18,199,"start"],[20,177,"start"],[28,130,"start"],[30,129,"start"]],"score":49.0},{"ran":true,"points":[[13,801,"area"],[16,190,"area"],[17,189,"area"],[20,148,"area"],[26,119,"area"],[28,117,"area"]],"score":61.6},{"ran":true,"points":[[13,720,"area"],[14,201,"area"],[16,169,"area"],[20,147,"area"],[22,146,"area"],[24,125,"area"],[26,119,"kept"],[28,117,"kept"]],"score":75.6},{"ran":true,"points":[[13,676,"area"],[14,201,"kept"],[15,193,"area"],[16,169,"kept"],[20,147,"kept"],[22,146,"kept"],[24,125,"kept"],[26,119,"kept"],[28,117,"kept"]],"score":75.9}]},"ex282":{"vbs":[[12,298],[13,229],[14,190],[15,175],[16,163],[18,156],[20,155],[21,152],[22,149],[24,138],[26,129],[30,126]],"rounds":[{"ran":true,"points":[[15,2881,"start"],[16,2823,"start"],[17,1754,"start"],[18,282,"start"],[20,214,"start"],[22,196,"start"],[26,178,"start"],[30,139,"start"],[32,138,"start"]],"score":43.1},{"ran":true,"points":[[15,877,"area"],[18,194,"area"],[20,170,"area"],[21,168,"area"],[22,155,"area"],[26,129,"area"],[30,126,"area"]],"score":56.9},{"ran":true,"points":[[14,234,"area"],[15,204,"area"],[17,181,"area"],[20,168,"area"],[21,162,"area"],[22,154,"area"],[24,148,"area"],[26,129,"kept"],[30,126,"kept"]],"score":75.4},{"ran":true,"points":[[14,230,"area"],[15,204,"kept"],[16,198,"area"],[17,175,"area"],[20,166,"area"],[21,159,"area"],[22,154,"kept"],[24,146,"area"],[26,129,"kept"],[30,126,"kept"]],"score":76.3}]},"ex293":{"vbs":[[13,7070],[14,6849]],"rounds":[{"ran":true,"points":[[13,757,"start"],[14,656,"start"]],"score":100.0},{"ran":true,"points":[[13,694,"area"],[14,638,"area"],[15,636,"area"]],"score":100.0},{"ran":true,"points":[[12,867,"area"],[13,683,"area"],[14,637,"area"],[15,635,"area"]],"score":100.0},{"ran":false,"points":[[12,867,"kept"],[13,683,"kept"],[14,637,"kept"],[15,635,"kept"]],"score":100.0}]},"ex297":{"vbs":[[15,37858],[16,30583],[17,27083],[18,27073],[22,27072],[36,6275],[37,6238],[38,5542],[39,5103],[40,5037],[41,5012],[42,4955],[46,4929],[48,4906],[49,4895],[51,4885],[52,4876],[53,4875],[61,4870],[67,4840],[71,4828],[73,4797],[74,4795],[75,4793],[77,4790],[79,4788],[80,4787],[154,4784],[164,4774],[167,4772],[168,4771],[170,4769],[175,4766],[189,4757]],"rounds":[{"ran":true,"points":[[16,40401,"start"],[18,34148,"start"],[19,33554,"start"],[20,33060,"start"],[21,32696,"start"],[22,32204,"start"],[23,32180,"start"],[33,6560,"start"],[34,6436,"start"],[38,6282,"start"],[39,6246,"start"]],"score":76.3},{"ran":true,"points":[[16,39817,"area"],[18,34148,"kept"],[19,33554,"kept"],[20,33060,"kept"],[21,32696,"kept"],[22,31900,"area"],[23,31844,"area"],[29,6053,"area"],[30,5993,"area"],[31,5941,"area"],[32,5864,"area"]],"score":80.6},{"ran":true,"points":[[16,39638,"area"],[17,32343,"area"],[22,31900,"kept"],[23,31665,"area"],[29,6038,"area"],[30,5975,"area"],[31,5928,"area"],[32,5840,"area"]],"score":81.4},{"ran":false,"points":[[16,39638,"kept"],[17,32343,"kept"],[22,31900,"kept"],[23,31665,"kept"],[29,6038,"kept"],[30,5975,"kept"],[31,5928,"kept"],[32,5840,"kept"]],"score":81.4}]}},"averages":[53.4,75.4,83.3,84.7],"delay_rounds":[false,false,true,true],"labels":["Start","Round 1","Round 2","Round 3"],"title":"Pareto curve per round (v8, 15 benchmarks)"};
+const COL = { kept: "var(--s-kept)", start: "var(--s-kept)", area: "var(--s-area)", delay: "var(--s-delay)" };
+const NAME = { kept: "保留", start: "起點", area: "area 新產生", delay: "delay 新產生" };
+let ci = 0, si = D.labels.length - 1;
+
+function describe(k) {
+  if (k === 0) return ["起點", "gen_initial 的 Pareto 點和逐題推導的結構起點合併，每個深度留面積最小的電路。"];
+  const d = D.delay_rounds && D.delay_rounds[k];
+  return [D.labels[k], d ? "先用 delay 模組壓層數，再交給 area 模組壓面積，最後驗證（CEC）並合併，只留 Pareto 點。"
+                         : "把上一階段的點交給 area 模組壓面積，最後驗證（CEC）並合併，只留 Pareto 點。"];
+}
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function stepPath(pts, x, y, xmax) {
+  if (!pts.length) return "";
+  let d = `M${x(pts[0][0])},${y(pts[0][1])}`;
+  for (let i = 1; i < pts.length; i++) d += ` H${x(pts[i][0])} V${y(pts[i][1])}`;
+  return d + ` H${x(xmax)}`;
+}
+function front(pts) {             // staircase through the points that are Pareto-optimal
+  const s = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const out = []; let best = Infinity;
+  for (const p of s) if (p[1] < best) { out.push(p); best = p[1]; }
+  return out;
+}
+
+function draw() {
+  const c = D.cases[ci], cd = D.data[c], st = cd.rounds[si], prev = si > 0 ? cd.rounds[si - 1] : null;
+  const svg = document.getElementById("chart"); svg.innerHTML = "";
+  const W = 760, H = 470, m = { l: 64, r: 18, t: 14, b: 46 };
+  const ours = cd.rounds.flatMap(r => r.points);
+  const oMin = Math.min(...ours.map(p => p[0])), oMax = Math.max(...ours.map(p => p[0]));
+  const vMax = cd.vbs.length ? Math.max(...cd.vbs.map(v => v[0])) : oMax;
+  let xMax = Math.max(oMax, Math.min(vMax, Math.ceil(oMax * 2 + 5))), xMin = Math.max(0, Math.min(oMin, ...cd.vbs.map(v => v[0])) - 1);
+  xMax += 1;
+  const clipped = vMax > xMax;
+  document.getElementById("clip").textContent = clipped ? `VBS 一直延伸到 ${vMax} 層，超出畫面的部分沒有畫出來。` : "";
+  const vis = cd.vbs.filter(v => v[0] <= xMax);
+  const areas = ours.map(p => p[1]).concat(vis.map(v => v[1]));
+  const yLo = Math.log10(Math.min(...areas) * 0.85), yHi = Math.log10(Math.max(...areas) * 1.15);
+  const x = v => m.l + (v - xMin) / (xMax - xMin) * (W - m.l - m.r);
+  const y = v => H - m.b - (Math.log10(v) - yLo) / (yHi - yLo) * (H - m.t - m.b);
+
+  // grid + axes
+  const g = el("g", {}, svg);
+  let decades = [];
+  for (const ks of [[1, 2, 5], [1, 2, 3, 5, 7], [1, 2, 3, 4, 5, 6, 7, 8, 9]]) {   // enough ticks to read values
+    decades = [];
+    for (let e = Math.floor(yLo); e <= Math.ceil(yHi); e++) for (const k of ks) { const v = k * 10 ** e; if (Math.log10(v) >= yLo && Math.log10(v) <= yHi) decades.push(v); }
+    if (decades.length >= 5) break;
+  }
+  if (decades.length < 5) {                     // narrow range: evenly spaced ticks
+    const lo = 10 ** yLo, hi = 10 ** yHi, raw = (hi - lo) / 6, mag = 10 ** Math.floor(Math.log10(raw));
+    const stp = [1, 2, 5, 10].map(k => k * mag).find(v => v >= raw);
+    decades = []; for (let v = Math.ceil(lo / stp) * stp; v <= hi; v += stp) decades.push(+v.toPrecision(6));
+  }
+  for (const v of decades) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)" }, g);
+    const t = el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "var(--text-secondary)" }, g); t.textContent = v >= 1000 ? (v / 1000) + "k" : v;
+  }
+  const span = xMax - xMin, stepX = span > 120 ? 50 : span > 60 ? 20 : span > 25 ? 5 : span > 12 ? 2 : 1;
+  for (let v = Math.ceil(xMin / stepX) * stepX; v <= xMax; v += stepX) {
+    const t = el("text", { x: x(v), y: H - m.b + 18, "text-anchor": "middle", "font-size": 12, fill: "var(--text-secondary)" }, g); t.textContent = v;
+  }
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: "var(--border)" }, g);
+  let t = el("text", { x: (m.l + W - m.r) / 2, y: H - 8, "text-anchor": "middle", "font-size": 13, fill: "var(--text-secondary)" }, g); t.textContent = "Delay（層數）";
+  t = el("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", "font-size": 13, fill: "var(--text-secondary)", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, g); t.textContent = "Area（AND 數）";
+
+  // VBS, previous stage, current stage
+  if (vis.length) el("path", { d: stepPath(vis, x, y, xMax), fill: "none", stroke: "var(--vbs)", "stroke-width": 2, "stroke-dasharray": "6 5" }, svg);
+  if (prev) {
+    el("path", { d: stepPath(front(prev.points), x, y, xMax), fill: "none", stroke: "var(--prev)", "stroke-width": 2 }, svg);
+    for (const p of prev.points) el("circle", { cx: x(p[0]), cy: y(p[1]), r: 3, fill: "var(--prev)" }, svg);
+  }
+  el("path", { d: stepPath(front(st.points), x, y, xMax), fill: "none", stroke: "var(--s-kept)", "stroke-width": 2 }, svg);
+  const tip = document.getElementById("tip");
+  for (const p of st.points) {
+    const cx = x(p[0]), cy = y(p[1]), col = COL[p[2]];
+    let mk;
+    if (p[2] === "area") mk = el("rect", { x: cx - 5.5, y: cy - 5.5, width: 11, height: 11, fill: col, stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+    else if (p[2] === "delay") mk = el("path", { d: `M${cx},${cy - 7} L${cx + 6.5},${cy + 5} L${cx - 6.5},${cy + 5} Z`, fill: col, stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+    else mk = el("circle", { cx, cy, r: 5.5, fill: col, stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+    const hit = el("circle", { cx, cy, r: 12, fill: "transparent" }, svg);
+    const v = cd.vbs.find(q => q[0] === p[0]);
+    hit.addEventListener("mousemove", e => { tip.style.display = "block"; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY - 30 + "px";
+      tip.textContent = `${p[0]} 層，${p[1]} 個 AND（${NAME[p[2]]}）` + (v ? `｜VBS ${v[1]}` : ""); });
+    hit.addEventListener("mouseleave", () => tip.style.display = "none");
+  }
+
+  // side panel
+  const [what, desc] = describe(si);
+  document.getElementById("what").textContent = `${c}：${what}`;
+  document.getElementById("desc").textContent = st.ran ? desc : "這一題這一輪沒有重跑（上一輪進步不到門檻），點和上一輪一樣。";
+  document.getElementById("score").textContent = st.score == null ? "–" : st.score.toFixed(1);
+  const dl = prev && st.score != null && prev.score != null ? st.score - prev.score : null;
+  document.getElementById("delta").textContent = dl == null ? "" : `${dl >= 0 ? "+" : ""}${dl.toFixed(1)}`;
+  const n = o => st.points.filter(p => p[2] === o).length;
+  const cnt = document.getElementById("counts");
+  cnt.innerHTML = si === 0 ? `<div>${st.points.length} 個起點</div>` :
+    `<div><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--s-kept)"/></svg>保留 ${n("kept")} 個</div>
+     <div><svg width="12" height="12"><rect x="1.5" y="1.5" width="9" height="9" fill="var(--s-area)"/></svg>area 新產生 ${n("area")} 個</div>
+     <div><svg width="12" height="12"><path d="M6 1 L11 11 L1 11 Z" fill="var(--s-delay)"/></svg>delay 新產生 ${n("delay")} 個</div>
+     <div class="k">合併後共 ${st.points.length} 個點</div>`;
+  let h = `<tr><th>階段</th><th>${c}</th><th>${D.cases.length} 題平均</th></tr>`;
+  D.labels.forEach((lab, k) => { const s = cd.rounds[k].score;
+    h += `<tr class="${k === si ? "cur" : ""}"><td>${lab}</td><td>${s == null ? "–" : s.toFixed(1)}</td><td>${D.averages[k] == null ? "–" : D.averages[k].toFixed(1)}</td></tr>`; });
+  document.getElementById("hist").innerHTML = h;
+  let tb = "<table><tr><th>層數</th><th>AND 數</th><th>來源</th><th>VBS</th></tr>";
+  for (const p of st.points) { const v = cd.vbs.find(q => q[0] === p[0]); tb += `<tr><td>${p[0]}</td><td>${p[1]}</td><td>${NAME[p[2]]}</td><td>${v ? v[1] : ""}</td></tr>`; }
+  document.getElementById("table").innerHTML = tb + "</table>";
+  document.querySelectorAll("#cases button").forEach((b, i) => b.setAttribute("aria-pressed", i === ci));
+  document.querySelectorAll("#stages button").forEach((b, i) => b.setAttribute("aria-pressed", i === si));
+}
+
+document.getElementById("title").textContent = D.title;
+document.title = D.title;
+D.cases.forEach((c, i) => { const b = document.createElement("button"); b.textContent = c; b.onclick = () => { ci = i; draw(); }; document.getElementById("cases").appendChild(b); });
+D.labels.forEach((l, i) => { const b = document.createElement("button"); b.className = "stage"; b.textContent = l; b.onclick = () => { si = i; draw(); }; document.getElementById("stages").appendChild(b); });
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") si = Math.min(D.labels.length - 1, si + 1);
+  else if (e.key === "ArrowLeft") si = Math.max(0, si - 1);
+  else if (e.key === "ArrowDown") ci = (ci + 1) % D.cases.length;
+  else if (e.key === "ArrowUp") ci = (ci - 1 + D.cases.length) % D.cases.length;
+  else return;
+  e.preventDefault(); draw();
+});
+si = 0;
+draw();
+</script>
+</body>
+</html>
